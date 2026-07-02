@@ -973,6 +973,54 @@
       "linkedCopy": "CPY-003",
       "approval": "Pendiente equipo",
       "notes": "Grabar walkthrough del dashboard."
+    },
+    {
+      "id": "CNT-004",
+      "date": "2026-07-06",
+      "time": "09:00",
+      "channel": "Facebook + Instagram",
+      "placement": "Feed/Reels",
+      "format": "Reel",
+      "campaign": "Avatar IA gratuito",
+      "pillar": "Avatar IA",
+      "owner": "Chris",
+      "title": "Demo: de idea a sistema con AgenticOS",
+      "hook": "Convierte una idea en un sistema que trabaja contigo.",
+      "caption": "AgenticOS/Emprende Inteligente ya está en Skool: tutoriales, plantillas, retos y acompañamiento para construir agentes, automatizaciones y sistemas reales de negocio.",
+      "cta": "Únete gratis al grupo",
+      "status": "Aprobado",
+      "linkedAsset": "MED-004",
+      "linkedCopy": "CPY-004",
+      "approval": "Approved",
+      "objective": "Awareness + Join Group",
+      "audience": "Emprendedores, creadores, freelancers, coaches y pymes",
+      "budget": "$0 orgánico",
+      "evidenceUrl": "",
+      "notes": "Publicar como pieza hero de lanzamiento de comunidad."
+    },
+    {
+      "id": "CNT-005",
+      "date": "2026-07-07",
+      "time": "12:00",
+      "channel": "Skool",
+      "placement": "Community Post",
+      "format": "Post",
+      "campaign": "Founder onboarding",
+      "pillar": "Vibe coding + agentes",
+      "owner": "Vivi",
+      "title": "Post fijado: empieza aquí",
+      "hook": "Aquí no vienes a coleccionar prompts. Vienes a crear.",
+      "caption": "Preséntate con tu idea, el proceso que quieres automatizar y qué sistema quieres tener funcionando en 7 días.",
+      "cta": "Comenta tu sistema #1",
+      "status": "Review",
+      "linkedAsset": "MED-005",
+      "linkedCopy": "CPY-005",
+      "approval": "Pendiente Vivi",
+      "objective": "Activación",
+      "audience": "Nuevos miembros Skool",
+      "budget": "N/A",
+      "evidenceUrl": "",
+      "notes": "Basado en copy real de About público."
     }
   ],
   "mediaLibrary": [
@@ -1008,6 +1056,35 @@
       "usage": "Demo YouTube/Skool",
       "rights": "Propio",
       "notes": "Grabar después de esta actualización."
+    },
+    {
+      "id": "MED-004",
+      "type": "Video demo",
+      "title": "SoftvibesLab demo workflow v0",
+      "owner": "Roger",
+      "status": "Ready",
+      "url": "assets/agenticos/softvibeslab-demo-workflow-v0.mp4",
+      "thumbnail": "assets/agenticos/skool-cover-real.png",
+      "youtubeUrl": "https://www.youtube.com/watch?v=H8MBk6qbdHs",
+      "usage": "Video demo para landing/Skool staging/YouTube embed",
+      "rights": "Propio / demo interno",
+      "duration": "workflow demo",
+      "placement": "Skool About, YouTube, Mission Control",
+      "notes": "Archivo real copiado desde demo_workflow/output. También permite vincular YouTube."
+    },
+    {
+      "id": "MED-005",
+      "type": "Imagen portada",
+      "title": "Portada real Skool AgenticOS/Emprende Inteligente",
+      "owner": "Chris",
+      "status": "Ready",
+      "url": "assets/agenticos/skool-cover-real.png",
+      "thumbnail": "assets/agenticos/skool-cover-real.png",
+      "sourceUrl": "https://assets.skool.com/f/fc17880915174737ad847df96aa44bdf/55641ae08681441f829b527f90c6876fd1541d20836d428487870a6978d7bc47-md.png",
+      "usage": "Cover/hero para Skool Staging y previews de campaña",
+      "rights": "Activo público de Skool propio",
+      "placement": "Skool hero, Multimedia, anuncios orgánicos",
+      "notes": "Descargada de la página About pública de Skool."
     }
   ],
   "copyBank": [
@@ -1046,6 +1123,30 @@
       "cta": "Únete al reto Avatar→Agente.",
       "risk": "No mostrar datos privados.",
       "notes": "Incluir link público del dashboard."
+    },
+    {
+      "id": "CPY-004",
+      "type": "Skool About / Landing",
+      "title": "About real AgenticOS/Emprende Inteligente",
+      "owner": "Chris",
+      "status": "Approved",
+      "hook": "🚀 CONVIERTE IDEAS EN SISTEMAS QUE TRABAJAN CONTIGO🤖",
+      "body": "🚀 CONVIERTE IDEAS EN SISTEMAS QUE TRABAJAN CONTIGO🤖\nEmprende Inteligente AgenticOS es la comunidad para emprendedores, creadores y profesionales que quieren aplicar IA, agentes, automatización y vibe coding para construir sistemas reales de negocio.\n\nAquí no vienes a coleccionar prompts. Vienes a crear.\n\n✅ Apps y herramientas internas\n✅ Agentes de IA\n✅ Automatizaciones de ventas y marketing\n✅ Sistemas de contenido y atención al cliente\n✅ Procesos que reducen trabajo manual\n\nNo necesitas ser programador experto. Aprenderás a expresar una idea, convertirla en prototipo, conectarla con otras herramientas y transformarla en una solución funcional.\n\nDentro encontrarás:\n→ Tutoriales prácticos\n→ Plantillas listas para usar\n→ Casos reales y retos\n→ Estrategias y acompañamiento\n\nEl objetivo: construir un sistema operativo personal y empresarial que entienda tus objetivos, ejecute tareas y te ayude a escalar.\n\nIDEA → PROMPT → PROTOTIPO → SISTEMA → NEGOCIO\nDescribe. Construye. Automatiza. Escala.",
+      "cta": "Describe. Construye. Automatiza. Escala.",
+      "risk": "No prometer ingresos ni resultados garantizados; mantener promesa en construir prototipos/sistemas.",
+      "notes": "Extraído de https://www.skool.com/emprendedores-con-ia-6640/about"
+    },
+    {
+      "id": "CPY-005",
+      "type": "Post Skool",
+      "title": "Empieza aquí — post fijado",
+      "owner": "Vivi",
+      "status": "Review",
+      "hook": "Aquí no vienes a coleccionar prompts. Vienes a crear.",
+      "body": "Bienvenido a AgenticOS/Emprende Inteligente. Esta comunidad es para convertir ideas en apps, agentes, automatizaciones y sistemas reales. Tu primera misión: escribe qué sistema quieres construir y qué tarea manual quieres eliminar.",
+      "cta": "Comenta: IDEA → PROMPT → PROTOTIPO → SISTEMA → NEGOCIO para tu caso.",
+      "risk": "Cuidar que el onboarding sea simple para no abrumar a los 2 primeros miembros.",
+      "notes": "Usar como primer post dentro del clon Skool."
     }
   ],
   "skoolStaging": [
@@ -1107,6 +1208,52 @@
         "Acción 3"
       ],
       "notes": "Listo para copiar cuando Skool esté preparado."
+    },
+    {
+      "id": "SKL-004",
+      "type": "Community About",
+      "title": "AgenticOS/Emprende Inteligente — About público real",
+      "category": "About",
+      "owner": "Chris",
+      "status": "Ready",
+      "destination": "Skool About",
+      "source": "https://www.skool.com/emprendedores-con-ia-6640/about",
+      "approval": "Approved",
+      "exportMode": "Manual",
+      "coverImage": "assets/agenticos/skool-cover-real.png",
+      "videoUrl": "assets/agenticos/softvibeslab-demo-workflow-v0.mp4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=H8MBk6qbdHs",
+      "modules": [
+        "About real capturado",
+        "Portada real vinculada",
+        "Video demo local",
+        "YouTube demo vinculable",
+        "Métricas: Private · 2 members · Free · 2 admins"
+      ],
+      "notes": "🚀 CONVIERTE IDEAS EN SISTEMAS QUE TRABAJAN CONTIGO🤖\nEmprende Inteligente AgenticOS es la comunidad para emprendedores, creadores y profesionales que quieren aplicar IA, agentes, automatización y vibe coding para construir sistemas reales de negocio.\n\nAquí no vienes a coleccionar prompts. Vienes a crear.\n\n✅ Apps y herramientas internas\n✅ Agentes de IA\n✅ Automatizaciones de ventas y marketing\n✅ Sistemas de contenido y atención al cliente\n✅ Procesos que reducen trabajo manual\n\nNo necesitas ser programador experto. Aprenderás a expresar una idea, convertirla en prototipo, conectarla con otras herramientas y transformarla en una solución funcional.\n\nDentro encontrarás:\n→ Tutoriales prácticos\n→ Plantillas listas para usar\n→ Casos reales y retos\n→ Estrategias y acompañamiento\n\nEl objetivo: construir un sistema operativo personal y empresarial que entienda tus objetivos, ejecute tareas y te ayude a escalar.\n\nIDEA → PROMPT → PROTOTIPO → SISTEMA → NEGOCIO\nDescribe. Construye. Automatiza. Escala."
+    },
+    {
+      "id": "SKL-005",
+      "type": "Classroom Course",
+      "title": "Empieza aquí: convierte ideas en sistemas",
+      "category": "Classroom",
+      "owner": "Roger",
+      "status": "Draft",
+      "destination": "Skool Classroom",
+      "source": "/curriculum/agenticos/HERMES_INTRO_AGENTICOS.md",
+      "approval": "Needs Review",
+      "exportMode": "Manual primero / MCP después",
+      "coverImage": "assets/agenticos/skool-cover-real.png",
+      "videoUrl": "assets/agenticos/softvibeslab-demo-workflow-v0.mp4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=H8MBk6qbdHs",
+      "modules": [
+        "1. Qué es AgenticOS",
+        "2. De idea a prompt",
+        "3. De prompt a prototipo",
+        "4. De prototipo a sistema",
+        "5. Demo workflow"
+      ],
+      "notes": "Curso staging inspirado en la promesa real del About: construir sistemas reales de negocio con IA."
     }
   ],
   "approvalWorkflow": [
@@ -1204,5 +1351,24 @@
       "status": "Diseñado",
       "owner": "Chris"
     }
-  ]
+  ],
+  "skoolProfile": {
+    "name": "AgenticOS/Emprende Inteligente",
+    "url": "https://www.skool.com/emprendedores-con-ia-6640/about",
+    "status": "Private",
+    "members": 2,
+    "online": 0,
+    "admins": 2,
+    "price": "Free",
+    "owner": "Chris G",
+    "handle": "skool.com/emprendedores-con-ia-6640",
+    "tagline": "🤖 Aprende a construir agentes inteligentes, automatizaciones y avatares con IA 🚀 Construye con nosotros y convierte tus ideas en proyectos reales",
+    "about": "🚀 CONVIERTE IDEAS EN SISTEMAS QUE TRABAJAN CONTIGO🤖\nEmprende Inteligente AgenticOS es la comunidad para emprendedores, creadores y profesionales que quieren aplicar IA, agentes, automatización y vibe coding para construir sistemas reales de negocio.\n\nAquí no vienes a coleccionar prompts. Vienes a crear.\n\n✅ Apps y herramientas internas\n✅ Agentes de IA\n✅ Automatizaciones de ventas y marketing\n✅ Sistemas de contenido y atención al cliente\n✅ Procesos que reducen trabajo manual\n\nNo necesitas ser programador experto. Aprenderás a expresar una idea, convertirla en prototipo, conectarla con otras herramientas y transformarla en una solución funcional.\n\nDentro encontrarás:\n→ Tutoriales prácticos\n→ Plantillas listas para usar\n→ Casos reales y retos\n→ Estrategias y acompañamiento\n\nEl objetivo: construir un sistema operativo personal y empresarial que entienda tus objetivos, ejecute tareas y te ayude a escalar.\n\nIDEA → PROMPT → PROTOTIPO → SISTEMA → NEGOCIO\nDescribe. Construye. Automatiza. Escala.",
+    "coverImage": "assets/agenticos/skool-cover-real.png",
+    "avatarImage": "https://assets.skool.com/f/fc17880915174737ad847df96aa44bdf/81b986acdd4c4a589cee4616533f9d7556db5742b2f94a979a967c7721421d6b-md.jpg",
+    "founderImage": "https://assets.skool.com/f/f88ce77560094650bc49333e5d1417bb/3a32f4af73144e6ba2b4587b38349abc775d46803f294e57af8776dff409077d-sm.jpg",
+    "demoVideo": "assets/agenticos/softvibeslab-demo-workflow-v0.mp4",
+    "youtubeUrl": "https://www.youtube.com/watch?v=H8MBk6qbdHs",
+    "sourceCapturedAt": "2026-07-02"
+  }
 }
