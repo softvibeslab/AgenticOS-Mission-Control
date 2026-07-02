@@ -67,7 +67,11 @@
     "Ventas & Monetización",
     "AgenticOS Curriculum",
     "AgenticOS Deploy",
-    "Skool Founder Lab"
+    "Skool Founder Lab",
+    "Parrilla & Publicación",
+    "Media Asset Ops",
+    "Copywriting & Aprobación",
+    "Skool Staging"
   ],
   "tasks": [
     {
@@ -591,6 +595,87 @@
       ],
       "deliverable": "pages.yml; URL pública; Launch checklist",
       "notes": "URL pública de GitHub Pages funcionando o workflow de deploy listo y documentado con bloqueo explícito."
+    },
+    {
+      "id": "SWB-019",
+      "title": "SWB-019 — Crear Content Gate antes de publicar",
+      "area": "Parrilla & Publicación",
+      "owner": "Omar",
+      "status": "Ready",
+      "subtasks": [
+        {
+          "text": "Definir estados: Idea→Brief→Producción→Review→Aprobado→Publicado",
+          "done": false
+        },
+        {
+          "text": "Crear checklist de aprobación por canal",
+          "done": false
+        },
+        {
+          "text": "Conectar piezas con assets y copys",
+          "done": false
+        },
+        {
+          "text": "Exportar pendientes semanales",
+          "done": false
+        }
+      ],
+      "deliverable": "Content Gate operativo dentro del dashboard",
+      "notes": "Sirve como intermediario antes de publicar en Instagram, YouTube, Skool, email o landing."
+    },
+    {
+      "id": "SWB-020",
+      "title": "SWB-020 — Montar media library y copy bank",
+      "area": "Media Asset Ops",
+      "owner": "Chris",
+      "status": "Ready",
+      "subtasks": [
+        {
+          "text": "Clasificar videos, imágenes, thumbnails y documentos",
+          "done": false
+        },
+        {
+          "text": "Crear estados de edición y aprobación",
+          "done": false
+        },
+        {
+          "text": "Vincular cada asset a una pieza de contenido o lección",
+          "done": false
+        },
+        {
+          "text": "Crear banco de hooks, CTAs y captions",
+          "done": false
+        }
+      ],
+      "deliverable": "Biblioteca multimedia + banco de copys",
+      "notes": "Gestiona assets y copys antes de publicación."
+    },
+    {
+      "id": "SWB-021",
+      "title": "SWB-021 — Crear Skool Staging / clon editorial",
+      "area": "Skool Staging",
+      "owner": "Vivi",
+      "status": "Ready",
+      "subtasks": [
+        {
+          "text": "Diseñar categorías y cursos internos",
+          "done": false
+        },
+        {
+          "text": "Cargar módulos/lecciones en staging",
+          "done": false
+        },
+        {
+          "text": "Aprobar contenido antes de publicar en Skool",
+          "done": false
+        },
+        {
+          "text": "Definir export manual/MCP con control de riesgo",
+          "done": false
+        }
+      ],
+      "deliverable": "Pre-Skool interno para cursos, posts y comunidad",
+      "notes": "Primero se aprueba aquí; después se pasa a Skool por MCP experimental o manual."
     }
   ],
   "content": [
@@ -839,5 +924,285 @@
       "humanizer",
       "Pulir copy en español humano y cero humo."
     ]
+  ],
+  "contentCalendar": [
+    {
+      "id": "CNT-001",
+      "date": "2026-07-03",
+      "channel": "Skool",
+      "format": "Post",
+      "pillar": "AgenticOS",
+      "owner": "Vivi",
+      "title": "Bienvenida al Founder Lab",
+      "hook": "No vienes a aprender IA; vienes a construir tu sistema.",
+      "cta": "Comenta tu primer workflow a construir",
+      "status": "Review",
+      "linkedAsset": "MED-001",
+      "linkedCopy": "CPY-001",
+      "approval": "Pendiente Roger",
+      "notes": "Publicar solo después de validar promesa y CTA."
+    },
+    {
+      "id": "CNT-002",
+      "date": "2026-07-04",
+      "channel": "Instagram",
+      "format": "Reel",
+      "pillar": "Avatar IA",
+      "owner": "Omar",
+      "title": "De avatar bonito a sistema que vende",
+      "hook": "Tu avatar no es el producto; el sistema detrás sí.",
+      "cta": "DM AGENTICOS",
+      "status": "Brief",
+      "linkedAsset": "MED-002",
+      "linkedCopy": "CPY-002",
+      "approval": "Pendiente Chris",
+      "notes": "Requiere thumbnail y subtítulos."
+    },
+    {
+      "id": "CNT-003",
+      "date": "2026-07-05",
+      "channel": "YouTube",
+      "format": "Demo",
+      "pillar": "Hermes/MCP",
+      "owner": "Roger",
+      "title": "Tour Mission Control",
+      "hook": "Así usamos Hermes como operador del curso.",
+      "cta": "Únete al reto 7 días",
+      "status": "Producción",
+      "linkedAsset": "MED-003",
+      "linkedCopy": "CPY-003",
+      "approval": "Pendiente equipo",
+      "notes": "Grabar walkthrough del dashboard."
+    }
+  ],
+  "mediaLibrary": [
+    {
+      "id": "MED-001",
+      "type": "Documento",
+      "title": "Skool Founder Lab Welcome",
+      "owner": "Vivi",
+      "status": "Ready",
+      "url": "/skool/agenticos/SKOOL_COMMUNITY_FOUNDER.md",
+      "usage": "Post de bienvenida y guía de comunidad",
+      "rights": "Propio",
+      "notes": "Revisar tono antes de copiar a Skool."
+    },
+    {
+      "id": "MED-002",
+      "type": "Video corto",
+      "title": "Avatar→AgenticOS reel",
+      "owner": "Omar",
+      "status": "Needs Edit",
+      "url": "",
+      "usage": "Reel/Short de captación",
+      "rights": "Propio",
+      "notes": "Agregar captions, b-roll y CTA."
+    },
+    {
+      "id": "MED-003",
+      "type": "Screen recording",
+      "title": "Mission Control tour",
+      "owner": "Roger",
+      "status": "Planned",
+      "url": "https://agenticos.salesmastersminds.com/",
+      "usage": "Demo YouTube/Skool",
+      "rights": "Propio",
+      "notes": "Grabar después de esta actualización."
+    }
+  ],
+  "copyBank": [
+    {
+      "id": "CPY-001",
+      "type": "Skool post",
+      "title": "Bienvenida Founder Lab",
+      "owner": "Vivi",
+      "status": "Review",
+      "hook": "Bienvenido a AgenticOS: aquí construimos sistemas, no carpetas de prompts.",
+      "body": "Esta semana tu misión es convertir una idea en un workflow visible: avatar, contenido, agente o dashboard.",
+      "cta": "Preséntate con: qué vendes, qué quieres automatizar y qué demo quieres construir.",
+      "risk": "Prometer demasiado sin quick win claro.",
+      "notes": "Usar tono cálido, directo y founder-led."
+    },
+    {
+      "id": "CPY-002",
+      "type": "Caption/Reel",
+      "title": "Avatar bonito vs sistema",
+      "owner": "Chris",
+      "status": "Draft",
+      "hook": "Un avatar sin sistema es solo una cara bonita.",
+      "body": "La diferencia está en el workflow: guion, asset, CTA, seguimiento y operación.",
+      "cta": "Escribe AGENTICOS y te mando el mapa.",
+      "risk": "Evitar claims de ingresos garantizados.",
+      "notes": "Conectar con oferta beta."
+    },
+    {
+      "id": "CPY-003",
+      "type": "YouTube description",
+      "title": "Tour Mission Control",
+      "owner": "Roger",
+      "status": "Draft",
+      "hook": "Este es el tablero donde SoftvibesLab opera cursos, contenidos y comunidad con IA.",
+      "body": "Recorremos Kanban, parrilla, multimedia, copys, Skool staging y aprobación antes de publicar.",
+      "cta": "Únete al reto Avatar→Agente.",
+      "risk": "No mostrar datos privados.",
+      "notes": "Incluir link público del dashboard."
+    }
+  ],
+  "skoolStaging": [
+    {
+      "id": "SKL-001",
+      "type": "Course",
+      "title": "Reto 7 Días Avatar→Agente",
+      "category": "Cursos",
+      "owner": "Vivi",
+      "status": "Draft",
+      "destination": "Skool Classroom",
+      "source": "/curriculum/agenticos/RETO_7_DIAS_AVATAR_IA.md",
+      "approval": "Needs Review",
+      "exportMode": "Manual primero / MCP después",
+      "modules": [
+        "Día 1 identidad",
+        "Día 2 guion",
+        "Día 3 avatar",
+        "Día 4 contenido",
+        "Día 5 agente",
+        "Día 6 publicación",
+        "Día 7 demo"
+      ],
+      "notes": "Validar estructura antes de cargar en Skool."
+    },
+    {
+      "id": "SKL-002",
+      "type": "Course",
+      "title": "Curso Avatar IA 60 Min",
+      "category": "Cursos",
+      "owner": "Omar",
+      "status": "Review",
+      "destination": "Skool Classroom",
+      "source": "/curriculum/agenticos/CURSO_AVATAR_IA_60_MIN.md",
+      "approval": "Pendiente equipo",
+      "exportMode": "Manual",
+      "modules": [
+        "Promesa",
+        "Setup",
+        "Producción",
+        "Publicación"
+      ],
+      "notes": "Curso de entrada DBY."
+    },
+    {
+      "id": "SKL-003",
+      "type": "Community Post",
+      "title": "Founder Lab — Next 72h",
+      "category": "Posts",
+      "owner": "Chris",
+      "status": "Ready",
+      "destination": "Skool Community",
+      "source": "/skool/agenticos/SKOOL_NEXT_72H.md",
+      "approval": "Approved",
+      "exportMode": "Manual",
+      "modules": [
+        "Acción 1",
+        "Acción 2",
+        "Acción 3"
+      ],
+      "notes": "Listo para copiar cuando Skool esté preparado."
+    }
+  ],
+  "approvalWorkflow": [
+    {
+      "stage": "1. Intake",
+      "owner": "Vivi",
+      "gate": "Idea entra con objetivo, audiencia, canal y CTA.",
+      "definition": "No pasa si no tiene resultado medible o relación con oferta."
+    },
+    {
+      "stage": "2. Brief",
+      "owner": "Omar",
+      "gate": "Hook, guion, asset necesario y formato definidos.",
+      "definition": "No pasa si falta asset, copy o owner."
+    },
+    {
+      "stage": "3. Producción",
+      "owner": "Omar/Chris",
+      "gate": "Video/imagen/doc creado y enlazado a la pieza.",
+      "definition": "No pasa si no hay evidencia visual o texto final."
+    },
+    {
+      "stage": "4. Review",
+      "owner": "Chris/Roger",
+      "gate": "Revisión de promesa, riesgos, CTA, calidad y coherencia AgenticOS.",
+      "definition": "No pasa si promete resultados no verificables o expone secretos."
+    },
+    {
+      "stage": "5. Aprobado",
+      "owner": "Vivi",
+      "gate": "Listo para programar/publicar.",
+      "definition": "Debe tener canal, fecha, copy, asset y responsable."
+    },
+    {
+      "stage": "6. Publicado/Exportado",
+      "owner": "Owner del canal",
+      "gate": "Link/evidencia agregada al dashboard.",
+      "definition": "Si va a Skool: primero staging, luego MCP/manual, luego evidencia."
+    }
+  ],
+  "publishingPowers": [
+    {
+      "name": "Content Gate",
+      "category": "Control",
+      "superpower": "Intermediario obligatorio antes de publicar: todo pasa por estados, owner, asset, copy, riesgo y aprobación.",
+      "status": "Implementado dashboard",
+      "owner": "Omar"
+    },
+    {
+      "name": "AI Brief Generator",
+      "category": "AI",
+      "superpower": "Convierte una idea en brief: hook, formato, audiencia, CTA, checklist y subtareas.",
+      "status": "Prompt-ready",
+      "owner": "Roger"
+    },
+    {
+      "name": "Copy Bank",
+      "category": "Copy",
+      "superpower": "Repositorio de hooks, captions, emails, posts Skool, CTAs, objeciones y disclaimers.",
+      "status": "Implementado dashboard",
+      "owner": "Chris"
+    },
+    {
+      "name": "Media Library",
+      "category": "Multimedia",
+      "superpower": "Inventario de videos, imágenes, docs, thumbnails, derechos, estado de edición y uso.",
+      "status": "Implementado dashboard",
+      "owner": "Omar"
+    },
+    {
+      "name": "Skool Staging",
+      "category": "Academia",
+      "superpower": "Clon editorial de Skool para preparar cursos, posts y módulos antes de publicarlos.",
+      "status": "Implementado dashboard",
+      "owner": "Vivi"
+    },
+    {
+      "name": "Manual/MCP Export",
+      "category": "Automatización",
+      "superpower": "Exporta a Skool de forma manual primero; MCP solo después de validar seguridad, auth y estabilidad.",
+      "status": "Experimental",
+      "owner": "Roger"
+    },
+    {
+      "name": "Risk & Compliance Check",
+      "category": "QA",
+      "superpower": "Revisa claims, privacidad, secretos, permisos de assets y promesas antes de aprobar.",
+      "status": "Checklist",
+      "owner": "Roger"
+    },
+    {
+      "name": "Repurpose Engine",
+      "category": "Distribución",
+      "superpower": "Convierte una clase en: reel, carrusel, post Skool, email, short, live agenda y checklist.",
+      "status": "Diseñado",
+      "owner": "Chris"
+    }
   ]
 }
