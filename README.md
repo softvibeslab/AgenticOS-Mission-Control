@@ -13,7 +13,13 @@ open dashboard/index.html
 ## Qué incluye
 
 - Dashboard interactivo local en `dashboard/index.html`.
+- Dashboard público en `https://agenticos.salesmastersminds.com/`.
 - Kanban de tareas, subtareas, owners y progreso.
+- Parrilla editorial para gestionar contenido antes de publicar.
+- Biblioteca multimedia para assets, demos, PDFs, thumbnails y videos.
+- Banco de copys para hooks, captions, posts Skool, emails, CTAs y disclaimers.
+- Skool Staging como clon editorial antes de pasar contenido a Skool.
+- Flujo de aprobación: Idea → Brief → Producción → Review → Aprobado → Publicado/Exportado.
 - Wiki de recursos y herramientas para creación del curso.
 - Plan del sistema de creación del curso.
 - Materiales de Skool, prompts, marca, assets y curso Avatar IA.
@@ -22,6 +28,11 @@ open dashboard/index.html
 ## Archivos clave
 
 - `dashboard/index.html` — Mission Control interactivo.
+- `dashboard/agenticos_mission_control.html` — dashboard fuente con módulos de staging.
+- `dashboard/agenticos-dashboard.seed.json` — seed/data del dashboard.
+- `docs/deployment/AGENTICOS_MISSION_CONTROL_DEPLOYMENT.md` — despliegue VPS/nginx/HTTPS.
+- `docs/softvibeslab-integration/AGENTICOS_CONTENT_STAGING_SYSTEM.md` — arquitectura del sistema de staging.
+- `docs/softvibeslab-integration/AGENTICOS_CONTENT_OPERATIONS_RUNBOOK.md` — runbook operativo de contenido.
 - `RESOURCES_WIKI.md` — wiki curada de herramientas/repos/MCPs.
 - `COURSE_CREATION_SYSTEM_PLAN.md` — plan para convertir recursos en curso.
 - `PLAN.md` — plan estratégico AgenticOS.
