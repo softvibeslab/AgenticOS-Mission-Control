@@ -1,0 +1,346 @@
+0:00 Hey there, my name's Gavin Stevens.
+0:03 I'm building my school community. It's
+0:05 the AI Engineering Academy.
+0:08 aiea.dev
+0:10 And
+0:11 I really struggled with some of the
+0:14 content, you know, just managing the
+0:16 content in here.
+0:18 Um in some of my different courses, you
+0:20 know, I want to maybe make some edits to
+0:22 some of this stuff and
+0:25 just want to make sure it's all
+0:27 in sync how I want it, you know.
+0:30 And I found that a little challenging,
+0:32 um especially if I wanted to use
+0:34 different tools
+0:35 to help develop some of this content.
+0:38 And so, what I did is I built a new
+0:40 extension
+0:42 for Google Chrome and it's called
+0:44 the GitHub to School Sync.
+0:47 You can get it at uh getschool.com.
+0:50 So, if you just go to
+0:52 getschoool.com
+0:56 you can get the extension for free.
+0:59 There's a free trial.
+1:00 7 days and you can try it out.
+1:03 So, what's the extension do? Well, let
+1:05 me demo that for you. So, here I am in
+1:07 my school community
+1:09 and I've got the extension loaded up
+1:10 over here. So, normally, you know, you'd
+1:12 you'd add the extension to Chrome
+1:15 and then you'd come to your school
+1:16 community and you'd go to extensions and
+1:18 then you should see it here on the list,
+1:20 GitHub to School Sync.
+1:23 It creates this panel on the on the
+1:25 right.
+1:26 And so, to configure it, the first thing
+1:27 that you do is come down here and click
+1:29 on settings.
+1:31 So, mine's already pre-configured, but
+1:33 you'll see you'll need to enter a GitHub
+1:34 token and a repo name and then a default
+1:37 folder. These are the only three
+1:39 settings that are required.
+1:42 So, to do a GitHub token, uh you can
+1:44 just click the link here. This will talk
+1:46 to you about the different types. You
+1:47 can use either a classic or a
+1:49 fine-grained token
+1:50 uh depending on what you want. We'll
+1:52 just do classic for this example. So,
+1:54 you just open up GitHub tokens.
+1:56 We're going to go to classic. Say
+1:58 generate a new classic token.
+2:01 In here we'll just call this uh get
+2:04 school.
+2:06 And we'll say it's good for 30 days, 90
+2:08 days, 90 days, and then we'll just check
+2:11 off repo.
+2:12 And that's it. That's the only
+2:14 permission that you need to provide. So
+2:16 you can generate that token.
+2:18 We're going to copy the token out.
+2:21 Come back over here
+2:23 and paste the token here.
+2:25 Then you need to get the um
+2:29 the
+2:31 GitHub repository that you're going to
+2:32 use. So here if I go back to GitHub and
+2:35 come back to my main
+2:37 um I'm in
+2:39 right here I want to use the
+2:42 AIEA-dev
+2:44 AI Engineering Mastery Course. And so
+2:47 I'm just going to grab the URL right to
+2:49 here. It doesn't need to have the entire
+2:50 GitHub part, just everything after
+2:52 github.com.
+2:55 Paste that here. So it's the owner
+2:58 and the name of the course, and then a
+3:00 default folder.
+3:02 So if we just look at that, uh you can
+3:04 see the content here.
+3:06 I actually have a branch called new
+3:07 content. If we click that, you can see
+3:10 this is the repository structure. And so
+3:12 the root would really just be course.
+3:15 And then there's a bunch of different
+3:17 courses under that. And so we'll just
+3:19 set that to course.
+3:23 Like so.
+3:25 Uh course {slash} I believe. So save.
+3:28 All right, and that's it. So if you
+3:30 close
+3:31 this page and uh close the extension and
+3:34 then um go back to your school
+3:37 and you can
+3:39 just reload the extension.
+3:43 And and that's it. So it'll it'll load
+3:45 everything up from GitHub at that point.
+3:47 And so over here you've got you got a
+3:49 branch selector. You can pick from main
+3:51 or I have a new content branch.
+3:53 If you want, you could create a new
+3:54 branch.
+3:57 So, you create a branch
+3:59 or just pick your main. You don't have
+4:01 to have branches. It's It's just for
+4:02 version control, you know.
+4:05 And so, then what you want to do is
+4:08 you can start by exporting your existing
+4:10 content out into GitHub.
+4:12 So, say for example,
+4:14 uh this lesson right here, generating
+4:17 art and images.
+4:19 Um notice it only has two
+4:22 lessons.
+4:24 And so, it's a good example. So, what
+4:26 we'll do is we'll just uh click on this
+4:28 first page and come over here.
+4:31 And we want to, you know, in essence
+4:33 push this into GitHub. So, to do that,
+4:35 it's wondering, well, what's the path?
+4:37 What do you want to call it?
+4:38 And it's defaulted it over here based on
+4:41 the title. And so, notice it says
+4:44 course, that was our default.
+4:46 Welcome to the foundation.
+4:48 I don't want it right there. I want kind
+4:50 of a generating art and images. And so,
+4:53 I'll grab this
+4:55 and just put this right here,
+4:57 course/generating
+4:58 art and images, and then I'll do a
+5:00 slash.
+5:01 And that's what I want.
+5:03 And so, that's it. I'll just say push to
+5:04 GitHub.
+5:06 So, it'll push the content of this page
+5:09 out into GitHub. It'll refresh and you
+5:11 can see now here's the HTML file that it
+5:14 created. You can also see that it's now
+5:17 mapped.
+5:18 And so, if you click off of this
+5:21 and then click back on, it'll like remap
+5:23 to where it it came from.
+5:25 So,
+5:27 let's do page two now. So, we click on
+5:29 page two.
+5:30 And it's automatically filled in this
+5:31 course/midjourney.
+5:33 And so, again, we want generating art
+5:35 and images. Let's grab that path here.
+5:41 And click on this and then we're going
+5:43 to put it uh midjourney versus DALL-E
+5:46 just like that. So, we'll just say push.
+5:53 All right, and that's it. So, now both
+5:54 of the content of these pages is
+5:58 in
+6:00 our GitHub repo in the new content
+6:02 branch.
+6:03 So, if we went to say Visual Studio here
+6:06 locally and refresh and pull that
+6:09 branch,
+6:13 well, I let me use GitHub desktop.
+6:17 I'm not logged in with the right user in
+6:20 in uh
+6:21 Visual Studio Code, but I am here in the
+6:23 desktop. So,
+6:25 there we go. So, it pulled the content.
+6:26 And so, now we should see that uh
+6:28 folder.
+6:30 Um where is it?
+6:34 Course, generating art and images.
+6:37 So, here's the two documents.
+6:40 All right. So, now what we could do is
+6:41 use something like GitHub Copilot to
+6:44 help us maybe enhance the content of
+6:47 these
+6:48 documents. If you notice that the first
+6:50 one used a bunch of
+6:53 bold, see it's a bunch of H1 statements,
+6:56 which is kind of annoying. And then the
+6:58 second one
+7:00 looks okay,
+7:02 but I think we could do a better job.
+7:05 And so, we'll just have the AI kind of
+7:07 help us format this content just a
+7:09 little bit better. This page looks
+7:11 pretty good.
+7:12 Uh but that first page, you know, not so
+7:14 much.
+7:16 So, let's have it to help out here. So,
+7:18 if we come back,
+7:20 we'll just come down here and say um
+7:24 we'll put both of these select both of
+7:25 these and drag them down here, so it has
+7:27 access to both of them. And I'll say
+7:30 uh
+7:31 reformat these pages to use a similar
+7:36 style
+7:38 with content
+7:41 ready
+7:42 for school.
+7:48 And so, the AI, just a general GPT,
+7:52 knows that school uses kind of some
+7:54 basic HTML formatting.
+7:56 And so,
+7:58 I haven't yet developed like a school
+8:01 converter skill that we could use, but
+8:03 uh maybe I will at some point here.
+8:07 And so, it's going to read these two
+8:09 files and then kind of rewrite that
+8:11 content for us.
+8:13 And
+8:14 then we can just sync it back to school.
+8:17 So, let's wait just a minute for this to
+8:20 to look at our content, and we'll go
+8:23 from there.
+8:25 All right, so it finished. It made a
+8:26 couple edits. Uh still working on a
+8:28 little bit, but so what we can do is we
+8:31 can preview this, you know, here in
+8:34 VS Code.
+8:36 It's like it's making a few more.
+8:38 Okay, now it says it's done.
+8:39 So, it made some changes to both of
+8:40 these. Um first off, it, you know, got
+8:43 it away from a single line of text and
+8:45 kind of reformatted a little bit better.
+8:48 Um
+8:49 and then hopefully it rewrote some of
+8:51 the content a bit. So, in order to take
+8:53 a look at that, you can use an extension
+8:55 here in in VS Code, or you can just open
+8:57 up These are just HTML files, right? You
+8:59 can just open them up in a browser.
+9:01 Um
+9:03 but I can just do control shift P and
+9:05 then use this HTML previewer.
+9:08 And you can see this is what that
+9:10 content
+9:12 looks like in a in a crude, you know,
+9:14 HTML sense. But, that's good. That's
+9:16 what I want, right? So, let's take a
+9:17 look at the second one.
+9:19 Um
+9:20 control shift P, and this is this HTML
+9:23 previewer.
+9:25 And so, this is what this one's going to
+9:26 look like.
+9:28 And so, yeah, that looks good. We're
+9:30 just comparing these different photos
+9:32 from uh DALL-E to Midjourney.
+9:34 And so, that content
+9:36 looks good.
+9:37 So, all we'll do is just uh check this
+9:40 in.
+9:40 So, we'll say, all right, made some
+9:42 content updates
+9:46 to lesson
+9:50 What was it? The art
+9:51 to art lesson.
+9:55 Okay, check that in.
+9:58 Use my desktop to sync it.
+10:04 All right, that's it. Now, we'll come
+10:05 back to School
+10:07 and we'll just say pull.
+10:11 So, it'll pull that content in from
+10:14 GitHub. You can see it's kind of
+10:16 reformatted it all.
+10:18 And then, second page here, we can say
+10:20 pull.
+10:22 And it'll pull this content in, as well.
+10:28 So, that way you can, you know, edit
+10:31 your content like outside of School
+10:34 and
+10:35 sync it back into School.
+10:38 Um it can also help post community
+10:41 content. So, if you, you know, have
+10:44 something that can
+10:45 can
+10:47 If you create some content, uh whether
+10:50 it's
+10:51 I've got a sample folder here. It can be
+10:55 HTML or markdown.
+10:57 Uh either type of content, you can come
+10:59 here and click on the classroom
+11:01 and then pick your content and then use
+11:04 this apply selected file to post.
+11:07 And it will fill in and even add videos
+11:11 to your
+11:12 School content. You can see here, it
+11:14 synced in two videos and then put in all
+11:16 this content.
+11:18 And so, it's up to you to pick a
+11:20 category now
+11:21 and attach anything you might want to
+11:23 attach outside of videos. If you've got
+11:26 links or attachments, you can do that
+11:27 now. It doesn't sync those.
+11:30 And you can go ahead and post the
+11:31 content.
+11:32 So,
+11:34 that way you can also, you know, create
+11:36 content with tools outside of school,
+11:41 and then uh just apply those that
+11:44 content directly
+11:47 with the Get School Sync Utility.
+11:50 So, same kind of thing here. You can see
+11:51 we did two videos, but this was more of
+11:53 a markdown file.
+11:55 And you can look at those here. Uh
+11:57 school community, here's the markdown.
+12:00 So, this content is, you know, in MD or
+12:03 markdown format like this.
+12:06 And the other one is in HTML.
+12:09 So, looks like
+12:11 regular HTML.
+12:13 So, either way you want to what write
+12:15 the content, uh the extension can
+12:17 reformat it and get it, you know, into
+12:19 school the correct way, and then you
+12:21 just pick a category and you can post.
+12:25 All right, so that's it. Uh check it
+12:27 out.
+12:28 aiea.dev
+12:30 is my community, and if you're a member
+12:32 of aiea.dev, you can get this Get School
+12:37 uh extension for free.
+12:39 If not, there's some uh paid There's a
+12:41 paid trial or an annual or lifetime
+12:44 license that you can use.
+12:46 No uh no AI functionality, so it's just
+12:49 a license that you're buying. And with
+12:52 the license, you know, I'll keep it
+12:54 updated if there's any issues with uh
+12:56 the the content failing or, you know, if
+12:59 school changes their interface, stuff
+13:01 like that. I'll keep it updated and
+13:03 working for you.
+13:05 So, check it out. getschool.com.
+13:08 Thank you.

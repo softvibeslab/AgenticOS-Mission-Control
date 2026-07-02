@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Secrets / local Hermes profile state
+.env
+*.env
+.env.*
+!.env.example
+config.local.*
+
+# Python / Node local deps
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+# Logs / temp
+*.log
+.tmp/
+tmp/
+
+# Browser exports / local backups
+*.bak
+*.backup

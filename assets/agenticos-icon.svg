@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">AgenticOS icon MVP</title>
+  <desc id="desc">Icono dark con monograma AOS y nodos agentic.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0F1A"/>
+      <stop offset="1" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.55" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#22C55E"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="330" fill="none" stroke="url(#ring)" stroke-width="28" opacity="0.95" filter="url(#glow)"/>
+  <circle cx="512" cy="512" r="205" fill="none" stroke="#22D3EE" stroke-width="8" opacity="0.38"/>
+  <g stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" opacity="0.65">
+    <path d="M302 318 L512 512 L730 320"/>
+    <path d="M512 512 L742 704"/>
+    <path d="M512 512 L286 704"/>
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="302" cy="318" r="34" fill="#22D3EE"/>
+    <circle cx="730" cy="320" r="34" fill="#7C3AED"/>
+    <circle cx="742" cy="704" r="34" fill="#22C55E"/>
+    <circle cx="286" cy="704" r="34" fill="#F8FAFC"/>
+    <circle cx="512" cy="512" r="44" fill="#F8FAFC"/>
+  </g>
+  <text x="512" y="566" text-anchor="middle" fill="#0B0F1A" font-family="Inter, Space Grotesk, Arial, sans-serif" font-size="92" font-weight="900">AOS</text>
+  <text x="512" y="860" text-anchor="middle" fill="#F8FAFC" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800">AgenticOS</text>
+</svg>

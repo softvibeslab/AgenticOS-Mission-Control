@@ -1,0 +1,154 @@
+[
+  {
+    "name": "LearnHouse",
+    "url": "https://github.com/learnhouse/learnhouse",
+    "type": "LMS open-source",
+    "area": "Plataforma de curso",
+    "value": "Referencia fuerte para alojar cursos: lessons, CMS/headless, API, React/Python, self-host.",
+    "use": "No migrar todavía; usarlo como benchmark de estructura: curso → módulos → lecciones → comunidad → progreso. Considerar self-host si Skool limita la experiencia."
+  },
+  {
+    "name": "GitHub topic: ai-courses",
+    "url": "https://github.com/topics/ai-courses",
+    "type": "Repositorio índice",
+    "area": "Investigación curricular",
+    "value": "Mapa vivo de repos y cursos de IA.",
+    "use": "Revisar semanalmente para detectar temarios, proyectos y recursos que podamos adaptar al curso AgenticOS."
+  },
+  {
+    "name": "awesome-ml-courses",
+    "url": "https://github.com/luspr/awesome-ml-courses",
+    "type": "Awesome list",
+    "area": "Curriculum",
+    "value": "Cursos gratuitos de ML/AI con videos, buen benchmark de temario.",
+    "use": "Tomar secuencia pedagógica y prerequisitos, no copiar profundidad técnica innecesaria."
+  },
+  {
+    "name": "free-ai-resources-x",
+    "url": "https://github.com/CelaDaniel/free-ai-resources-x",
+    "type": "Directorio AI",
+    "area": "Biblioteca de recursos",
+    "value": "Herramientas, APIs, datasets y rutas por nivel.",
+    "use": "Convertir en biblioteca curada para alumnos: herramientas gratuitas por misión del curso."
+  },
+  {
+    "name": "awesome-ai-courses",
+    "url": "https://github.com/Jasonlee1995/awesome-ai-courses",
+    "type": "Awesome list",
+    "area": "Investigación curricular",
+    "value": "Cursos de AI en YouTube por categoría.",
+    "use": "Fuente para módulos complementarios y playlist de aprendizaje opcional."
+  },
+  {
+    "name": "All AI Coursera Courses",
+    "url": "https://github.com/mirzayasirabdullahbaig07/All-AI-Coursera-Courses",
+    "type": "Ruta de certificaciones",
+    "area": "Credibilidad / rutas",
+    "value": "Mapa de cursos/certificaciones AI, ML, MLOps y GenAI.",
+    "use": "Inspirar rutas por nivel: principiante, builder, avanzado."
+  },
+  {
+    "name": "pcuo1404/skool",
+    "url": "https://github.com/pcuo1404/skool",
+    "type": "Análisis Skool",
+    "area": "Comunidad / pricing",
+    "value": "Resumen de features, pricing y lógica de Skool.",
+    "use": "Checklist para configurar comunidad: courses, gamification, posts, pricing, engagement."
+  },
+  {
+    "name": "101.school",
+    "url": "https://github.com/maccman/101-school",
+    "type": "AI course generator",
+    "area": "Generación de cursos",
+    "value": "App TypeScript para cursos generados con IA.",
+    "use": "Referencia para flujo: prompt → outline → lessons → assets. No clonar hasta necesitar app propia."
+  },
+  {
+    "name": "AI course creation tools",
+    "url": "https://github.com/lndbs091/ai-course-creation-tools",
+    "type": "Comparativo herramientas",
+    "area": "Producción curso",
+    "value": "Lista de Coursebox, Mindsmith, iSpring, Courseau, Teachable, etc.",
+    "use": "Seleccionar herramientas por etapa: guion, slides, quiz, LMS, video."
+  },
+  {
+    "name": "YouTube: AI Engineering Academy / Skool build",
+    "url": "https://www.youtube.com/watch?v=H8MBk6qbdHs",
+    "type": "Video benchmark",
+    "area": "Comunidad / oferta",
+    "value": "Caso de construcción de comunidad/academia AI en Skool.",
+    "use": "Extraer estructura de oferta, onboarding, promesa y lecciones para founder community."
+  },
+  {
+    "name": "PalmPoweredCourseGenerator",
+    "url": "https://github.com/mmuddinhamza/PalmPoweredCourseGenerator",
+    "type": "Generador Flask",
+    "area": "Automatización contenido",
+    "value": "Genera contenido educativo dinámico desde un tema usando LLM.",
+    "use": "Patrón mínimo para generador interno de lecciones: tema → explicación → quiz → output markdown."
+  },
+  {
+    "name": "course-builder",
+    "url": "https://github.com/klausners/course-builder",
+    "type": "Claude Code course generator",
+    "area": "Research → curso",
+    "value": "Generador research-driven que lee artículos reales y crea cursos.",
+    "use": "Muy relevante: usar como inspiración para pipeline AgenticOS: fuentes → síntesis → módulos → fact-check → markdown."
+  },
+  {
+    "name": "GitHub topic: skool-community-analytics",
+    "url": "https://github.com/topics/skool-community-analytics",
+    "type": "Repositorio índice",
+    "area": "Analytics comunidad",
+    "value": "Pocos recursos; detectado scraper de posts/cursos Skool.",
+    "use": "Vigilar si aparecen herramientas para métricas de comunidad. No depender de scraping frágil."
+  },
+  {
+    "name": "Community Canvas",
+    "url": "https://community-canvas.org/",
+    "type": "Framework comunidad",
+    "area": "Diseño de comunidad",
+    "value": "Framework para identidad, experiencia y estructura de comunidades significativas.",
+    "use": "Base para reglas, rituales, onboarding, valores, roles, métricas y belonging de AgenticOS."
+  },
+  {
+    "name": "worldmonitor",
+    "url": "https://github.com/koala73/worldmonitor",
+    "type": "Dashboard inteligencia",
+    "area": "Inspiración UX/dashboard",
+    "value": "Dashboard de monitoreo con inteligencia en tiempo real.",
+    "use": "Referencia visual/operativa para futuras pantallas: señales, alertas, feeds, status y command center."
+  },
+  {
+    "name": "MCPMarket Skool API Client",
+    "url": "https://mcpmarket.com/es/server/skool",
+    "type": "MCP / API Skool",
+    "area": "Automatización Skool",
+    "value": "Acceso programático a miembros, posts, cursos y notificaciones.",
+    "use": "Evaluar para automatizar publicación, lectura de comunidad y reportes; requiere auth y revisar límites/riesgos."
+  },
+  {
+    "name": "Claude Code + Skool guide",
+    "url": "https://havstock.com/post/claude-code-skool-complete-guide",
+    "type": "Guía",
+    "area": "MCP / Claude Code",
+    "value": "Guía práctica para conectar Claude Code con Skool.",
+    "use": "Tomar pasos operativos si configuramos Skool MCP con Hermes/Claude Code."
+  },
+  {
+    "name": "louiewoof2026/skool-mcp",
+    "url": "https://github.com/louiewoof2026/skool-mcp",
+    "type": "MCP server",
+    "area": "Automatización Skool",
+    "value": "Servidor MCP TypeScript para interactuar con Skool.",
+    "use": "Candidato principal para pruebas: conectar como MCP aislado y validar herramientas antes de automatizar acciones."
+  },
+  {
+    "name": "Skool MCP open-source post",
+    "url": "https://www.skool.com/ai-agent-academy-6994/skool-mcp-server-now-open-source?p=67b99654",
+    "type": "Post Skool",
+    "area": "Automatización Skool",
+    "value": "Anuncio y contexto del servidor MCP para Skool.",
+    "use": "Referencia de capacidades y comunidad detrás del MCP; útil para troubleshooting."
+  }
+]

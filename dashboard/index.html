@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgenticOS Mission Control</title>
+  <style>
+    :root{--bg:#080b12;--panel:#101725;--panel2:#151f32;--ink:#edf4ff;--muted:#91a0b8;--line:#263348;--a:#70f0c8;--b:#8fb3ff;--c:#ffca6b;--d:#ff7aa8;--ok:#55d68b;--bad:#ff6370}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top left,#1d2b48,#080b12 45%);color:var(--ink);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{position:sticky;top:0;z-index:5;background:rgba(8,11,18,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:18px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    h1{font-size:24px;margin:0}.tag{color:var(--a)}.sub{color:var(--muted);margin-top:4px}.wrap{padding:22px;display:grid;gap:18px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(180deg,rgba(21,31,50,.96),rgba(16,23,37,.96));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 16px 50px rgba(0,0,0,.22)}
+    .span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}@media(max-width:900px){.span3,.span4,.span5,.span7,.span8{grid-column:span 12}.grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr!important}}
+    button,input,select,textarea{background:#0b1120;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit}button{cursor:pointer}button:hover{border-color:var(--a)}textarea{width:100%;min-height:84px}.btn{background:linear-gradient(135deg,#2bffd120,#8fb3ff20);border-color:#36506d}.btn2{background:#121a2b}.danger{border-color:#713646;color:#ffb8c8}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{padding:14px;border:1px solid var(--line);border-radius:16px;background:#0d1423}.num{font-size:28px;font-weight:800}.muted{color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#0c1322;padding:5px 9px;border-radius:999px;color:var(--muted);font-size:12px}.pill.a{color:var(--a)}.pill.b{color:var(--b)}.pill.c{color:var(--c)}.pill.d{color:var(--d)}
+    .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.col h3{margin:0 0 10px}.task{background:#0b1120;border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:10px}.task.done{opacity:.62}.task h4{margin:0 0 8px;font-size:14px}.task small{color:var(--muted)}.checks{margin-top:10px;display:grid;gap:6px}.checks label{display:flex;gap:7px;color:#cbd6e7}.checks input{width:auto}.bar{height:9px;border-radius:20px;background:#0b1120;overflow:hidden;border:1px solid var(--line)}.fill{height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0%}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tab.active{border-color:var(--a);color:var(--a)}.hidden{display:none}.area{border-left:3px solid var(--a);padding-left:12px;margin:12px 0}.member{display:grid;gap:8px}.member b{font-size:16px}.prompt{white-space:pre-wrap;background:#090e19;border:1px solid var(--line);padding:12px;border-radius:12px;color:#cbd6e7}.list{display:grid;gap:8px}.item{padding:10px;border:1px solid var(--line);border-radius:12px;background:#0c1322}.right{margin-left:auto}a{color:var(--a)}
+  </style>
+</head>
+<body>
+<header>
+  <div><h1>AgenticOS <span class="tag">Mission Control</span></h1><div class="sub">Dashboard de acción: metas, tareas, subtareas, contenido, ventas, comunidad y AI ops.</div></div>
+  <div class="row"><button class="btn" onclick="save()">Guardar</button><button onclick="exportData()">Exportar JSON</button><button onclick="document.getElementById('importFile').click()">Importar</button><input id="importFile" type="file" accept=".json" class="hidden" onchange="importData(event)"></div>
+</header>
+<div class="wrap">
+  <section class="grid">
+    <div class="card span3"><div class="muted">Progreso total</div><div class="num" id="totalProgress">0%</div><div class="bar"><div class="fill" id="totalFill"></div></div></div>
+    <div class="card span3"><div class="muted">Tareas abiertas</div><div class="num" id="openTasks">0</div><span class="pill c">foco semanal</span></div>
+    <div class="card span3"><div class="muted">Entregables</div><div class="num" id="deliverables">0</div><span class="pill b">assets + sistemas</span></div>
+    <div class="card span3"><div class="muted">Bloqueos</div><div class="num" id="blockedTasks">0</div><span class="pill d">resolver primero</span></div>
+  </section>
+
+  <section class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('board',this)">Kanban</button><button class="tab" onclick="showTab('plan',this)">Plan paso a paso</button><button class="tab" onclick="showTab('team',this)">Equipo</button><button class="tab" onclick="showTab('content',this)">Contenido</button><button class="tab" onclick="showTab('ai',this)">Hermes + Skills</button><button class="tab" onclick="showTab('resources',this)">Recursos / Wiki</button><button class="tab" onclick="showTab('meeting',this)">Rituales</button>
+    </div>
+
+    <div id="board">
+      <div class="row" style="margin-bottom:12px">
+        <input id="newTitle" placeholder="Nueva tarea: verbo + entregable" style="flex:2">
+        <select id="newArea"></select><select id="newOwner"></select><select id="newStatus"><option>Backlog</option><option>Doing</option><option>Review</option><option>Done</option><option>Blocked</option></select>
+        <button class="btn" onclick="addTask()">Agregar</button>
+      </div>
+      <div class="row" style="margin-bottom:12px"><input id="q" placeholder="Filtrar por texto, owner o área" oninput="render()" style="min-width:280px"><select id="areaFilter" onchange="render()"></select><select id="ownerFilter" onchange="render()"></select></div>
+      <div class="cols" id="kanban"></div>
+    </div>
+
+    <div id="plan" class="hidden"></div>
+    <div id="team" class="hidden"></div>
+    <div id="content" class="hidden"></div>
+    <div id="ai" class="hidden"></div>
+    <div id="resources" class="hidden"></div>
+    <div id="meeting" class="hidden"></div>
+  </section>
+</div>
+<script>
+const defaultResources=[{"name": "LearnHouse", "url": "https://github.com/learnhouse/learnhouse", "type": "LMS open-source", "area": "Plataforma de curso", "value": "Referencia fuerte para alojar cursos: lessons, CMS/headless, API, React/Python, self-host.", "use": "No migrar todavía; usarlo como benchmark de estructura: curso → módulos → lecciones → comunidad → progreso. Considerar self-host si Skool limita la experiencia."}, {"name": "GitHub topic: ai-courses", "url": "https://github.com/topics/ai-courses", "type": "Repositorio índice", "area": "Investigación curricular", "value": "Mapa vivo de repos y cursos de IA.", "use": "Revisar semanalmente para detectar temarios, proyectos y recursos que podamos adaptar al curso AgenticOS."}, {"name": "awesome-ml-courses", "url": "https://github.com/luspr/awesome-ml-courses", "type": "Awesome list", "area": "Curriculum", "value": "Cursos gratuitos de ML/AI con videos, buen benchmark de temario.", "use": "Tomar secuencia pedagógica y prerequisitos, no copiar profundidad técnica innecesaria."}, {"name": "free-ai-resources-x", "url": "https://github.com/CelaDaniel/free-ai-resources-x", "type": "Directorio AI", "area": "Biblioteca de recursos", "value": "Herramientas, APIs, datasets y rutas por nivel.", "use": "Convertir en biblioteca curada para alumnos: herramientas gratuitas por misión del curso."}, {"name": "awesome-ai-courses", "url": "https://github.com/Jasonlee1995/awesome-ai-courses", "type": "Awesome list", "area": "Investigación curricular", "value": "Cursos de AI en YouTube por categoría.", "use": "Fuente para módulos complementarios y playlist de aprendizaje opcional."}, {"name": "All AI Coursera Courses", "url": "https://github.com/mirzayasirabdullahbaig07/All-AI-Coursera-Courses", "type": "Ruta de certificaciones", "area": "Credibilidad / rutas", "value": "Mapa de cursos/certificaciones AI, ML, MLOps y GenAI.", "use": "Inspirar rutas por nivel: principiante, builder, avanzado."}, {"name": "pcuo1404/skool", "url": "https://github.com/pcuo1404/skool", "type": "Análisis Skool", "area": "Comunidad / pricing", "value": "Resumen de features, pricing y lógica de Skool.", "use": "Checklist para configurar comunidad: courses, gamification, posts, pricing, engagement."}, {"name": "101.school", "url": "https://github.com/maccman/101-school", "type": "AI course generator", "area": "Generación de cursos", "value": "App TypeScript para cursos generados con IA.", "use": "Referencia para flujo: prompt → outline → lessons → assets. No clonar hasta necesitar app propia."}, {"name": "AI course creation tools", "url": "https://github.com/lndbs091/ai-course-creation-tools", "type": "Comparativo herramientas", "area": "Producción curso", "value": "Lista de Coursebox, Mindsmith, iSpring, Courseau, Teachable, etc.", "use": "Seleccionar herramientas por etapa: guion, slides, quiz, LMS, video."}, {"name": "YouTube: AI Engineering Academy / Skool build", "url": "https://www.youtube.com/watch?v=H8MBk6qbdHs", "type": "Video benchmark", "area": "Comunidad / oferta", "value": "Caso de construcción de comunidad/academia AI en Skool.", "use": "Extraer estructura de oferta, onboarding, promesa y lecciones para founder community."}, {"name": "PalmPoweredCourseGenerator", "url": "https://github.com/mmuddinhamza/PalmPoweredCourseGenerator", "type": "Generador Flask", "area": "Automatización contenido", "value": "Genera contenido educativo dinámico desde un tema usando LLM.", "use": "Patrón mínimo para generador interno de lecciones: tema → explicación → quiz → output markdown."}, {"name": "course-builder", "url": "https://github.com/klausners/course-builder", "type": "Claude Code course generator", "area": "Research → curso", "value": "Generador research-driven que lee artículos reales y crea cursos.", "use": "Muy relevante: usar como inspiración para pipeline AgenticOS: fuentes → síntesis → módulos → fact-check → markdown."}, {"name": "GitHub topic: skool-community-analytics", "url": "https://github.com/topics/skool-community-analytics", "type": "Repositorio índice", "area": "Analytics comunidad", "value": "Pocos recursos; detectado scraper de posts/cursos Skool.", "use": "Vigilar si aparecen herramientas para métricas de comunidad. No depender de scraping frágil."}, {"name": "Community Canvas", "url": "https://community-canvas.org/", "type": "Framework comunidad", "area": "Diseño de comunidad", "value": "Framework para identidad, experiencia y estructura de comunidades significativas.", "use": "Base para reglas, rituales, onboarding, valores, roles, métricas y belonging de AgenticOS."}, {"name": "worldmonitor", "url": "https://github.com/koala73/worldmonitor", "type": "Dashboard inteligencia", "area": "Inspiración UX/dashboard", "value": "Dashboard de monitoreo con inteligencia en tiempo real.", "use": "Referencia visual/operativa para futuras pantallas: señales, alertas, feeds, status y command center."}, {"name": "MCPMarket Skool API Client", "url": "https://mcpmarket.com/es/server/skool", "type": "MCP / API Skool", "area": "Automatización Skool", "value": "Acceso programático a miembros, posts, cursos y notificaciones.", "use": "Evaluar para automatizar publicación, lectura de comunidad y reportes; requiere auth y revisar límites/riesgos."}, {"name": "Claude Code + Skool guide", "url": "https://havstock.com/post/claude-code-skool-complete-guide", "type": "Guía", "area": "MCP / Claude Code", "value": "Guía práctica para conectar Claude Code con Skool.", "use": "Tomar pasos operativos si configuramos Skool MCP con Hermes/Claude Code."}, {"name": "louiewoof2026/skool-mcp", "url": "https://github.com/louiewoof2026/skool-mcp", "type": "MCP server", "area": "Automatización Skool", "value": "Servidor MCP TypeScript para interactuar con Skool.", "use": "Candidato principal para pruebas: conectar como MCP aislado y validar herramientas antes de automatizar acciones."}, {"name": "Skool MCP open-source post", "url": "https://www.skool.com/ai-agent-academy-6994/skool-mcp-server-now-open-source?p=67b99654", "type": "Post Skool", "area": "Automatización Skool", "value": "Anuncio y contexto del servidor MCP para Skool.", "use": "Referencia de capacidades y comunidad detrás del MCP; útil para troubleshooting."}];
+const seed={
+ members:[
+  {name:'Vivi',role:'Growth Marketing & Event Coordinator',links:['https://www.instagram.com/vmorentin/','https://www.linkedin.com/in/vivianamorentin/'],superpowers:['eventos','growth','alianzas','comunidad','follow-up humano']},
+  {name:'Omar',role:'Mercadólogo + producción/edición de contenido + AI',links:[],superpowers:['contenido','edición','ads','storytelling visual','producción']},
+  {name:'Chris',role:'Ventas + contenido + workflows + video AI/HeyGen/Premiere',links:['https://www.instagram.com/sales_academy_platform/'],superpowers:['ventas','scripts','workflows','HeyGen','video AI']},
+  {name:'Roger',role:'Forward Deployed Engineer + Android Senior + Leadership/Mentor Coach',links:['https://www.linkedin.com/in/rogeliogarciavital/'],superpowers:['Hermes','arquitectura','automatización','producto','coaching','delivery']}
+ ],
+ areas:['Estrategia & Oferta','Growth & Eventos','Ventas & Partnerships','Contenido & Producción','Tech / Hermes / AI','Comunidad / Skool','Operaciones'],
+ tasks:[
+  t('Definir promesa central: “crea tu avatar/agente IA y opera como System Builder”','Estrategia & Oferta','Roger','Doing',['Propuesta 1 línea','Dolor/agitación','Resultado medible','CTA founder']),
+  t('Cerrar founder offer $29/mes y condiciones','Estrategia & Oferta','Chris','Backlog',['Precio','Bonos','Garantía simple','Fecha límite']),
+  t('Crear mapa de escalera Gratis → Low ticket → Bootcamp → High ticket → DFY','Estrategia & Oferta','Roger','Backlog',['Oferta por nivel','Entregable por nivel','Tiempo de entrega','Precio objetivo']),
+  t('Actualizar About de Skool con posicionamiento System Builder','Comunidad / Skool','Vivi','Doing',['Headline','Quién es para','Qué obtienen','Reglas de energía']),
+  t('Crear onboarding con 3 preguntas de entrada','Comunidad / Skool','Vivi','Backlog',['Meta actual','Bloqueo principal','Qué quiere construir con IA']),
+  t('Diseñar ritual semanal: Demo Monday, Build Sprint, Wins Friday','Comunidad / Skool','Vivi','Backlog',['Calendario','Formato','Responsable','Prompt de post']),
+  t('Terminar lead magnet “Avatar IA en 60 minutos”','Contenido & Producción','Omar','Doing',['Guion','Checklist','Demo','Miniatura','CTA']),
+  t('Grabar demo HeyGen del avatar fundador','Contenido & Producción','Chris','Backlog',['Script 60s','Avatar','Captions','Export vertical']),
+  t('Crear 10 clips cortos para captación','Contenido & Producción','Omar','Backlog',['Hooks','B-roll','Edición','Publicación']),
+  t('Crear primer webinar/evento de conversión','Growth & Eventos','Vivi','Backlog',['Tema','Landing/post','Recordatorios','Lista invitados']),
+  t('Lista de 50 prospects founder members','Ventas & Partnerships','Chris','Backlog',['Segmentos','Lista','Mensaje DM','Seguimiento']),
+  t('Crear script de venta consultiva para founder offer','Ventas & Partnerships','Chris','Backlog',['Diagnóstico','Objeciones','Cierre','Follow-up']),
+  t('Conectar Hermes como copiloto operativo del proyecto','Tech / Hermes / AI','Roger','Doing',['Prompts','Kanban','Reportes semanales','Bot Telegram']),
+  t('Crear prompts por área para acelerar ejecución','Tech / Hermes / AI','Roger','Backlog',['Growth','Ventas','Contenido','Producto','Operaciones']),
+  t('Dashboard: revisar, asignar y actualizar cada lunes','Operaciones','Roger','Review',['Abrir dashboard','Revisar bloqueos','Mover prioridades','Guardar JSON'])
+ ],
+ content:[
+  {type:'Reel',owner:'Omar',idea:'Antes: “uso IA para jugar”. Después: “uso IA para crear sistemas que venden”.',status:'Idea'},
+  {type:'Reel',owner:'Chris',idea:'Cómo un avatar HeyGen puede responder dudas frecuentes y vender mientras duermes.',status:'Idea'},
+  {type:'Carrusel',owner:'Vivi',idea:'Los 5 rituales de un System Builder dentro de AgenticOS.',status:'Idea'},
+  {type:'Live/Evento',owner:'Vivi',idea:'Construye tu primer Avatar IA en 60 minutos.',status:'Plan'},
+  {type:'Demo',owner:'Roger',idea:'Hermes + Kanban + agentes: cómo organizamos el proyecto con IA.',status:'Plan'}
+ ],
+ resources: defaultResources,
+ rituals:[
+  {name:'Lunes 30 min — Sprint Planning',output:'3 prioridades, responsables, bloqueos'},
+  {name:'Miércoles 20 min — Build Review',output:'demo o evidencia, no discurso'},
+  {name:'Viernes 30 min — Wins + Pipeline',output:'resultados, aprendizajes, siguiente CTA'},
+  {name:'Diario async — Check-in Hermes',output:'ayer / hoy / bloqueo / ayuda que necesito'}
+ ],
+ skills:[
+  ['hermes-project-ops-launch','Crear workspace operativo: plan, dashboard, Kanban, prompts, perfil Hermes.'],
+  ['writing-plans','Convertir ideas en tareas pequeñas con archivos, pasos y verificación.'],
+  ['kanban-orchestrator / kanban-worker','Coordinar ejecución multiagente con tablero durable.'],
+  ['hermes-agent','Perfiles, gateway, Telegram, cron, MCPs, herramientas y automatización.'],
+  ['native-mcp','Conectar herramientas externas como MCPs cuando haya API/CLI útil.'],
+  ['google-workspace','Calendar, Docs, Drive, Sheets para operación del equipo.'],
+  ['notion / obsidian','Base de conocimiento, notas, briefs y assets.'],
+  ['local-business-social-growth','Auditoría social, monetización, eventos, outreach local/community.'],
+  ['youtube-content','Transcripts, resúmenes, hilos, blogs y reutilización de videos.'],
+  ['humanizer','Pulir copy para que suene humano, mexicano y no genérico.'],
+  ['baoyu-infographic / baoyu-comic','Material educativo visual para explicar AgenticOS.'],
+  ['powerpoint','Pitch decks, clase, workshop y propuestas comerciales.'],
+  ['whatsapp-messaging / imessage','Seguimiento y coordinación por mensajería cuando se habilite.'],
+  ['cronjob','Reportes automáticos semanales y recordatorios.']
+ ]
+};
+function t(title,area,owner,status,subtasks){return {id:crypto.randomUUID(),title,area,owner,status,subtasks:subtasks.map(x=>({text:x,done:false})),deliverable:subtasks[0]||'',notes:''}}
+let data=JSON.parse(localStorage.getItem('agenticos-dashboard')||'null')||seed;
+function save(){localStorage.setItem('agenticos-dashboard',JSON.stringify(data));flash('Guardado en este navegador')}
+function flash(msg){document.querySelector('h1').innerHTML='AgenticOS <span class="tag">Mission Control</span> <span class="pill a">'+msg+'</span>';setTimeout(()=>document.querySelector('h1').innerHTML='AgenticOS <span class="tag">Mission Control</span>',1400)}
+function pct(task){let n=task.subtasks.length;if(!n)return task.status==='Done'?100:0;return Math.round(task.subtasks.filter(s=>s.done).length/n*100)}
+function setOptions(){['newArea','areaFilter'].forEach(id=>{let el=document.getElementById(id);el.innerHTML=(id==='areaFilter'?'<option value="">Todas las áreas</option>':'')+data.areas.map(a=>`<option>${a}</option>`).join('')});['newOwner','ownerFilter'].forEach(id=>{let el=document.getElementById(id);el.innerHTML=(id==='ownerFilter'?'<option value="">Todos</option>':'')+data.members.map(m=>`<option>${m.name}</option>`).join('')})}
+function render(){setOptions();if(!data.resources)data.resources=defaultResources;renderKpis();renderKanban();renderPlan();renderTeam();renderContent();renderAI();renderResources();renderMeeting();save()}
+function renderKpis(){let all=data.tasks, done=all.filter(x=>x.status==='Done').length, prog=all.length?Math.round(all.reduce((a,t)=>a+pct(t),0)/all.length):0;totalProgress.textContent=prog+'%';totalFill.style.width=prog+'%';openTasks.textContent=all.filter(x=>!['Done'].includes(x.status)).length;deliverables.textContent=all.length;blockedTasks.textContent=all.filter(x=>x.status==='Blocked').length}
+function renderKanban(){let statuses=['Backlog','Doing','Review','Done','Blocked'], q=(document.getElementById('q')?.value||'').toLowerCase(), af=areaFilter.value, of=ownerFilter.value;kanban.innerHTML=statuses.map(st=>`<div class="col"><h3>${st}</h3>${data.tasks.filter(x=>x.status===st && (!af||x.area===af) && (!of||x.owner===of) && (x.title+x.owner+x.area).toLowerCase().includes(q)).map(taskHtml).join('')}</div>`).join('')}
+function taskHtml(x){return `<div class="task ${x.status==='Done'?'done':''}"><h4>${x.title}</h4><div class="row"><span class="pill a">${x.owner}</span><span class="pill b">${x.area}</span><span class="pill c">${pct(x)}%</span></div><div class="bar" style="margin-top:8px"><div class="fill" style="width:${pct(x)}%"></div></div><div class="checks">${x.subtasks.map((s,i)=>`<label><input type="checkbox" ${s.done?'checked':''} onchange="toggleSub('${x.id}',${i})">${s.text}</label>`).join('')}</div><div class="row" style="margin-top:10px"><select onchange="moveTask('${x.id}',this.value)">${['Backlog','Doing','Review','Done','Blocked'].map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select><button onclick="addSub('${x.id}')">+ subtarea</button><button class="danger" onclick="delTask('${x.id}')">borrar</button></div><textarea placeholder="Notas / evidencia" onchange="note('${x.id}',this.value)">${x.notes||''}</textarea></div>`}
+function toggleSub(id,i){let x=data.tasks.find(t=>t.id===id);x.subtasks[i].done=!x.subtasks[i].done;if(x.subtasks.every(s=>s.done))x.status='Done';render()}
+function moveTask(id,st){data.tasks.find(t=>t.id===id).status=st;render()}
+function note(id,v){data.tasks.find(t=>t.id===id).notes=v;save()}
+function addSub(id){let text=prompt('Subtarea');if(!text)return;data.tasks.find(t=>t.id===id).subtasks.push({text,done:false});render()}
+function delTask(id){if(confirm('¿Borrar tarea?')){data.tasks=data.tasks.filter(t=>t.id!==id);render()}}
+function addTask(){if(!newTitle.value.trim())return;data.tasks.unshift(t(newTitle.value.trim(),newArea.value,newOwner.value,newStatus.value,['Definir output','Ejecutar','Subir evidencia']));newTitle.value='';render()}
+function renderPlan(){plan.innerHTML=data.areas.map(a=>`<div class="area"><h3>${a}</h3><ol>${data.tasks.filter(t=>t.area===a).map(t=>`<li><b>${t.title}</b> — ${t.owner}<br><span class="muted">Paso a paso: ${t.subtasks.map(s=>s.text).join(' → ')}</span></li>`).join('')}</ol></div>`).join('')}
+function renderTeam(){team.innerHTML='<div class="grid">'+data.members.map(m=>`<div class="card span3 member"><b>${m.name}</b><span class="muted">${m.role}</span><div>${m.superpowers.map(s=>`<span class="pill a">${s}</span>`).join(' ')}</div><small>${m.links.map(l=>`<a href="${l}" target="_blank">link</a>`).join(' · ')}</small><b>Dueño de:</b>${data.tasks.filter(t=>t.owner===m.name).map(t=>`<div class="item">${t.title}<br><span class="muted">${t.status} · ${pct(t)}%</span></div>`).join('')}</div>`).join('')+'</div>'}
+function renderContent(){content.innerHTML='<div class="row"><button class="btn" onclick="addContent()">Agregar pieza</button></div><div class="list">'+data.content.map((c,i)=>`<div class="item"><div class="row"><span class="pill b">${c.type}</span><span class="pill a">${c.owner}</span><select onchange="data.content[${i}].status=this.value;render()"><option ${c.status==='Idea'?'selected':''}>Idea</option><option ${c.status==='Plan'?'selected':''}>Plan</option><option ${c.status==='Producción'?'selected':''}>Producción</option><option ${c.status==='Publicado'?'selected':''}>Publicado</option></select></div><b>${c.idea}</b></div>`).join('')+'</div>'}
+function addContent(){let idea=prompt('Idea de contenido');if(!idea)return;data.content.unshift({type:'Reel',owner:'Omar',idea,status:'Idea'});render()}
+function renderAI(){ai.innerHTML=`<h3>Ecosistema AI/Hermes recomendado</h3><p class="muted">Usar skills existentes primero. Nada de stack nuevo hasta que duela.</p><div class="list">${data.skills.map(s=>`<div class="item"><b>${s[0]}</b><br><span class="muted">${s[1]}</span></div>`).join('')}</div><h3>Prompt maestro</h3><div class="prompt">Actúa como operador AgenticOS. Contexto: equipo de 4 (Vivi growth/eventos, Omar marketing/producción, Chris ventas/workflows/video AI, Roger tech/Hermes/producto). Objetivo: convertir ideas en entregables semanales. Dame: 1) objetivo medible, 2) tareas por área, 3) owner, 4) subtareas, 5) asset final, 6) siguiente acción de 15 minutos.</div>`}
+
+function renderResources(){
+  let areas=[...new Set((data.resources||[]).map(r=>r.area))];
+  resources.innerHTML=`<div class="row" style="margin-bottom:12px"><button class="btn" onclick="addResource()">Agregar recurso</button><input id="rq" placeholder="Buscar recurso, área, herramienta" oninput="renderResources()" style="min-width:280px"><select id="ra" onchange="renderResources()"><option value="">Todas las áreas</option>${areas.map(a=>`<option>${a}</option>`).join('')}</select></div><p class="muted">Wiki viva: herramientas, repos, MCPs y frameworks conectados a la creación del curso. Regla: cada recurso debe decir qué aporta y cómo se usa.</p><div class="list" id="resourceList"></div>`;
+  let q=(document.getElementById('rq')?.value||'').toLowerCase(), a=document.getElementById('ra')?.value||'';
+  resourceList.innerHTML=(data.resources||[]).filter(r=>(!a||r.area===a)&&(`${r.name} ${r.type} ${r.area} ${r.value} ${r.use}`.toLowerCase().includes(q))).map((r,i)=>`<div class="item"><div class="row"><span class="pill a">${r.area}</span><span class="pill b">${r.type}</span><button class="right" onclick="editResource(${i})">editar</button></div><h3 style="margin:.4rem 0"><a href="${r.url}" target="_blank">${r.name}</a></h3><b>Aporta:</b> <span class="muted">${r.value}</span><br><b>Relación con el curso:</b> <span class="muted">${r.use}</span></div>`).join('');
+}
+function addResource(){
+  let name=prompt('Nombre del recurso'); if(!name)return;
+  let url=prompt('URL')||'';
+  let area=prompt('Área')||'Recursos';
+  let value=prompt('¿Qué aporta?')||'';
+  let use=prompt('¿Cómo se relaciona con el curso?')||'';
+  (data.resources=data.resources||[]).unshift({name,url,type:'Manual',area,value,use}); render();
+}
+function editResource(i){
+  let r=data.resources[i];
+  r.value=prompt('¿Qué aporta?',r.value)||r.value;
+  r.use=prompt('¿Cómo se relaciona con el curso?',r.use)||r.use;
+  render();
+}
+
+function renderMeeting(){meeting.innerHTML='<div class="list">'+data.rituals.map(r=>`<div class="item"><b>${r.name}</b><br><span class="muted">Output: ${r.output}</span></div>`).join('')+'</div><h3>Check-in diario para Telegram/Hermes</h3><div class="prompt">Ayer terminé:\nHoy voy a entregar:\nEstoy bloqueado por:\nNecesito de alguien:\nEvidencia/link:</div>'}
+function showTab(id,btn){['board','plan','team','content','ai','resources','meeting'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='agenticos-dashboard.json';a.click()}
+function importData(e){let f=e.target.files[0];if(!f)return;f.text().then(txt=>{data=JSON.parse(txt);render()})}
+render();
+</script>
+</body>
+</html>

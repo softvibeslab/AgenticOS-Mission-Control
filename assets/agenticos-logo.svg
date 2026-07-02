@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="AgenticOS by Softvibes logo">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#050816"/>
+    </radialGradient>
+    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#06B6D4"/>
+      <stop offset="0.55" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <g fill="none" stroke="url(#g1)" stroke-width="18" opacity="0.78">
+    <path d="M512 512 L274 330"/>
+    <path d="M512 512 L760 340"/>
+    <path d="M512 512 L508 790"/>
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="512" cy="512" r="118" fill="#050816" stroke="url(#g1)" stroke-width="26"/>
+    <circle cx="274" cy="330" r="58" fill="#050816" stroke="#06B6D4" stroke-width="20"/>
+    <circle cx="760" cy="340" r="58" fill="#050816" stroke="#7C3AED" stroke-width="20"/>
+    <circle cx="508" cy="790" r="58" fill="#050816" stroke="#F97316" stroke-width="20"/>
+    <circle cx="512" cy="512" r="34" fill="#F8FAFC" opacity="0.92"/>
+  </g>
+</svg>
