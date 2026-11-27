@@ -1,0 +1,429 @@
+{
+ "c_aprendamos": {
+  "term": "Aprendamos Marketing",
+  "country": "MX",
+  "total_reported": 6,
+  "captured": 5,
+  "captcha": false
+ },
+ "c_chase": {
+  "term": "Chase AI",
+  "country": "ALL",
+  "total_reported": 205,
+  "captured": 37,
+  "captcha": false
+ },
+ "c_despegue": {
+  "term": "Despegue",
+  "country": "MX",
+  "total_reported": 795,
+  "captured": 64,
+  "captcha": false
+ },
+ "c_happpy": {
+  "term": "Happpy",
+  "country": "MX",
+  "total_reported": 4,
+  "captured": 2,
+  "captcha": false
+ },
+ "c_iebs": {
+  "term": "IEBS inteligencia artificial",
+  "country": "ALL",
+  "total_reported": 5,
+  "captured": 5,
+  "captcha": false
+ },
+ "c_innovablack": {
+  "term": "InnovaBlack",
+  "country": "ALL",
+  "total_reported": 549,
+  "captured": 60,
+  "captcha": false
+ },
+ "c_mercatitlan": {
+  "term": "Mercatitlán",
+  "country": "MX",
+  "total_reported": 52,
+  "captured": 52,
+  "captcha": false
+ },
+ "c_platzi": {
+  "term": "Platzi inteligencia artificial",
+  "country": "MX",
+  "total_reported": 142,
+  "captured": 70,
+  "captcha": false
+ },
+ "c_solarte": {
+  "term": "Luis Solarte",
+  "country": "ALL",
+  "total_reported": 0,
+  "captured": 0,
+  "captcha": false
+ },
+ "c_solarte2": {
+  "term": "Solarte",
+  "country": "ALL",
+  "total_reported": 88,
+  "captured": 44,
+  "captcha": false
+ },
+ "g_comunidad": {
+  "term": "comunidad de IA",
+  "country": "MX",
+  "total_reported": 1492,
+  "captured": 60,
+  "captcha": false
+ },
+ "g_masterclass": {
+  "term": "masterclass inteligencia artificial",
+  "country": "MX",
+  "total_reported": 176,
+  "captured": 50,
+  "captcha": false
+ },
+ "g_skool": {
+  "term": "Skool",
+  "country": "MX",
+  "total_reported": 1634,
+  "captured": 57,
+  "captcha": false
+ },
+ "g_taller": {
+  "term": "taller de inteligencia artificial",
+  "country": "MX",
+  "total_reported": 913,
+  "captured": 57,
+  "captcha": false
+ },
+ "t11_curso_gratis": {
+  "term": "curso de IA gratis",
+  "country": "MX",
+  "total_reported": 1109,
+  "captured": 59,
+  "captcha": false
+ },
+ "t11_principiantes": {
+  "term": "inteligencia artificial para principiantes",
+  "country": "MX",
+  "total_reported": 219,
+  "captured": 50,
+  "captcha": false
+ },
+ "t12_claude": {
+  "term": "Claude IA",
+  "country": "MX",
+  "total_reported": 2855,
+  "captured": 69,
+  "captcha": false
+ },
+ "t12_curso_chatgpt": {
+  "term": "curso de ChatGPT",
+  "country": "MX",
+  "total_reported": 561,
+  "captured": 46,
+  "captcha": false
+ },
+ "t12_gemini": {
+  "term": "Gemini IA",
+  "country": "MX",
+  "total_reported": 987,
+  "captured": 68,
+  "captcha": false
+ },
+ "t12_mejor_ia": {
+  "term": "mejor IA para trabajar",
+  "country": "MX",
+  "total_reported": 1552,
+  "captured": 57,
+  "captcha": false
+ },
+ "t13_chatgpt_trabajo": {
+  "term": "ChatGPT en tu trabajo",
+  "country": "MX",
+  "total_reported": 552,
+  "captured": 47,
+  "captcha": false
+ },
+ "t13_ingenieria_prompts": {
+  "term": "ingeniería de prompts",
+  "country": "MX",
+  "total_reported": 171,
+  "captured": 59,
+  "captcha": false
+ },
+ "t13_prompts": {
+  "term": "prompts para ChatGPT",
+  "country": "MX",
+  "total_reported": 366,
+  "captured": 66,
+  "captcha": false
+ },
+ "t14_noticias": {
+  "term": "noticias de inteligencia artificial",
+  "country": "MX",
+  "total_reported": 314,
+  "captured": 49,
+  "captcha": false
+ },
+ "t14_quedarte_atras": {
+  "term": "no te quedes atrás inteligencia artificial",
+  "country": "MX",
+  "total_reported": 64,
+  "captured": 57,
+  "captcha": false
+ },
+ "t14_quitar_trabajo": {
+  "term": "la IA te va a quitar el trabajo",
+  "country": "MX",
+  "total_reported": 5285,
+  "captured": 49,
+  "captcha": false
+ },
+ "t21_notebooklm": {
+  "term": "NotebookLM",
+  "country": "MX",
+  "total_reported": 75,
+  "captured": 61,
+  "captcha": false
+ },
+ "t21_notion_ia": {
+  "term": "Notion IA",
+  "country": "MX",
+  "total_reported": 46,
+  "captured": 46,
+  "captcha": false
+ },
+ "t21_segundo_cerebro": {
+  "term": "segundo cerebro",
+  "country": "MX",
+  "total_reported": 5327,
+  "captured": 50,
+  "captcha": false
+ },
+ "t22_base_conocimiento": {
+  "term": "base de conocimiento con IA",
+  "country": "MX",
+  "total_reported": 45,
+  "captured": 44,
+  "captcha": false
+ },
+ "t22_chatbot_documentos": {
+  "term": "chatbot con tus documentos",
+  "country": "ALL",
+  "total_reported": 20,
+  "captured": 20,
+  "captcha": false
+ },
+ "t22_entrena_ia": {
+  "term": "entrena la IA con la información de tu negocio",
+  "country": "MX",
+  "total_reported": 0,
+  "captured": 0,
+  "captcha": false
+ },
+ "t23_asistente_negocio": {
+  "term": "asistente de IA para tu negocio",
+  "country": "MX",
+  "total_reported": 226,
+  "captured": 59,
+  "captcha": false
+ },
+ "t23_gpt_personalizado": {
+  "term": "GPT personalizado",
+  "country": "ALL",
+  "total_reported": 198,
+  "captured": 52,
+  "captcha": false
+ },
+ "t23_gpts": {
+  "term": "GPTs personalizados",
+  "country": "MX",
+  "total_reported": 0,
+  "captured": 0,
+  "captcha": false
+ },
+ "t23_proyectos": {
+  "term": "proyectos de ChatGPT",
+  "country": "MX",
+  "total_reported": 293,
+  "captured": 58,
+  "captcha": false
+ },
+ "t24_plantillas": {
+  "term": "plantillas de prompts",
+  "country": "MX",
+  "total_reported": 175,
+  "captured": 57,
+  "captcha": false
+ },
+ "t24_prompts_gratis": {
+  "term": "prompts gratis",
+  "country": "MX",
+  "total_reported": 217,
+  "captured": 60,
+  "captcha": false
+ },
+ "t31_crear_agente": {
+  "term": "crear agente de IA",
+  "country": "MX",
+  "total_reported": 293,
+  "captured": 50,
+  "captcha": false
+ },
+ "t31_sin_programar": {
+  "term": "agente de IA sin programar",
+  "country": "MX",
+  "total_reported": 154,
+  "captured": 69,
+  "captcha": false
+ },
+ "t32_agentes": {
+  "term": "agentes de IA",
+  "country": "MX",
+  "total_reported": 2376,
+  "captured": 50,
+  "captcha": false
+ },
+ "t32_ai_agents": {
+  "term": "AI agents",
+  "country": "MX",
+  "total_reported": 56,
+  "captured": 54,
+  "captcha": false
+ },
+ "t33_automatizar": {
+  "term": "automatizar con IA",
+  "country": "MX",
+  "total_reported": 1386,
+  "captured": 59,
+  "captcha": false
+ },
+ "t33_make_zapier": {
+  "term": "automatizaciones Make Zapier",
+  "country": "ALL",
+  "total_reported": 8,
+  "captured": 8,
+  "captcha": false
+ },
+ "t33_mcp": {
+  "term": "MCP Claude",
+  "country": "ALL",
+  "total_reported": 259,
+  "captured": 60,
+  "captcha": false
+ },
+ "t33_n8n": {
+  "term": "n8n",
+  "country": "MX",
+  "total_reported": 13078,
+  "captured": 47,
+  "captcha": false
+ },
+ "t34_agente_wa": {
+  "term": "agente de IA para WhatsApp",
+  "country": "MX",
+  "total_reported": 770,
+  "captured": 67,
+  "captcha": false
+ },
+ "t34_chatbot_wa": {
+  "term": "chatbot WhatsApp IA",
+  "country": "MX",
+  "total_reported": 131,
+  "captured": 67,
+  "captcha": false
+ },
+ "t41_anuncios_ia": {
+  "term": "anuncios con IA",
+  "country": "MX",
+  "total_reported": 2353,
+  "captured": 60,
+  "captcha": false
+ },
+ "t41_meta_ads_ia": {
+  "term": "Meta Ads con inteligencia artificial",
+  "country": "MX",
+  "total_reported": 160,
+  "captured": 53,
+  "captcha": false
+ },
+ "t42_avatar": {
+  "term": "avatar IA",
+  "country": "MX",
+  "total_reported": 449,
+  "captured": 59,
+  "captcha": false
+ },
+ "t42_clon": {
+  "term": "clon digital",
+  "country": "MX",
+  "total_reported": 41,
+  "captured": 38,
+  "captcha": false
+ },
+ "t42_heygen": {
+  "term": "HeyGen",
+  "country": "MX",
+  "total_reported": 158,
+  "captured": 74,
+  "captcha": false
+ },
+ "t43_agente_ventas": {
+  "term": "agente de ventas IA",
+  "country": "MX",
+  "total_reported": 328,
+  "captured": 58,
+  "captcha": false
+ },
+ "t43_automatizar_ventas": {
+  "term": "automatizar ventas con IA",
+  "country": "MX",
+  "total_reported": 290,
+  "captured": 47,
+  "captcha": false
+ },
+ "t43_embudo_ia": {
+  "term": "embudo de ventas con IA",
+  "country": "MX",
+  "total_reported": 47,
+  "captured": 47,
+  "captcha": false
+ },
+ "t44_agencia_ia": {
+  "term": "agencia de automatización con IA",
+  "country": "MX",
+  "total_reported": 60,
+  "captured": 50,
+  "captcha": false
+ },
+ "t44_consultoria": {
+  "term": "consultoría de IA",
+  "country": "MX",
+  "total_reported": 328,
+  "captured": 59,
+  "captcha": false
+ },
+ "t44_departamento_ia": {
+  "term": "departamento de IA",
+  "country": "MX",
+  "total_reported": 336,
+  "captured": 58,
+  "captcha": false
+ },
+ "t44_implementar": {
+  "term": "implementar IA en tu empresa",
+  "country": "MX",
+  "total_reported": 122,
+  "captured": 46,
+  "captcha": false
+ },
+ "t44_pymes": {
+  "term": "IA para pymes",
+  "country": "MX",
+  "total_reported": 112,
+  "captured": 64,
+  "captcha": false
+ }
+}

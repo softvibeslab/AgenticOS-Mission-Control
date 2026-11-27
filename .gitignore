@@ -23,3 +23,9 @@ tmp/
 # Browser exports / local backups
 *.bak
 *.backup
+
+# Método de contenido: datos crudos de investigación (pesados, regenerables)
+marketing/04_metodo_contenido/03_research_ads/_raw/
+marketing/04_metodo_contenido/03_research_ads/_work/all_ads_raw.json
+marketing/04_metodo_contenido/01_skool/_raw/
+marketing/04_metodo_contenido/04_research_viral/_raw/
