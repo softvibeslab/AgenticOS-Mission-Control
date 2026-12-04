@@ -1,0 +1,99 @@
+/* AgenticOS · Brand Book v1.0 — tokens y componentes compartidos */
+:root{
+  --negro:#070B0B;--grafito:#111817;--acero:#25302E;--niebla:#8E9C98;--blanco:#F5F7F4;
+  --verde:#2EF59B;--menta:#82E596;--cristal:#C3F7E6;--esmeralda:#0B7A4B;--bosque:#0E3B2A;
+  /* alias heredados: las páginas antiguas usan estos nombres */
+  --bg:var(--negro);--bg2:var(--grafito);--lime:var(--verde);--cyan:var(--verde);--ink:var(--blanco);--muted:var(--niebla);--line:var(--acero);
+  --display:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;
+  --glow:0 0 18px rgba(46,245,155,.45),0 0 2px rgba(46,245,155,.9);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--negro);color:var(--blanco);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--verde);color:var(--negro)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+/* Tipografía */
+.display{font-family:var(--display);font-weight:900;letter-spacing:-.035em;word-spacing:.06em;line-height:1;text-transform:none}
+.hl,.lime{color:var(--verde)}
+.hl{background:none;padding:0}
+.kicker{color:var(--verde);font-weight:600;font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;margin:0 0 16px}
+h2.display{font-size:clamp(2.1rem,5vw,3.6rem);margin:0 0 22px}
+p.lead{font-size:1.12rem;color:#C9D1CE;max-width:40em}
+p.lead strong{color:var(--blanco)}
+
+/* Logo */
+.badge{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--blanco)}
+.badge svg{flex:none;display:block}
+.badge b{font:800 1.28rem/1 var(--display);letter-spacing:-.035em;color:var(--blanco);background:none;padding:0}
+.badge b i{font-style:normal;color:var(--verde)}
+.badge span{color:var(--niebla);font-size:.66rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin-left:2px}
+
+/* Navegación */
+nav.top{position:sticky;top:0;z-index:10;background:rgba(7,11,11,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--acero)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+nav.top .links{display:flex;gap:26px;font-size:.92rem;color:#C9D1CE}
+nav.top .links a{text-decoration:none}nav.top .links a:hover{color:var(--verde)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 1rem/1 var(--display);letter-spacing:-.01em;text-decoration:none;padding:16px 22px;border-radius:12px;border:1px solid var(--verde);transition:transform .15s,box-shadow .15s,background .15s}
+.btn.solid{background:var(--verde);color:var(--negro);box-shadow:0 0 0 rgba(46,245,155,0)}
+.btn.solid:hover{box-shadow:0 0 28px rgba(46,245,155,.45)}
+.btn.ghost{color:var(--blanco);border-color:var(--acero);background:rgba(195,247,230,.03)}
+.btn.ghost:hover{border-color:var(--verde);color:var(--verde)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+.btn.sm{padding:11px 15px;font-size:.9rem;border-radius:10px}
+
+/* Secciones y tarjetas de cristal */
+section{padding:96px 0;border-bottom:1px solid var(--acero)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(160deg,rgba(195,247,230,.07),rgba(195,247,230,.015) 50%),var(--grafito);border:1px solid rgba(195,247,230,.12);border-radius:20px;padding:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.card h3{margin:.2em 0 .4em;font:700 1.2rem/1.25 var(--display);letter-spacing:-.015em}.card p{margin:0;color:var(--niebla)}
+.card.lit{border-color:rgba(46,245,155,.5);box-shadow:inset 0 0 24px rgba(46,245,155,.08),0 0 30px rgba(46,245,155,.12)}
+.tag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--verde);border:1px solid rgba(46,245,155,.45);border-radius:6px;padding:4px 9px}
+.node{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--verde);box-shadow:var(--glow);flex:none}
+
+/* Pie */
+footer{padding:44px 0;color:var(--niebla);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer a{text-decoration:none}footer a:hover{color:var(--verde)}
+
+@media (max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}nav.top .links{display:none}section{padding:68px 0}}
+@media (max-width:420px){.badge span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ================= Responsivo multi-dispositivo (v3) ================= */
+:root{color-scheme:dark}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:rgba(46,245,155,.18);overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+/* texto mínimo legible: 12 px */
+.kicker{font-size:.78rem}
+.tag{font-size:.75rem}
+.badge span{font-size:.75rem;letter-spacing:.24em}
+/* áreas táctiles ≥ 44 px */
+.btn{min-height:48px;justify-content:center;text-align:center}
+.btn.sm{min-height:44px}
+.badge{min-height:44px}
+nav.top .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+/* safe areas (notch, isla dinámica, barra de gestos) */
+.wrap{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+footer{padding-bottom:max(44px,calc(env(safe-area-inset-bottom) + 24px))}
+/* efectos hover solo con puntero real (evita "hover pegado" en iOS/Android) */
+@media (hover:none){.btn:hover,button:hover{transform:none}.btn.solid:hover{box-shadow:none}}
+/* textos cortos en botones */
+.short{display:none}
+/* tablets: enlaces visibles, logo compacto */
+@media (min-width:700px) and (max-width:1023px){nav.top .links{display:flex;gap:18px}.badge span{display:none}}
+@media (max-width:699px){nav.top .links{display:none}.badge span{display:none}}
+/* teléfonos angostos (iPhone SE, Galaxy Fold cerrado) */
+@media (max-width:500px){.btn.sm .long{display:none}.btn.sm .short{display:inline}}
+@media (max-width:380px){.badge b{font-size:1.15rem}.badge svg{width:32px;height:32px}}
+/* pantallas bajas: teléfono horizontal, ventanas pequeñas */
+@media (max-height:500px) and (orientation:landscape){nav.top{position:static}nav.top .wrap{height:56px}section{padding:52px 0}}
+/* pantallas grandes (2K/4K, iMac) */
+@media (min-width:1800px){html{font-size:18px}.wrap{max-width:1320px}}
+@media (min-width:2400px){html{font-size:20px}.wrap{max-width:1480px}}
+/* modo de alto contraste de Windows */
+@media (forced-colors:active){.btn,.card,.form,.c{border:1px solid CanvasText}.node,.dot{forced-color-adjust:none}}

@@ -1,0 +1,11 @@
+RewriteEngine On
+Options -Indexes
+AddDefaultCharset UTF-8
+AddType "text/plain; charset=utf-8" .md
+# /branding/ = kit de marca. Se publica desde AgenticOS-Skool/brand-kit/ + AgenticOS-BrandKit-v1.zip
+RewriteRule ^branding$ /branding/ [R=301,L]
+RewriteRule ^branding/ - [L]
+# Todo lo demás de agenticos.softvibes.art se mudó a agenticos.club (misma ruta)
+RewriteRule ^gracias\.html$ https://agenticos.club/taller/gracias/ [R=301,L]
+RewriteRule ^privacidad\.html$ https://agenticos.club/privacidad/ [R=301,L]
+RewriteRule ^(.*)$ https://agenticos.club/$1 [R=301,L]

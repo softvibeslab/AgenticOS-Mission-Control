@@ -1,0 +1,103 @@
+[
+  {
+    "id": "BP1",
+    "nombre": "Lucía · la profesional que no quiere quedarse atrás",
+    "modelo": "DIY",
+    "modelo_nombre": "Do It Yourself · hazlo tú mismo",
+    "niveles": "N1 → N2",
+    "perfil": "28-45 años. Empleada, freelancer, docente, asistente o creadora de contenido en México/LATAM. Usa ChatGPT de vez en cuando para redactar o preguntar.",
+    "dolores": [
+      "Siente que todos usan la IA mejor que ella",
+      "La IA le contesta genérico y termina rehaciendo todo",
+      "No sabe qué herramienta elegir (ChatGPT, Claude, Gemini…)",
+      "No tiene tiempo para cursos largos ni tecnicismos",
+      "Desconfía de los «cursos de IA de $99» y de las promesas de ingresos"
+    ],
+    "deseos": [
+      "Ahorrar horas en tareas repetitivas",
+      "Que su trabajo se vea más profesional",
+      "Sentirse al día sin volverse técnica",
+      "Tener plantillas que funcionen a la primera"
+    ],
+    "objeciones": [
+      "«No soy técnica»",
+      "«No tengo tiempo»",
+      "«Ya hay mucho contenido gratis»"
+    ],
+    "donde_esta": "Instagram, TikTok, YouTube, grupos de WhatsApp",
+    "pilares_clave": [
+      "P1",
+      "P2"
+    ],
+    "oferta": "Contenido gratis → plantilla por palabra clave → taller gratuito → Comunidad Premium (USD 29/mes o 297/año, precio de fundador propuesto)",
+    "mensaje": "Ya sabes conversar con la IA. Ahora aprende a dirigir su trabajo."
+  },
+  {
+    "id": "BP2",
+    "nombre": "Diego · el emprendedor que hace todo solo",
+    "modelo": "DWY",
+    "modelo_nombre": "Done With You · lo hacemos juntos",
+    "niveles": "N2 → N3",
+    "perfil": "30-50 años. Dueño de micronegocio, consultor, coach, agencia pequeña o profesional independiente (1-5 personas). Usa ChatGPT a diario para copys y respuestas.",
+    "dolores": [
+      "Contesta lo mismo 30 veces al día por WhatsApp",
+      "Es el cuello de botella de su propio negocio",
+      "Probó un chatbot y le dio pena cómo respondía",
+      "Tiene información regada en notas, Drive y su cabeza",
+      "No sabe qué automatizar primero ni cuánto cuesta un agente"
+    ],
+    "deseos": [
+      "Delegar tareas reales a un ayudante con reglas",
+      "Responder rápido sin perder el trato personal",
+      "Tener su primer agente funcionando y entenderlo",
+      "Que alguien con experiencia le revise el flujo"
+    ],
+    "objeciones": [
+      "«Ya lo intenté y no funcionó»",
+      "«Me da miedo que la IA le conteste mal a un cliente»",
+      "«No sé programar»",
+      "«¿Y si me bloquean el número de WhatsApp?»"
+    ],
+    "donde_esta": "Instagram, Facebook, YouTube, comunidades de emprendedores, LinkedIn",
+    "pilares_clave": [
+      "P2",
+      "P3"
+    ],
+    "oferta": "Taller gratuito → Comunidad Premium → Sprint «Tu primer agente» construido en vivo con revisión de su flujo (peldaño DWY, USD 300-1.000 [DECIDIR])",
+    "mensaje": "Tu primer agente, construido contigo, con reglas y con tu aprobación en lo sensible."
+  },
+  {
+    "id": "BP3",
+    "nombre": "Patricia · la dueña de pyme que quiere resultados",
+    "modelo": "DFY",
+    "modelo_nombre": "Done For You · lo hacemos por ti",
+    "niveles": "N3 → N4",
+    "perfil": "35-60 años. Dueña o directora de empresa de 10-100 personas (clínica, inmobiliaria, hotel/tour en la Riviera Maya, despacho, distribuidora, escuela). No quiere aprender cada plataforma.",
+    "dolores": [
+      "Leads que se enfrían porque nadie contesta a tiempo",
+      "Equipo saturado con tareas operativas",
+      "Ve a la competencia usando IA y no sabe por dónde entrar",
+      "Desconfía de «agencias de IA» que prometen magia",
+      "El conocimiento del negocio vive en la cabeza de 2-3 personas"
+    ],
+    "deseos": [
+      "Un departamento de IA con su marca, conectado a sus procesos",
+      "Responsables, límites y resultados verificables",
+      "Implementación sin frenar la operación",
+      "Saber qué hace la IA y qué sigue haciendo su gente"
+    ],
+    "objeciones": [
+      "«¿Cuánto cuesta y cuándo lo recupero?»",
+      "«Mis datos son sensibles»",
+      "«Tengo que consultarlo con mi socio»",
+      "«Ya pagué una agencia y no sirvió»"
+    ],
+    "donde_esta": "LinkedIn, Facebook, recomendaciones, eventos presenciales en Cancún/Zapopan, newsletter",
+    "pilares_clave": [
+      "P4",
+      "P2"
+    ],
+    "oferta": "Contenido de casos → diagnóstico (llamada o sesión grupal) → piloto con línea base → departamento de IA white label (Softvibes Lab)",
+    "mensaje": "No tienes que aprender cada plataforma: armamos tu departamento de IA con tu marca, tus reglas y personas que supervisan."
+  }
+]

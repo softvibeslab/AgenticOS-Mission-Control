@@ -1,0 +1,38 @@
+AGENTICOS · FICHA DE CONTEXTO
+Recurso CEREBRO · Borrador para maquetar en una página
+
+Fecha de actualización: [fecha]
+
+1. QUÉ HAGO
+Mi servicio o producto: [descripción concreta]
+Qué incluye: [alcance]
+Qué no incluye: [límites del servicio]
+
+2. A QUIÉN AYUDO
+Mi cliente: [perfil]
+Qué necesita resolver: [problema concreto]
+Qué necesita entender antes de comprar: [dudas principales]
+
+3. CÓMO HABLO
+Mi tono: [dos o tres características]
+Una muestra de mis palabras: [frase propia]
+Palabras o promesas que evito: [lista breve]
+
+4. QUÉ DEBE RESPETAR EL ASISTENTE
+Datos confirmados que puede usar: [hechos relevantes]
+Datos que debe preguntarme: [precios, plazos, condiciones u otros]
+No debe inventar cifras, clientes, testimonios ni resultados.
+Yo reviso el borrador antes de publicarlo o enviarlo.
+
+CÓMO USARLA
+Completa la ficha y pégala al iniciar el trabajo. Después añade el encargo
+concreto: qué necesitas hoy y cómo quieres recibirlo. Mantén una copia
+actualizada; no presupongas que una conversación nueva conoce esta ficha.
+
+EJEMPLO ILUSTRATIVO · LUCÍA
+Servicio: diseño de presentaciones; no incluye formación en oratoria.
+Público: consultores que preparan propuestas comerciales.
+Voz: clara y cercana. «Vamos a ordenar tus ideas para explicar tu propuesta».
+Límites: no inventar precios, testimonios ni plazos; preguntarme si faltan.
+
+AgenticOS · Menos prompts, más sistemas.

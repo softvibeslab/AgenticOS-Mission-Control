@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AgenticOS · Brand Book v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --negro:#070B0B; --grafito:#111817; --acero:#25302E; --niebla:#8E9C98; --blanco:#F5F7F4;
+  --verde:#2EF59B; --menta:#82E596; --cristal:#C3F7E6; --esmeralda:#0B7A4B; --bosque:#0E3B2A;
+  --display:"Inter Tight","Inter",system-ui,sans-serif;
+  --text:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --glow:0 0 18px rgba(46,245,155,.55),0 0 2px rgba(46,245,155,.9);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+body{font-family:var(--text);color:var(--blanco);-webkit-font-smoothing:antialiased}
+@page{size:1440px 810px;margin:0}
+@media screen{
+  body{background:#030505;padding:24px 0 60px}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:24px}
+  .slide{box-shadow:0 10px 40px rgba(0,0,0,.6);border-radius:6px}
+}
+@media print{ .deck{zoom:1!important} .slide{break-after:page} }
+.deck{counter-reset:pg;transform-origin:top center}
+
+/* ================= SLIDE BASE ================= */
+.slide{width:1440px;height:810px;position:relative;overflow:hidden;background:var(--negro);counter-increment:pg;flex:none}
+.slide.light{background:var(--blanco);color:var(--negro)}
+.slide.grafito{background:var(--grafito)}
+.hd{position:absolute;left:72px;right:72px;top:34px;display:flex;justify-content:space-between;font:600 11px/1 var(--text);
+    letter-spacing:.14em;text-transform:uppercase;color:var(--niebla);padding-bottom:12px;border-bottom:1px solid var(--acero);z-index:5}
+.light .hd{border-color:#D5DBD8;color:#5E6B67}
+.hd b{color:var(--blanco);letter-spacing:0;text-transform:none;font:800 14px/1 var(--display)}
+.hd b i,.wm i{font-style:normal;color:var(--verde)}
+.light .hd b{color:var(--negro)} .light .hd b i{color:var(--esmeralda)}
+.pg{position:absolute;right:72px;bottom:30px;font:500 11px/1 var(--mono);color:var(--niebla);z-index:5}
+.pg::after{content:counter(pg,decimal-leading-zero) " / 29"}
+.body{position:absolute;left:72px;right:72px;top:96px;bottom:64px}
+h1,h2,h3{font-family:var(--display);margin:0}
+.t-section{font:800 54px/1 var(--display);letter-spacing:-.03em}
+.t-section em{font-style:normal;color:var(--verde)}
+.light .t-section em{color:var(--esmeralda)}
+.eyebrow{font:600 12px/1 var(--text);letter-spacing:.28em;text-transform:uppercase;color:var(--verde)}
+.light .eyebrow{color:var(--esmeralda)}
+.lead{font:400 17px/1.6 var(--text);color:#C9D1CE;max-width:560px}
+.light .lead{color:#3B4643}
+p{margin:0}
+.small{font:400 13px/1.55 var(--text);color:var(--niebla)}
+.light .small{color:#5E6B67}
+.mono{font-family:var(--mono)}
+.rule{height:2px;background:var(--verde);box-shadow:var(--glow);border:0;margin:0}
+
+/* ================= LOGO ================= */
+.wm{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap;color:var(--blanco)}
+.wm.on-light{color:var(--negro)} .wm.on-light i{color:var(--esmeralda)}
+.wm.mono-dark,.wm.mono-dark i{color:var(--negro)}
+.wm.mono-light,.wm.mono-light i{color:var(--blanco)}
+.wm.mono-green,.wm.mono-green i{color:var(--verde)}
+.by{display:block;font:600 .17em/1 var(--text);letter-spacing:.32em;text-transform:uppercase;color:var(--niebla);margin-top:.55em;padding-left:.08em}
+.lockup{display:inline-flex;align-items:center;gap:.32em}
+.iso{display:block;flex:none}
+
+/* ================= COMPONENTES ================= */
+.tile{border-radius:22px;background:linear-gradient(160deg,rgba(195,247,230,.10),rgba(195,247,230,.02) 45%,rgba(0,0,0,.2));
+      border:1px solid rgba(195,247,230,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.45)}
+.tile.lit{border-color:rgba(46,245,155,.55);box-shadow:inset 0 0 22px rgba(46,245,155,.10),0 0 26px rgba(46,245,155,.18),0 20px 40px rgba(0,0,0,.5)}
+.tag{display:inline-block;font:600 10px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;padding:7px 10px;border:1px solid var(--verde);color:var(--verde);background:rgba(7,11,11,.75);border-radius:4px}
+.img{background-size:cover;background-position:center;border-radius:14px}
+.grid{display:grid;gap:18px}
+.ref .img{aspect-ratio:1.87/1}
+.node{width:10px;height:10px;border-radius:50%;background:var(--verde);box-shadow:var(--glow);display:inline-block}
+.chk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--verde);color:var(--verde);font-size:11px;font-weight:800}
+.x{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #FF6B6B;color:#FF6B6B;font-size:12px;font-weight:800}
+</style>
+</head>
+<body>
+<!-- Isotipo (propuesta): un anillo — la “O” de OS, un sistema — conectado por una línea a un nodo — el agente. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <symbol id="iso-dark" viewBox="0 0 120 120">
+      <rect x="3" y="3" width="114" height="114" rx="32" fill="#111817" stroke="#2EF59B" stroke-opacity=".38" stroke-width="2"/>
+      <g filter="url(#gl)"><circle cx="47" cy="60" r="21" fill="none" stroke="#2EF59B" stroke-width="9"/><path d="M68 60H84" stroke="#2EF59B" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="91" cy="60" r="9" fill="#C3F7E6"/>
+    </symbol>
+    <symbol id="iso-light" viewBox="0 0 120 120">
+      <rect x="3" y="3" width="114" height="114" rx="32" fill="#F5F7F4" stroke="#0B7A4B" stroke-opacity=".35" stroke-width="2"/>
+      <circle cx="47" cy="60" r="21" fill="none" stroke="#0B7A4B" stroke-width="9"/><path d="M68 60H84" stroke="#0B7A4B" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="91" cy="60" r="9" fill="#070B0B"/>
+    </symbol>
+    <symbol id="iso-1t" viewBox="0 0 120 120">
+      <circle cx="47" cy="60" r="21" fill="none" stroke="currentColor" stroke-width="9"/><path d="M68 60H84" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="91" cy="60" r="9" fill="currentColor"/>
+    </symbol>
+    <!-- Iconos: retícula 24, trazo 1.75, puntas redondas -->
+    <symbol id="i-agente" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V4"/><circle cx="12" cy="3.2" r="1"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M2 12v3M22 12v3"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-grafo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.4 9.8 10M18 6.4 14.2 10M6 17.6 9.8 14M18 17.6 14.2 14"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+    <symbol id="i-flujo" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3.5a2.5 2.5 0 0 0 2.5 2.5h5"/><path d="m12 12.6 2.2 2.4-2.2 2.4"/></symbol>
+    <symbol id="i-comunidad" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.2" cy="9" r="2.4"/><path d="M16 14.2a4.6 4.6 0 0 1 5.5 4.8"/></symbol>
+    <symbol id="i-avatar" viewBox="0 0 24 24"><circle cx="11" cy="8.5" r="3.8"/><path d="M3.5 21a7.5 7.5 0 0 1 12.8-5.3"/><path d="M19 13v6M16 16h6"/></symbol>
+    <symbol id="i-prompt" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/></symbol>
+    <symbol id="i-cohete" viewBox="0 0 24 24"><path d="M12 2.5c3.5 2.5 5 6.2 4.5 11L12 17l-4.5-3.5C7 8.7 8.5 5 12 2.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7.6 13.4 5 16.5l2.8.8M16.4 13.4l2.6 3.1-2.8.8M10.5 19.5 12 22l1.5-2.5"/></symbol>
+  </defs>
+</svg>
+
+<main class="deck" id="deck">
+
+<!-- 01 · PORTADA -->
+<section class="slide">
+  <div class="img" style="position:absolute;inset:0;border-radius:0;background-image:url(img/obj-hero.jpg);background-size:auto 100%;background-position:right center;background-repeat:no-repeat"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--negro) 0 56%,rgba(7,11,11,.55) 64%,rgba(7,11,11,0) 80%)"></div>
+  <div style="position:absolute;left:96px;top:110px">
+    <div class="lockup" style="font-size:44px"><svg class="iso" width="58" height="58"><use href="#iso-dark"/></svg><span class="wm">Agentic<i>OS</i></span></div>
+    <div class="eyebrow" style="margin-top:22px;color:var(--niebla)">by Softvibes · Academia + Comunidad</div>
+  </div>
+  <div style="position:absolute;left:96px;bottom:110px">
+    <hr class="rule" style="width:420px;margin-bottom:34px">
+    <h1 style="font:900 128px/.9 var(--display);letter-spacing:-.045em">Brand<br>Book</h1>
+    <p class="mono" style="margin-top:26px;color:var(--niebla);font-size:14px">Versión 1.0 · Noviembre 2026</p>
+  </div>
+</section>
+
+<!-- 02 · ÍNDICE -->
+<section class="slide">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:420px 1fr;gap:60px;align-items:start;padding-top:50px">
+    <h2 class="t-section">Índice</h2>
+    <ol id="toc" style="list-style:none;margin:0;padding:0;columns:2;column-gap:56px;font:500 21px/1 var(--display)"></ol>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 03 · MANIFIESTO -->
+<section class="slide" data-toc="Manifiesto">
+  <div style="position:absolute;inset:0;background:url(img/obj-hero.jpg) right center/auto 100% no-repeat"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--negro) 0 56%,rgba(7,11,11,.4) 66%,rgba(7,11,11,.05) 85%)"></div>
+  <div style="position:absolute;left:96px;top:50%;transform:translateY(-50%);max-width:760px">
+    <div class="eyebrow">Academia + Comunidad</div>
+    <hr class="rule" style="width:520px;margin:22px 0 40px">
+    <h2 style="font:900 96px/.95 var(--display);letter-spacing:-.04em">Personas + IA,<br><span style="color:var(--verde)">trabajando<br>juntas.</span></h2>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 04 · ESENCIA -->
+<section class="slide" data-toc="Esencia de marca">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:1fr 600px;gap:64px;align-items:center">
+    <div>
+      <div class="eyebrow">01 · Esencia</div>
+      <h2 class="t-section" style="margin:18px 0 28px">Esencia de <em>la marca</em></h2>
+      <p class="lead">AgenticOS by Softvibes es la academia y comunidad donde dueños, profesionales y creadores en México pasan de <b style="color:var(--blanco)">preguntarle a la IA</b> a <b style="color:var(--verde)">ponerla a trabajar</b>.</p>
+      <p class="lead" style="margin-top:18px">No vendemos prompts sueltos. Acompañamos a cada persona a construir activos reales —avatares, agentes, automatizaciones y sistemas— que trabajan con ella y para su negocio, aunque no sea programadora.</p>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:36px;font:600 15px/1 var(--display);color:var(--cristal)">
+        <span>Idea</span><span class="node"></span><span>Prompt</span><span class="node"></span><span>Prototipo</span><span class="node"></span><span>Agente</span><span class="node"></span><span>Sistema</span><span class="node"></span><span style="color:var(--verde)">Negocio</span>
+      </div>
+    </div>
+    <div class="img" style="height:600px;background-image:url(img/obj-hero.jpg)"></div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 05 · PROPÓSITO Y PROMESA -->
+<section class="slide grafito" data-toc="Propósito y promesa">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-content:center">
+    <div style="grid-column:1/-1;margin-bottom:22px">
+      <div class="eyebrow">02 · Plataforma de marca</div>
+      <h2 style="font:900 84px/1 var(--display);letter-spacing:-.04em;margin-top:18px">Menos prompts, <span style="color:var(--verde)">más sistemas.</span></h2>
+      <p class="small" style="margin-top:12px">Tagline principal</p>
+    </div>
+    <div class="tile" style="padding:30px">
+      <div class="eyebrow" style="color:var(--niebla)">Propósito</div>
+      <p style="font:600 22px/1.3 var(--display);margin-top:16px">Que la IA deje de ser un chat y se vuelva parte del equipo.</p>
+    </div>
+    <div class="tile lit" style="padding:30px">
+      <div class="eyebrow" style="color:var(--niebla)">Promesa</div>
+      <p style="font:600 22px/1.3 var(--display);margin-top:16px">Construyes activos reales con IA desde el día uno, con acompañamiento.</p>
+    </div>
+    <div class="tile" style="padding:30px">
+      <div class="eyebrow" style="color:var(--niebla)">Claim</div>
+      <p style="font:600 22px/1.3 var(--display);margin-top:16px">De idea a agente. De agente a sistema. De sistema a negocio.</p>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 06 · REFERENCIA VISUAL -->
+<section class="slide" data-toc="Referencia visual">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:400px 1fr;gap:48px">
+    <div>
+      <div class="eyebrow">03 · Dirección de arte</div>
+      <h2 class="t-section" style="margin:18px 0 26px">Referencia <em>visual</em></h2>
+      <p class="lead" style="font-size:15px">Las portadas de la comunidad definen el lenguaje: <b style="color:var(--blanco)">objetos 3D de cristal esmerilado y metal negro</b> sobre un piso reflejante, iluminados solo por bordes de luz verde.</p>
+      <p class="lead" style="font-size:15px;margin-top:14px">Cada objeto es una metáfora de trabajo: tarjetas que se conectan como un flujo, un nodo que termina en una palomita, un portal que abre el primer paso. La IA se muestra como <b style="color:var(--verde)">sistema que ordena</b>, nunca como robot humanoide.</p>
+      <p class="lead" style="font-size:15px;margin-top:14px">El texto vive a la izquierda, grande y en blanco; el objeto ocupa el tercio derecho.</p>
+    </div>
+    <div class="grid ref" style="grid-template-columns:repeat(3,1fr);gap:14px;align-content:center">
+      <div class="img" style="background-image:url(img/cover-empieza.png)"></div>
+      <div class="img" style="background-image:url(img/cover-fundamentos.png);background-position:left center"></div>
+      <div class="img" style="background-image:url(img/cover-cerebro.png)"></div>
+      <div class="img" style="background-image:url(img/cover-asistente.png)"></div>
+      <div class="img" style="background-image:url(img/cover-elige.png)"></div>
+      <div class="img" style="background-image:url(img/cover-boveda.png);background-position:left center"></div>
+      <div class="img" style="grid-column:span 3;aspect-ratio:3.3/1!important;background-image:url(img/hero.jpg);background-position:center 45%"></div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 07 · KEYWORDS -->
+<section class="slide" data-toc="Keywords">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:380px 1fr;gap:48px">
+    <div>
+      <div class="eyebrow">04 · Personalidad</div>
+      <h2 class="t-section" style="margin:18px 0 26px">Keywords</h2>
+      <ul class="small" style="padding:0;margin:0;list-style:none;display:grid;gap:14px;font-size:13.5px">
+        <li><b style="color:var(--verde)">Práctica.</b> Cada lección termina en algo que funciona: un agente, un flujo, una pieza publicada.</li>
+        <li><b style="color:var(--verde)">Sistemas.</b> Pensamos en procesos que se repiten solos, no en trucos de un solo uso.</li>
+        <li><b style="color:var(--verde)">Claridad.</b> Técnica explicada con metáforas simples. Cero humo de gurú.</li>
+        <li><b style="color:var(--verde)">Acompañamiento.</b> Nadie construye solo: hay comunidad, revisión y personas detrás.</li>
+        <li><b style="color:var(--verde)">Confianza.</b> Mostramos el proceso, los límites de la IA y los resultados reales.</li>
+      </ul>
+    </div>
+    <div class="grid" style="grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px">
+      <div class="img" style="grid-row:span 2;position:relative;background-image:url(img/obj-hero.jpg)"><span class="tag" style="position:absolute;left:16px;top:16px">Sistemas</span></div>
+      <div class="img" style="position:relative;background-image:url(img/obj-asistente.jpg)"><span class="tag" style="position:absolute;left:14px;bottom:14px">Práctica</span></div>
+      <div class="img" style="position:relative;background-image:url(img/obj-cerebro.jpg)"><span class="tag" style="position:absolute;right:14px;top:14px">Claridad</span></div>
+      <div class="img" style="position:relative;background-image:url(img/obj-elige.jpg)"><span class="tag" style="position:absolute;left:14px;bottom:14px">Acompañamiento</span></div>
+      <div class="img" style="position:relative;background-image:url(img/obj-empieza.jpg)"><span class="tag" style="position:absolute;right:14px;bottom:14px">Confianza</span></div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 08 · PRESENTACIÓN DEL MANUAL -->
+<section class="slide light" data-toc="Presentación del manual">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <h2 class="t-section">Presentación del<br><em>manual de identidad.</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px;text-align:left;max-width:1120px">
+      <div><div class="eyebrow">Objetivo del manual</div><p class="lead" style="font-size:15px;margin-top:12px">Ser la referencia de trabajo para todas las personas que crean, publican o amplifican la identidad de AgenticOS: equipo, colaboradores, diseñadores y agentes de IA.</p></div>
+      <div><div class="eyebrow">Objetivo general</div><p class="lead" style="font-size:15px;margin-top:12px">Estandarizar el uso de la identidad para que cada portada, publicación, página o evento se reconozca a primera vista como AgenticOS.</p></div>
+      <div><div class="eyebrow">Objetivos específicos</div><p class="lead" style="font-size:15px;margin-top:12px">A. Definir las reglas de cada elemento: logo, color, tipografía, iconos e imagen.<br>B. Establecer cómo aplicarlos en Skool, web, redes e impresos.<br>C. Dar plantillas y prompts para producir rápido sin perder coherencia.</p></div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 09 · LOGOTIPO -->
+<section class="slide" data-toc="Logotipo">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:440px 1fr;gap:56px;align-items:center">
+    <div>
+      <div class="eyebrow">05 · Logotipo</div>
+      <h2 class="t-section" style="margin:18px 0 24px">Logotipo</h2>
+      <p class="small" style="font-size:14px"><b style="color:var(--blanco)">Logotipo «AgenticOS».</b> Inter Tight ExtraBold con interletrado cerrado (−3.5%). «Agentic» va en blanco; «OS» en Verde Agente. El cambio de color separa a la persona que actúa (<i>agentic</i>) del sistema que la sostiene (<i>OS</i>). Es el elemento que ya usan todas las portadas de Skool.</p>
+      <p class="small" style="font-size:14px;margin-top:14px"><b style="color:var(--blanco)">Isotipo «Nodo» <span class="tag" style="font-size:9px;padding:4px 6px;margin-left:4px">Propuesta</span></b> Un anillo —la «O» de OS, un sistema completo— del que sale una línea de conexión que termina en un nodo: el agente que se conecta y lo pone a trabajar. Es el mismo trazo del flujo de tarjetas de la imagen principal y va dentro de una placa de cristal. Úsalo como avatar, favicon e ícono de la app.</p>
+      <p class="small" style="font-size:14px;margin-top:14px"><b style="color:var(--blanco)">Descriptor «by Softvibes».</b> Opcional, en Inter SemiBold con tracking amplio, debajo del logotipo.</p>
+    </div>
+    <div style="position:relative;height:560px;background:
+         linear-gradient(var(--acero) 1px,transparent 1px) 0 0/40px 40px,
+         linear-gradient(90deg,var(--acero) 1px,transparent 1px) 0 0/40px 40px;border:1px solid var(--acero);border-radius:14px;display:grid;place-items:center">
+      <div style="background:var(--negro);padding:40px 50px;border-radius:10px">
+        <div class="lockup" style="font-size:96px"><svg class="iso" width="124" height="124"><use href="#iso-dark"/></svg><div><span class="wm">Agentic<i>OS</i></span><span class="by">by Softvibes</span></div></div>
+      </div>
+      <div style="position:absolute;left:28px;top:28px" class="small"><span class="node" style="margin-right:8px"></span>Isotipo · placa + anillo + conexión + nodo</div>
+      <div style="position:absolute;right:28px;top:28px" class="small">«Agentic» · Blanco Señal <span class="node" style="margin-left:8px;background:var(--blanco);box-shadow:none"></span></div>
+      <div style="position:absolute;right:28px;bottom:28px" class="small">«OS» · Verde Agente #2EF59B <span class="node" style="margin-left:8px"></span></div>
+      <div style="position:absolute;left:28px;bottom:28px" class="small">Descriptor · Niebla, tracking 32%</div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 10 · ÁREA DE PROTECCIÓN -->
+<section class="slide light" data-toc="Área de protección y tamaño mínimo">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+    <div>
+      <h2 class="t-section">Área de <em>protección</em></h2>
+      <p class="lead" style="margin-top:18px;font-size:15px">Alrededor del logo deja un espacio libre igual a <b>X</b>, la altura de la «O». En portadas, el logo va en la esquina superior izquierda, con un margen del 4% del ancho de la pieza.</p>
+      <div style="margin-top:44px;display:inline-block;position:relative;padding:58px;border:1.5px dashed #0B7A4B">
+        <span class="wm on-light" style="font-size:72px;display:block">Agentic<i>OS</i></span>
+        <span class="mono" style="position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:12px;color:#0B7A4B">X</span>
+        <span class="mono" style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:12px;color:#0B7A4B">X</span>
+        <span class="mono" style="position:absolute;left:22px;top:50%;transform:translateY(-50%);font-size:12px;color:#0B7A4B">X</span>
+        <span class="mono" style="position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:12px;color:#0B7A4B">X</span>
+      </div>
+    </div>
+    <div>
+      <h2 class="t-section" style="font-size:40px">Tamaño <em>mínimo</em></h2>
+      <p class="lead" style="margin-top:14px;font-size:15px">Por debajo de estos tamaños, el logo pierde legibilidad. Si no cabe, usa solo el isotipo.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px">
+        <div style="background:#E8ECEA;border-radius:12px;padding:28px;display:grid;gap:14px;justify-items:start">
+          <span class="wm on-light" style="font-size:22px">Agentic<i>OS</i></span>
+          <span class="small"><b>Digital:</b> 96 px de ancho<br><b>Impreso:</b> 25 mm de ancho</span>
+        </div>
+        <div style="background:#E8ECEA;border-radius:12px;padding:28px;display:grid;gap:14px;justify-items:start">
+          <svg class="iso" width="32" height="32"><use href="#iso-light"/></svg>
+          <span class="small"><b>Isotipo digital:</b> 24 px<br><b>Isotipo impreso:</b> 8 mm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 11 · VERSIONES -->
+<section class="slide light" data-toc="Versiones de logo">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body">
+    <h2 class="t-section">Versiones de <em>logo</em></h2>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px">
+      <figure style="margin:0"><div style="height:300px;border-radius:14px;background:var(--negro);display:grid;place-items:center;gap:0"><div style="display:grid;justify-items:center;gap:18px"><svg width="72" height="72"><use href="#iso-dark"/></svg><span class="wm" style="font-size:42px">Agentic<i>OS</i></span></div></div><figcaption style="text-align:center;margin-top:16px;font:600 16px var(--display)">Principal · sobre oscuro</figcaption></figure>
+      <figure style="margin:0"><div style="height:300px;border-radius:14px;background:#fff;border:1px solid #DDE3E0;display:grid;place-items:center"><div style="display:grid;justify-items:center;gap:18px"><svg width="72" height="72"><use href="#iso-light"/></svg><span class="wm on-light" style="font-size:42px">Agentic<i>OS</i></span></div></div><figcaption style="text-align:center;margin-top:16px;font:600 16px var(--display)">Positivo · sobre claro</figcaption></figure>
+      <figure style="margin:0"><div style="height:300px;border-radius:14px;background:#fff;border:1px solid #DDE3E0;display:grid;place-items:center"><div style="display:grid;justify-items:center;gap:18px;color:var(--negro)"><svg width="72" height="72"><use href="#iso-1t"/></svg><span class="wm mono-dark" style="font-size:42px">Agentic<i>OS</i></span></div></div><figcaption style="text-align:center;margin-top:16px;font:600 16px var(--display)">1 tinta · negro</figcaption></figure>
+      <figure style="margin:0"><div style="height:300px;border-radius:14px;background:var(--esmeralda);display:grid;place-items:center"><div style="display:grid;justify-items:center;gap:18px;color:var(--blanco)"><svg width="72" height="72"><use href="#iso-1t"/></svg><span class="wm mono-light" style="font-size:42px">Agentic<i>OS</i></span></div></div><figcaption style="text-align:center;margin-top:16px;font:600 16px var(--display)">1 tinta · calado</figcaption></figure>
+    </div>
+    <p class="small" style="margin-top:30px;max-width:900px">Sobre fondos claros, «OS» cambia a <b>Esmeralda #0B7A4B</b>, porque el Verde Agente no tiene contraste suficiente sobre blanco (1.3:1). Las versiones de 1 tinta son para grabado, bordado, sellos y fotocopia.</p>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 12 · USOS CORRECTOS -->
+<section class="slide" data-toc="Usos correctos">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body">
+    <h2 class="t-section">Usos <em>correctos</em></h2>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:250px 250px;gap:18px;margin-top:40px">
+      <div style="border-radius:14px;background:var(--grafito);display:grid;place-items:center"><span class="wm" style="font-size:44px">Agentic<i>OS</i></span></div>
+      <div style="border-radius:14px;background:url(img/obj-hero.jpg) center/cover;display:grid;place-items:center;position:relative"><div style="position:absolute;inset:0;background:rgba(7,11,11,.55);border-radius:14px"></div><span class="wm" style="font-size:44px;position:relative">Agentic<i>OS</i></span></div>
+      <div style="border-radius:14px;background:var(--bosque);display:grid;place-items:center"><div class="lockup" style="font-size:40px"><svg width="52" height="52"><use href="#iso-dark"/></svg><span class="wm">Agentic<i>OS</i></span></div></div>
+      <div style="border-radius:14px;background:#fff;display:grid;place-items:center"><div style="display:grid;justify-items:start;font-size:44px"><span class="wm on-light">Agentic<i>OS</i></span><span class="by" style="color:#5E6B67">by Softvibes</span></div></div>
+      <div style="border-radius:14px;background:var(--negro);border:1px solid var(--acero);display:grid;place-items:center"><svg width="120" height="120"><use href="#iso-dark"/></svg></div>
+      <div style="border-radius:14px;background:var(--cristal);display:grid;place-items:center"><span class="wm on-light" style="font-size:44px">Agentic<i>OS</i></span></div>
+      <div style="border-radius:14px;background:var(--verde);display:grid;place-items:center"><span class="wm mono-dark" style="font-size:44px">Agentic<i>OS</i></span></div>
+      <div style="border-radius:14px;background:var(--negro);border:1px solid var(--acero);display:grid;place-items:center"><div style="display:grid;justify-items:start;font-size:44px"><span class="wm">Agentic<i>OS</i></span><span class="by">by Softvibes</span></div></div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 13 · USOS INCORRECTOS -->
+<section class="slide" data-toc="Usos incorrectos">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body">
+    <h2 class="t-section">Usos <em>incorrectos</em></h2>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px">
+      <figure style="margin:0"><div style="height:210px;border-radius:14px;background:var(--grafito);display:grid;place-items:center"><span style="font:400 46px Georgia,serif;color:var(--blanco)">Agentic<span style="color:var(--verde)">OS</span></span></div><figcaption class="small" style="margin-top:12px"><span class="x">×</span> Otra tipografía</figcaption></figure>
+      <figure style="margin:0"><div style="height:210px;border-radius:14px;background:#fff;display:grid;place-items:center"><span class="wm" style="font-size:46px;color:#DDE3E0"><span>Agentic</span><i>OS</i></span></div><figcaption class="small" style="margin-top:12px"><span class="x">×</span> Sin contraste con el fondo</figcaption></figure>
+      <figure style="margin:0"><div style="height:210px;border-radius:14px;background:var(--grafito);display:grid;place-items:center"><span class="wm" style="font-size:46px;transform:scaleX(1.35)">Agentic<i>OS</i></span></div><figcaption class="small" style="margin-top:12px"><span class="x">×</span> Deformar o estirar</figcaption></figure>
+      <figure style="margin:0"><div style="height:210px;border-radius:14px;background:var(--grafito);display:grid;place-items:center"><span class="wm" style="font-size:46px">Agentic<i style="color:#7C3AED">OS</i></span></div><figcaption class="small" style="margin-top:12px"><span class="x">×</span> Colores fuera de la paleta</figcaption></figure>
+      <figure style="margin:0"><div style="height:210px;border-radius:14px;background:var(--grafito);display:grid;place-items:center"><span class="wm" style="font-size:46px;color:var(--verde)">Agentic<i style="color:var(--blanco)">OS</i></span></div><figcaption class="small" style="margin-top:12px"><span class="x">×</span> Invertir los colores</figcaption></figure>
+      <figure style="margin:0"><div style="height:210px;border-radius:14px;background:var(--grafito);display:grid;place-items:center"><span class="wm" style="font-size:46px">Agentic <i>OS</i></span></div><figcaption class="small" style="margin-top:12px"><span class="x">×</span> Separar «Agentic» y «OS» o escribir «Agentic OS»</figcaption></figure>
+      <figure style="margin:0"><div style="height:210px;border-radius:14px;background:var(--grafito);display:grid;place-items:center"><span class="wm" style="font-size:46px;text-shadow:0 0 30px #2EF59B,0 0 60px #2EF59B">Agentic<i>OS</i></span></div><figcaption class="small" style="margin-top:12px"><span class="x">×</span> Glow o sombras sobre el logotipo</figcaption></figure>
+      <figure style="margin:0"><div style="height:210px;border-radius:14px;background:url(img/obj-cerebro.jpg) center/cover;display:grid;place-items:center"><span class="wm" style="font-size:46px">Agentic<i>OS</i></span></div><figcaption class="small" style="margin-top:12px"><span class="x">×</span> Sobre imágenes con mucho detalle</figcaption></figure>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 14 · PALETA PRINCIPAL -->
+<section class="slide" data-toc="Paleta de colores">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:400px 1fr;gap:48px">
+    <div>
+      <div class="eyebrow">06 · Color</div>
+      <h2 class="t-section" style="margin:18px 0 24px">Paleta <em>principal</em></h2>
+      <p class="lead" style="font-size:15px"><b style="color:var(--blanco)">Negro Sistema</b> es el escenario: el silencio donde trabaja la IA. Tiene un leve tinte verde-azulado que lo hace más profundo que el negro puro.</p>
+      <p class="lead" style="font-size:15px;margin-top:14px"><b style="color:var(--verde)">Verde Agente</b> es la señal: la luz que conecta y confirma que algo ya funciona. Se usa poco y con intención; por eso brilla.</p>
+      <p class="lead" style="font-size:15px;margin-top:14px"><b style="color:var(--blanco)">Blanco Señal</b> es la voz: titulares y texto, con máxima legibilidad (18.4:1 sobre negro).</p>
+      <p class="small" style="margin-top:22px">Valores extraídos de las portadas actuales de Skool y de la imagen principal de la comunidad.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1.2fr 1fr 1fr;gap:16px" id="pal-main"></div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 15 · PALETA SECUNDARIA -->
+<section class="slide" data-toc="Paleta secundaria y neutros">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body">
+    <h2 class="t-section">Paleta <em>secundaria</em> y neutros</h2>
+    <div class="grid" style="grid-template-columns:repeat(7,1fr);gap:14px;margin-top:40px" id="pal-sec"></div>
+    <div class="tile" style="margin-top:26px;padding:22px 26px;display:flex;gap:18px;align-items:flex-start">
+      <span class="node" style="margin-top:6px;flex:none"></span>
+      <p class="small" style="font-size:13.5px"><b style="color:var(--blanco)">Pantone y CMYK son aproximaciones calculadas.</b> Se obtuvieron por la menor diferencia de color (ΔE) frente a una tabla de referencia y deben confirmarse con una guía Pantone física y una prueba de imprenta. Los verdes neón (Verde Agente, Menta y Cristal) quedan fuera de la gama CMYK y de las tintas Pantone estándar. Para impresos usa <b style="color:var(--blanco)">Pantone 7479 C</b> o, si la pieza lo amerita, una tinta fluorescente con prueba previa. En pantalla, manda siempre el valor HEX.</p>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 16 · COMBINACIONES -->
+<section class="slide" data-toc="Combinaciones de color">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:360px 1fr;gap:48px">
+    <div>
+      <h2 class="t-section">Combina<em>ciones</em></h2>
+      <p class="lead" style="font-size:15px;margin-top:20px">La regla es <b style="color:var(--blanco)">70 · 20 · 10</b>: 70% negro y grafito, 20% blanco en el texto y como máximo 10% de verde. Si el verde pasa del 10%, deja de ser señal y se vuelve ruido.</p>
+      <div style="margin-top:28px;width:250px;height:250px;border-radius:50%;background:conic-gradient(var(--negro) 0 50%,var(--grafito) 50% 70%,var(--blanco) 70% 90%,var(--verde) 90% 100%);position:relative;box-shadow:0 0 0 1px var(--acero)">
+        <div style="position:absolute;inset:62px;border-radius:50%;background:var(--negro);display:grid;place-items:center;text-align:center;font:800 26px/1 var(--display)">70·20·10</div>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px" id="combos"></div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 17 · TIPOGRAFÍA PRIMARIA -->
+<section class="slide" data-toc="Tipografía">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:360px 1fr 250px;gap:48px;align-items:center">
+    <div>
+      <div class="eyebrow">07 · Tipografía primaria</div>
+      <h2 style="font:800 54px/1 var(--display);letter-spacing:-.03em;margin:18px 0 22px">Inter Tight</h2>
+      <p class="small" style="font-size:14px">Una grotesca de formas geométricas y espaciado ajustado. En ExtraBold y Black da los titulares compactos y contundentes de las portadas: se leen en una miniatura de Skool y en un anuncio de celular.</p>
+      <p class="small" style="font-size:14px;margin-top:12px">Úsala en el logotipo, los titulares, las cifras y los botones. Interletrado de −3% a −4.5% en tamaños grandes. Tiene licencia libre (OFL) y está en Google Fonts.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font:500 13px var(--mono);color:var(--niebla)"><span>SemiBold 600</span>·<span>Bold 700</span>·<span style="color:var(--verde)">ExtraBold 800</span>·<span>Black 900</span></div>
+    </div>
+    <div style="font:800 38px/1.22 var(--display);letter-spacing:-.02em">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj<br>Kk Ll Mm Nn Ññ Oo Pp Qq Rr<br>Ss Tt Uu Vv Ww Xx Yy Zz<br><span style="color:var(--verde)">0123456789 ¿?¡! áéíóú</span></div>
+    <div style="font:900 190px/1 var(--display);letter-spacing:-.05em;text-align:right">Aa</div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 18 · TIPOGRAFÍA SECUNDARIA -->
+<section class="slide light" data-toc="Tipografía secundaria">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+    <div>
+      <div class="eyebrow">Tipografía secundaria</div>
+      <h2 style="font:600 48px/1 var(--text);letter-spacing:-.02em;margin:18px 0 18px">Inter</h2>
+      <p class="small" style="font-size:14px">Para párrafos, descripciones de lecciones, publicaciones y la interfaz. Está hecha para pantalla y mantiene la lectura cómoda en tamaños pequeños. Usa Regular 400 para el cuerpo y SemiBold 600 para resaltar.</p>
+      <div style="font:400 30px/1.3 var(--text);margin-top:26px">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Ññ Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz<br>0123456789</div>
+    </div>
+    <div>
+      <div class="eyebrow">Tipografía de apoyo · código</div>
+      <h2 style="font:500 44px/1 var(--mono);letter-spacing:-.02em;margin:18px 0 18px">JetBrains Mono</h2>
+      <p class="small" style="font-size:14px">Para prompts, código, comandos, datos y etiquetas técnicas. Sirve para que la comunidad distinga de inmediato lo que se copia y se pega.</p>
+      <div style="margin-top:26px;background:var(--negro);color:var(--blanco);border-radius:14px;padding:24px 26px;font:400 15px/1.7 var(--mono)">
+        <span style="color:var(--niebla)"># Prompt base · agente de contenido</span><br>
+        <span style="color:var(--verde)">rol:</span> editor de AgenticOS<br>
+        <span style="color:var(--verde)">tarea:</span> convierte la clase en 3 posts<br>
+        <span style="color:var(--verde)">tono:</span> directo, práctico, sin humo<span style="background:var(--verde);color:var(--negro)">▍</span>
+      </div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 19 · JERARQUÍA -->
+<section class="slide" data-toc="Jerarquía tipográfica">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:56px">
+    <div style="display:grid;gap:22px;align-content:start">
+      <h2 class="t-section">Jerarquía</h2>
+      <div style="display:grid;grid-template-columns:150px 1fr;gap:16px 20px;align-items:baseline;border-top:1px solid var(--acero);padding-top:22px">
+        <span class="mono small">Eyebrow</span><span class="eyebrow">Academia + Comunidad</span>
+        <span class="mono small">Display · 900</span><span style="font:900 56px/.95 var(--display);letter-spacing:-.045em">Empieza aquí</span>
+        <span class="mono small">H2 · 800</span><span style="font:800 34px/1 var(--display);letter-spacing:-.03em">Tu cerebro de negocio</span>
+        <span class="mono small">Subtítulo · 600</span><span style="font:600 22px/1.2 var(--display)">Contexto · Encargo · <span style="color:var(--menta)">Revisión</span></span>
+        <span class="mono small">Cuerpo · 400</span><span style="font:400 16px/1.6 var(--text);color:#C9D1CE">Construye avatares, agentes y automatizaciones que trabajen contigo, aunque no seas programador.</span>
+        <span class="mono small">Código · 400</span><span class="mono" style="font-size:14px;color:var(--verde)">$ hermes run agente-contenido</span>
+      </div>
+    </div>
+    <div class="tile" style="padding:30px 34px">
+      <div class="eyebrow" style="color:var(--niebla)">Escala (1.333) · pantalla</div>
+      <table style="width:100%;border-collapse:collapse;margin-top:16px;font:400 14px var(--mono)">
+        <tr style="color:var(--niebla)"><td style="padding:9px 0">Nivel</td><td>Tamaño</td><td>Interlínea</td><td>Tracking</td></tr>
+        <tr style="border-top:1px solid var(--acero)"><td style="padding:9px 0">Display</td><td>72–128</td><td>0.90</td><td>−4.5%</td></tr>
+        <tr style="border-top:1px solid var(--acero)"><td style="padding:9px 0">H1</td><td>54</td><td>1.00</td><td>−3%</td></tr>
+        <tr style="border-top:1px solid var(--acero)"><td style="padding:9px 0">H2</td><td>40</td><td>1.05</td><td>−3%</td></tr>
+        <tr style="border-top:1px solid var(--acero)"><td style="padding:9px 0">H3</td><td>24</td><td>1.20</td><td>−1%</td></tr>
+        <tr style="border-top:1px solid var(--acero)"><td style="padding:9px 0">Cuerpo</td><td>16–18</td><td>1.60</td><td>0</td></tr>
+        <tr style="border-top:1px solid var(--acero)"><td style="padding:9px 0">Pequeño</td><td>13</td><td>1.55</td><td>0</td></tr>
+        <tr style="border-top:1px solid var(--acero)"><td style="padding:9px 0">Eyebrow</td><td>12</td><td>1.00</td><td>+28%</td></tr>
+      </table>
+      <p class="small" style="margin-top:18px">Portadas: el titular ocupa como máximo 3 líneas y la mitad izquierda. Puedes resaltar en verde una sola palabra o frase por pieza.</p>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 20 · ICONOS -->
+<section class="slide" data-toc="Iconografía">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center">
+    <div>
+      <div class="eyebrow">08 · Iconografía</div>
+      <h2 class="t-section" style="margin:18px 0 22px">Iconos</h2>
+      <p class="small" style="font-size:14px">Iconos de línea sobre una retícula de 24 px, con trazo de 1.75 px, puntas y uniones redondeadas. Van en Verde Agente dentro de una placa de cristal: son los mismos objetos que aparecen en las portadas 3D.</p>
+      <p class="small" style="font-size:14px;margin-top:12px">Para un set más amplio, usa Lucide (licencia ISC), que comparte esta misma construcción.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:18px" id="icons"></div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 21 · ELEMENTOS GRÁFICOS -->
+<section class="slide" data-toc="Elementos gráficos">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body">
+    <h2 class="t-section">Elementos <em>gráficos</em></h2>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px">
+      <div><div class="tile lit" style="height:250px;display:grid;place-items:center"><div class="tile" style="width:150px;height:96px;border-radius:16px;display:flex;gap:12px;align-items:center;padding:16px"><div style="width:34px;height:34px;border-radius:8px;background:rgba(195,247,230,.18)"></div><div style="flex:1;display:grid;gap:8px"><div style="height:7px;border-radius:4px;background:rgba(195,247,230,.3)"></div><div style="height:7px;width:70%;border-radius:4px;background:rgba(195,247,230,.2)"></div></div></div></div><p style="font:700 17px var(--display);margin-top:14px">Placa de cristal</p><p class="small">Contenedor de tarjetas, iconos y datos. Radio de 16–32 px, borde de 1 px en Cristal al 16% y luz interior verde.</p></div>
+      <div><div class="tile" style="height:250px;position:relative;overflow:hidden"><svg viewBox="0 0 300 250" width="100%" height="100%"><path d="M30 60 H140 Q160 60 160 80 V170 Q160 190 180 190 H270" fill="none" stroke="#2EF59B" stroke-width="2.5" filter="url(#gl)"/><circle cx="30" cy="60" r="6" fill="#2EF59B" filter="url(#gl)"/><circle cx="270" cy="190" r="6" fill="#2EF59B" filter="url(#gl)"/></svg></div><p style="font:700 17px var(--display);margin-top:14px">Línea de conexión</p><p class="small">Une pasos y nodos en ángulos rectos con esquinas suaves. Grosor de 2–3 px con resplandor. Siempre termina en un nodo.</p></div>
+      <div><div class="tile" style="height:250px;display:grid;place-items:center"><svg viewBox="0 0 120 120" width="150" height="150"><circle cx="60" cy="60" r="44" fill="rgba(46,245,155,.06)" stroke="#2EF59B" stroke-width="5" filter="url(#gl)"/><path d="m40 61 14 14 27-29" fill="none" stroke="#2EF59B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/></svg></div><p style="font:700 17px var(--display);margin-top:14px">Confirmación</p><p class="small">El anillo con palomita es el «ya funciona». Úsalo para cerrar un flujo, marcar un logro o un paso completado.</p></div>
+      <div><div style="height:250px;border-radius:22px;border:1px solid var(--acero);background:radial-gradient(ellipse 60% 40% at 50% 100%,rgba(46,245,155,.22),transparent 70%),linear-gradient(var(--acero) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--acero) 1px,transparent 1px) 0 0/28px 28px,var(--negro)"></div><p style="font:700 17px var(--display);margin-top:14px">Retícula y piso de luz</p><p class="small">Fondo de retícula al 100% del Acero, con un halo verde que sale desde abajo, como el piso reflejante de las portadas.</p></div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 22 · FOTOGRAFÍA E IMAGEN 3D -->
+<section class="slide" data-toc="Imagen 3D y fotografía">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+    <div>
+      <h2 class="t-section">Imagen 3D <em>y foto</em></h2>
+      <div style="display:grid;gap:12px;margin-top:26px" class="small">
+        <p style="font-size:14px"><span class="chk">✓</span>&nbsp; Materiales: vidrio esmerilado, metal negro mate, piso negro reflejante.</p>
+        <p style="font-size:14px"><span class="chk">✓</span>&nbsp; Una sola fuente de color: luz verde en los bordes. Todo lo demás, negro y gris.</p>
+        <p style="font-size:14px"><span class="chk">✓</span>&nbsp; Objetos que explican un proceso: tarjetas, capas, nodos, carpetas, portales.</p>
+        <p style="font-size:14px"><span class="chk">✓</span>&nbsp; Personas reales con luz cálida y acento verde de fondo, mirando a cámara o trabajando.</p>
+        <p style="font-size:14px"><span class="x">×</span>&nbsp; Robots humanoides, cerebros brillantes de banco de imágenes ni código «Matrix».</p>
+        <p style="font-size:14px"><span class="x">×</span>&nbsp; Verde lima amarillento, morado o azul eléctrico como luz principal.</p>
+        <p style="font-size:14px"><span class="x">×</span>&nbsp; Texto generado por la IA dentro de la imagen: el texto se pone después, en diseño.</p>
+      </div>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="img" style="height:250px;background-image:url(img/cover-dot.png)"></div>
+      <div class="tile" style="padding:20px 22px">
+        <div class="eyebrow" style="color:var(--niebla);margin-bottom:10px">Prompt base para generar portadas</div>
+        <p class="mono" style="font-size:12.5px;line-height:1.6;color:var(--cristal)">dark cinematic 3D render, matte black and frosted glass objects, soft emerald neon edge light (#2EF59B), glowing connection lines ending in nodes, reflective black floor, shallow depth of field, premium minimal tech, empty dark space on the left half for a headline, 16:9, no text, no letters</p>
+      </div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 23 · ANATOMÍA DE PORTADA -->
+<section class="slide" data-toc="Plantilla de portada Skool">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:center">
+    <div style="position:relative;aspect-ratio:607/330;background:url(img/cover-empieza.png) center/cover;border-radius:16px">
+      <div style="position:absolute;left:1.5%;top:4%;width:30%;height:13%;border:2px dashed var(--verde);border-radius:6px"></div>
+      <div style="position:absolute;left:1.5%;top:19%;width:46%;height:46%;border:2px dashed var(--cristal);border-radius:6px"></div>
+      <div style="position:absolute;left:1.5%;top:67%;width:40%;height:23%;border:2px dashed var(--niebla);border-radius:6px"></div>
+      <div style="position:absolute;left:52%;top:4%;width:46%;height:92%;border:2px dashed var(--verde);border-radius:6px;opacity:.7"></div>
+      <span class="tag" style="position:absolute;left:32.5%;top:6%">1 · Logo</span>
+      <span class="tag" style="position:absolute;left:30%;top:40%;border-color:var(--cristal);color:var(--cristal)">2 · Titular</span>
+      <span class="tag" style="position:absolute;left:30%;top:80%;border-color:var(--niebla);color:var(--niebla)">3 · Subtítulo</span>
+      <span class="tag" style="position:absolute;right:3%;top:6%">4 · Objeto 3D</span>
+    </div>
+    <div>
+      <h2 class="t-section" style="font-size:42px">Portada de <em>curso</em></h2>
+      <ol class="small" style="font-size:14px;padding-left:18px;margin:22px 0 0;display:grid;gap:12px">
+        <li><b style="color:var(--blanco)">Logo</b> arriba a la izquierda, a ~4% del borde y del ancho del titular.</li>
+        <li><b style="color:var(--blanco)">Titular</b> en Inter Tight Black, blanco, de 2 a 3 líneas y hasta ~4 palabras.</li>
+        <li><b style="color:var(--blanco)">Subtítulo</b> en Inter Tight SemiBold: la promesa o los 3 pasos separados por «·». Puede ir en Menta.</li>
+        <li><b style="color:var(--blanco)">Objeto 3D</b> en el tercio derecho, como metáfora del tema, con la línea de luz entrando desde la izquierda.</li>
+      </ol>
+      <p class="small" style="margin-top:18px">Formato horizontal ≈ 1.9 : 1, igual que las portadas actuales. Antes de publicar, revisa la miniatura al 25%: el titular debe leerse.</p>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 24 · CONSISTENCIA ACTUAL -->
+<section class="slide" data-toc="Auditoría de consistencia">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body">
+    <h2 class="t-section">Auditoría de <em>consistencia</em></h2>
+    <p class="lead" style="font-size:15px;margin-top:14px;max-width:900px">Esto encontramos en las piezas actuales. A la izquierda, lo que ya define la marca; a la derecha, lo que hay que alinear con este manual.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:28px;margin-top:30px">
+      <div>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="chk">✓</span><b style="font:700 18px var(--display)">Dentro de la marca</b></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div class="img" style="height:150px;background-image:url(img/cover-asistente.png)"></div>
+          <div class="img" style="height:150px;background-image:url(img/cover-cerebro.png)"></div>
+        </div>
+        <p class="small" style="margin-top:12px">Logo arriba a la izquierda, titular blanco, un acento verde menta y un objeto 3D de cristal con luz en los bordes.</p>
+      </div>
+      <div>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="x">!</span><b style="font:700 18px var(--display)">Por alinear</b></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div class="img" style="height:150px;background-image:url(img/cover-construir.png)"></div>
+          <div class="img" style="height:150px;background-image:url(img/cover-campana.png)"></div>
+        </div>
+        <ul class="small" style="margin:12px 0 0;padding-left:18px;display:grid;gap:6px">
+          <li>«Aprende a construir» y «Lanza tu campaña» usan un <b style="color:var(--blanco)">verde lima (#8BE36B)</b> y un estilo de dashboard recargado. «Lanza tu campaña» no lleva logo.</li>
+          <li>La landing agenticos.club usa <b style="color:var(--blanco)">lima #C6FF3D</b> y la tipografía Anton: hay que migrarla a esta paleta y a Inter Tight.</li>
+          <li>BRAND_ASSETS.md todavía describe la paleta violeta, cian y naranja. Este manual la reemplaza.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 25 · VOZ -->
+<section class="slide light" data-toc="Voz y tono">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:380px 1fr;gap:56px">
+    <div>
+      <div class="eyebrow">09 · Voz</div>
+      <h2 class="t-section" style="margin:18px 0 22px">Voz y <em>tono</em></h2>
+      <ul class="lead" style="font-size:15px;padding-left:18px;margin:0;display:grid;gap:8px">
+        <li>Mexicana, directa y práctica.</li>
+        <li>Energética, sin exagerar.</li>
+        <li>Cero humo de gurú.</li>
+        <li>Técnica explicada con metáforas simples.</li>
+        <li>Siempre orientada a construir algo real.</li>
+      </ul>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;align-content:center">
+      <div style="font:700 16px var(--display);color:var(--esmeralda)">Sí decimos</div><div style="font:700 16px var(--display);color:#C24141">No decimos</div>
+      <div style="background:#fff;border-radius:12px;padding:18px;font-size:15px;line-height:1.5">«Primero crea algo visible. Luego lo automatizamos.»</div>
+      <div style="background:#fff;border-radius:12px;padding:18px;font-size:15px;line-height:1.5;color:#5E6B67">«Los 100 prompts secretos que la IA no quiere que sepas.»</div>
+      <div style="background:#fff;border-radius:12px;padding:18px;font-size:15px;line-height:1.5">«Tu agente responde citando la fuente. Si no sabe, te lo dice.»</div>
+      <div style="background:#fff;border-radius:12px;padding:18px;font-size:15px;line-height:1.5;color:#5E6B67">«La IA hará todo tu trabajo mientras duermes.»</div>
+      <div style="background:#fff;border-radius:12px;padding:18px;font-size:15px;line-height:1.5">«Aquí no vienes a coleccionar prompts. Vienes a crear superpoderes prácticos.»</div>
+      <div style="background:#fff;border-radius:12px;padding:18px;font-size:15px;line-height:1.5;color:#5E6B67">«Aprovecha el poder disruptivo de la inteligencia artificial generativa.»</div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 26 · CASOS DE USO · SKOOL -->
+<section class="slide" data-toc="Casos de uso">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 110%,rgba(46,245,155,.16),transparent 70%)"></div>
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:1fr 330px;gap:56px;align-items:center">
+    <div>
+      <h2 class="t-section" style="margin-bottom:26px">Casos de uso · <em>Skool</em></h2>
+      <div style="background:#F6F6F4;border-radius:16px;padding:22px;color:#111">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div class="lockup" style="font-size:20px"><svg width="28" height="28"><use href="#iso-dark"/></svg><span class="wm on-light">Agentic<i>OS</i></span></div><span style="font:500 12px var(--text);color:#777">Community · Classroom · Calendar · Members</span></div>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:14px">
+          <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)"><div class="img" style="height:130px;border-radius:0;background-image:url(img/cover-empieza.png)"></div><div style="padding:12px 14px;font:700 14px var(--text)">Empieza aquí<div style="height:6px;border-radius:3px;background:#EEE;margin-top:10px"><div style="width:100%;height:100%;border-radius:3px;background:var(--esmeralda)"></div></div></div></div>
+          <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)"><div class="img" style="height:130px;border-radius:0;background-image:url(img/cover-fundamentos.png)"></div><div style="padding:12px 14px;font:700 14px var(--text)">Fundamentos de IA<div style="height:6px;border-radius:3px;background:#EEE;margin-top:10px"><div style="width:60%;height:100%;border-radius:3px;background:var(--esmeralda)"></div></div></div></div>
+          <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)"><div class="img" style="height:130px;border-radius:0;background-image:url(img/cover-cerebro.png)"></div><div style="padding:12px 14px;font:700 14px var(--text)">Tu cerebro de negocio<div style="height:6px;border-radius:3px;background:#EEE;margin-top:10px"><div style="width:15%;height:100%;border-radius:3px;background:var(--esmeralda)"></div></div></div></div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:16px">Classroom: todas las portadas siguen la misma plantilla y la barra de progreso va en Esmeralda.</p>
+    </div>
+    <!-- teléfono -->
+    <div style="width:310px;height:620px;border-radius:46px;background:#0A0A0A;padding:12px;box-shadow:0 0 0 2px #2A2A2A,0 30px 60px rgba(0,0,0,.6)">
+      <div style="width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--negro);position:relative">
+        <div style="height:30px"></div>
+        <div style="padding:0 18px;display:flex;align-items:center;gap:10px"><svg width="30" height="30"><use href="#iso-dark"/></svg><span class="wm" style="font-size:18px">Agentic<i>OS</i></span></div>
+        <div class="img" style="margin:16px 14px 0;height:150px;background-image:url(img/hero.jpg);background-position:30% center"></div>
+        <div style="padding:16px 18px">
+          <p style="font:800 22px/1.1 var(--display);letter-spacing:-.02em">Taller gratis: pon la IA <span style="color:var(--verde)">a trabajar</span></p>
+          <p class="small" style="margin-top:8px">15 dic · 19:00 CDMX · En vivo</p>
+          <div style="margin-top:16px;background:var(--verde);color:var(--negro);font:800 15px var(--display);text-align:center;padding:13px;border-radius:12px">Quiero mi lugar</div>
+          <div class="tile" style="margin-top:14px;padding:12px 14px;border-radius:14px;display:flex;gap:10px;align-items:center"><svg width="22" height="22" fill="none" stroke="#2EF59B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span style="font:500 13px var(--text)">Tu primer agente, listo en 60 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 27 · CASOS DE USO · REDES -->
+<section class="slide grafito">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:flex;gap:30px;align-items:center;justify-content:center">
+    <!-- post cuadrado -->
+    <div style="width:430px;height:430px;border-radius:12px;position:relative;overflow:hidden;background:var(--negro)">
+      <div style="position:absolute;inset:0;background:url(img/obj-hero.jpg) right center/cover;opacity:.85"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--negro) 30%,rgba(7,11,11,0))"></div>
+      <div style="position:absolute;left:30px;top:28px"><span class="wm" style="font-size:20px">Agentic<i>OS</i></span></div>
+      <div style="position:absolute;left:30px;bottom:34px;right:30px">
+        <p style="font:900 50px/.95 var(--display);letter-spacing:-.04em">Menos<br>prompts,<br><span style="color:var(--verde)">más<br>sistemas.</span></p>
+        <p class="mono" style="font-size:12px;color:var(--niebla);margin-top:16px">agenticos.club/comunidad</p>
+      </div>
+      <span class="tag" style="position:absolute;right:16px;top:16px">Post 1:1</span>
+    </div>
+    <!-- story -->
+    <div style="width:244px;height:434px;border-radius:12px;position:relative;overflow:hidden;background:var(--negro);border:1px solid var(--acero)">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 40% at 50% 100%,rgba(46,245,155,.25),transparent 70%)"></div>
+      <div style="position:absolute;left:20px;top:22px"><span class="wm" style="font-size:16px">Agentic<i>OS</i></span></div>
+      <div style="position:absolute;left:20px;right:20px;top:120px">
+        <div class="eyebrow" style="font-size:9px">Taller gratis</div>
+        <p style="font:900 34px/.95 var(--display);letter-spacing:-.04em;margin-top:10px">De preguntarle a la IA a <span style="color:var(--verde)">ponerla a trabajar</span></p>
+      </div>
+      <div style="position:absolute;left:20px;right:20px;bottom:26px;background:var(--verde);color:var(--negro);text-align:center;font:800 14px var(--display);padding:12px;border-radius:999px">Regístrate ↑</div>
+      <span class="tag" style="position:absolute;right:10px;top:10px;font-size:9px">9:16</span>
+    </div>
+    <!-- miniatura YT -->
+    <div style="display:grid;gap:14px">
+      <div style="width:400px;height:225px;border-radius:12px;position:relative;overflow:hidden;background:var(--negro)">
+        <div style="position:absolute;right:0;top:0;bottom:0;width:58%;background:url(img/obj-cerebro.jpg) center/cover"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--negro) 42%,rgba(7,11,11,0) 70%)"></div>
+        <div style="position:absolute;left:20px;top:18px"><span class="wm" style="font-size:14px">Agentic<i>OS</i></span></div>
+        <p style="position:absolute;left:20px;bottom:22px;font:900 40px/.92 var(--display);letter-spacing:-.04em">Tu cerebro<br>de <span style="color:var(--verde)">negocio</span></p>
+        <span class="tag" style="position:absolute;right:10px;bottom:10px;font-size:9px">YouTube 16:9</span>
+      </div>
+      <div style="width:400px;height:180px;border-radius:12px;background:var(--negro);border:1px solid var(--acero);padding:20px 22px;position:relative">
+        <div style="display:flex;gap:12px;align-items:center"><svg width="44" height="44"><use href="#iso-dark"/></svg><div><p style="font:700 15px var(--display)">AgenticOS by Softvibes</p><p class="small" style="font-size:12px">@agenticos · Personas + IA, trabajando juntas</p></div></div>
+        <p style="font-size:13.5px;line-height:1.5;margin-top:14px;color:#C9D1CE">Hoy armamos un agente que responde dudas de clientes citando tus documentos. 0 código. <span style="color:var(--verde)">#MenosPromptsMásSistemas</span></p>
+        <span class="tag" style="position:absolute;right:10px;top:10px;font-size:9px">Perfil y copy</span>
+      </div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 28 · CASOS DE USO · WEB Y PAPELERÍA -->
+<section class="slide">
+  <header class="hd"><b>Agentic<i>OS</i></b><span>Brand Guidelines</span><span>agenticos.club</span></header>
+  <div class="body" style="display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center">
+    <!-- navegador -->
+    <div style="border-radius:14px;overflow:hidden;border:1px solid var(--acero);box-shadow:0 30px 60px rgba(0,0,0,.5)">
+      <div style="height:36px;background:#161D1C;display:flex;align-items:center;gap:8px;padding:0 14px"><i style="width:11px;height:11px;border-radius:50%;background:#FF5F57"></i><i style="width:11px;height:11px;border-radius:50%;background:#FEBC2E"></i><i style="width:11px;height:11px;border-radius:50%;background:#28C840"></i><span class="mono" style="margin-left:14px;font-size:12px;color:var(--niebla);background:var(--negro);padding:5px 14px;border-radius:6px">agenticos.club</span></div>
+      <div style="height:420px;position:relative;background:var(--negro)">
+        <div style="position:absolute;right:0;top:0;bottom:0;width:55%;background:url(img/obj-hero.jpg) center/cover"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--negro) 45%,rgba(7,11,11,0) 75%)"></div>
+        <div style="position:absolute;left:34px;right:34px;top:22px;display:flex;justify-content:space-between;align-items:center"><span class="wm" style="font-size:18px">Agentic<i>OS</i></span><span style="font:500 12px var(--text);color:#C9D1CE">Taller · Comunidad · Membresía &nbsp; <span style="background:var(--verde);color:var(--negro);padding:7px 12px;border-radius:8px;font-weight:700">Únete</span></span></div>
+        <div style="position:absolute;left:34px;top:110px;max-width:430px">
+          <div class="eyebrow" style="font-size:10px">Academia + Comunidad</div>
+          <p style="font:900 54px/.93 var(--display);letter-spacing:-.045em;margin-top:14px">Personas + IA, <span style="color:var(--verde)">trabajando juntas</span></p>
+          <p style="font-size:14px;color:#C9D1CE;margin-top:14px;line-height:1.5">Construye agentes y automatizaciones que trabajen contigo, aunque no seas programador.</p>
+          <div style="display:flex;gap:10px;margin-top:20px"><span style="background:var(--verde);color:var(--negro);font:800 14px var(--display);padding:12px 18px;border-radius:10px">Aparta tu lugar</span><span style="border:1px solid var(--acero);font:600 14px var(--display);padding:12px 18px;border-radius:10px">Ver la comunidad</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- tarjetas -->
+    <div style="display:grid;gap:22px;justify-items:center">
+      <div style="width:400px;height:228px;border-radius:12px;background:var(--negro);border:1px solid var(--acero);position:relative;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.5)">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 100% 100%,rgba(46,245,155,.22),transparent 70%)"></div>
+        <div style="position:absolute;left:28px;top:50%;transform:translateY(-50%)" class="lockup"><svg width="56" height="56"><use href="#iso-dark"/></svg><div style="font-size:34px"><span class="wm">Agentic<i>OS</i></span><span class="by">by Softvibes</span></div></div>
+      </div>
+      <div style="width:400px;height:228px;border-radius:12px;background:var(--blanco);color:var(--negro);position:relative;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,.5)">
+        <p style="font:800 22px var(--display);letter-spacing:-.02em">Nombre Apellido</p>
+        <p style="font:600 11px var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--esmeralda);margin-top:6px">Mentor · AgenticOS</p>
+        <p class="mono" style="font-size:12px;line-height:1.8;margin-top:24px;color:#3B4643">hola@agenticos.club<br>agenticos.club</p>
+        <svg width="40" height="40" style="position:absolute;right:24px;bottom:24px"><use href="#iso-light"/></svg>
+      </div>
+      <p class="small">Tarjeta de presentación · 90 × 50 mm · frente oscuro / reverso claro</p>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 29 · CONTRAPORTADA -->
+<section class="slide" style="display:grid;place-items:center;text-align:center">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 115%,rgba(46,245,155,.25),transparent 70%)"></div>
+  <div style="position:relative;display:grid;justify-items:center">
+    <svg width="110" height="110"><use href="#iso-dark"/></svg>
+    <div style="font-size:70px;margin-top:26px;display:grid;justify-items:center"><span class="wm">Agentic<i>OS</i></span><span class="by">by Softvibes</span></div>
+    <p style="font:700 22px var(--display);margin-top:48px;color:#C9D1CE">Menos prompts, <span style="color:var(--verde)">más sistemas.</span></p>
+    <p class="mono" style="font-size:13px;color:var(--niebla);margin-top:70px;line-height:1.9">agenticos.club · skool.com/agenticos<br>Brand Book v1.0 · Noviembre 2026</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- Paleta (valores medidos en las portadas de Skool) ---------- */
+const PAL = {
+  main: [
+    {n:"Negro Sistema", h:"#070B0B", rgb:"7 11 11",     cmyk:"36 0 0 96",  p:"Black 6 C",     role:"Fondo principal · 70%", txt:"#F5F7F4"},
+    {n:"Verde Agente",  h:"#2EF59B", rgb:"46 245 155",  cmyk:"81 0 37 4",  p:"7479 C (aprox.)", role:"Acento · máx. 10% · «OS», luz, CTA", txt:"#070B0B"},
+    {n:"Blanco Señal",  h:"#F5F7F4", rgb:"245 247 244", cmyk:"1 0 1 3",    p:"11-0601 TCX",    role:"Titulares y texto · 20%", txt:"#070B0B"},
+  ],
+  sec: [
+    {n:"Menta Señal", h:"#82E596", rgb:"130 229 150", cmyk:"43 0 34 10", p:"7479 C (aprox.)", role:"Subtítulos y resaltes en portada", txt:"#070B0B"},
+    {n:"Cristal",     h:"#C3F7E6", rgb:"195 247 230", cmyk:"21 0 7 3",   p:"351 C (aprox.)",  role:"Reflejos, bordes de vidrio", txt:"#070B0B"},
+    {n:"Esmeralda",   h:"#0B7A4B", rgb:"11 122 75",   cmyk:"91 0 39 52", p:"3415 C",          role:"Verde sobre fondo claro · impresos", txt:"#F5F7F4"},
+    {n:"Bosque",      h:"#0E3B2A", rgb:"14 59 42",    cmyk:"76 0 29 77", p:"3435 C",          role:"Fondos verdes profundos", txt:"#F5F7F4"},
+    {n:"Grafito",     h:"#111817", rgb:"17 24 23",    cmyk:"29 0 4 91",  p:"419 C",           role:"Tarjetas y superficies", txt:"#F5F7F4"},
+    {n:"Acero",       h:"#25302E", rgb:"37 48 46",    cmyk:"23 0 4 81",  p:"426 C",           role:"Líneas y divisores", txt:"#F5F7F4"},
+    {n:"Niebla",      h:"#8E9C98", rgb:"142 156 152", cmyk:"9 0 3 39",   p:"443 C",           role:"Texto secundario (6.9:1)", txt:"#070B0B"},
+  ]
+};
+const sw = (c, big) => `
+  <div style="border-radius:16px;overflow:hidden;border:1px solid var(--acero);display:flex;flex-direction:column;background:var(--grafito)">
+    <div style="flex:${big?2.2:1.5};min-height:${big?0:150}px;background:${c.h};color:${c.txt};padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;${c.h==='#2EF59B'?'box-shadow:inset 0 0 60px rgba(255,255,255,.25)':''}">
+      <span style="font:800 ${big?26:17}px/1.05 var(--display);letter-spacing:-.02em">${c.n}</span>
+      <span style="font:600 ${big?20:14}px var(--mono)">${c.h}</span>
+    </div>
+    <div style="padding:14px 16px;font:400 ${big?13:11}px/1.75 var(--mono);color:#C9D1CE">
+      RGB ${c.rgb}<br>CMYK ${c.cmyk}<br>Pantone ${c.p}
+      <div style="font:500 ${big?13:11.5}px/1.35 var(--text);color:var(--niebla);margin-top:8px">${c.role}</div>
+    </div>
+  </div>`;
+document.getElementById("pal-main").innerHTML = PAL.main.map(c => sw(c, true)).join("");
+document.getElementById("pal-sec").innerHTML = PAL.sec.map(c => sw(c, false)).join("");
+
+/* ---------- Combinaciones con contraste WCAG calculado ---------- */
+const lum = h => { const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4); return .2126*v[0]+.7152*v[1]+.0722*v[2]; };
+const ratio = (a,b) => { const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
+const COMBOS = [
+  ["#070B0B","#F5F7F4","#2EF59B","Principal"],
+  ["#070B0B","#82E596","#F5F7F4","Portada · subtítulo"],
+  ["#111817","#C3F7E6","#2EF59B","Tarjeta de cristal"],
+  ["#F5F7F4","#070B0B","#0B7A4B","Claro · impresos"],
+  ["#0E3B2A","#F5F7F4","#2EF59B","Bosque"],
+  ["#2EF59B","#070B0B","#070B0B","Botón · CTA"],
+];
+document.getElementById("combos").innerHTML = COMBOS.map(([bg,fg,ac,name]) => {
+  const r = ratio(bg,fg); const ok = r>=7?"AAA":r>=4.5?"AA":r>=3?"AA grande":"No usar";
+  return `<div style="border-radius:16px;background:${bg};border:1px solid var(--acero);padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:250px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="width:16px;height:16px;border-radius:50%;background:${ac}"></span><span style="font:600 11px var(--mono);color:${fg};opacity:.75">${ok}</span></div>
+    <div><p style="font:900 46px/1 var(--display);letter-spacing:-.04em;color:${fg}">Aa</p>
+    <p style="font:600 14px var(--display);color:${fg};margin-top:10px">${name}</p>
+    <p style="font:400 11px/1.6 var(--mono);color:${fg};opacity:.7;margin-top:4px">${bg} / ${fg}<br>Contraste ${r.toFixed(1)} : 1</p></div></div>`;
+}).join("");
+
+/* ---------- Iconos ---------- */
+const ICONS = [["i-agente","Agente"],["i-auto","Automatización"],["i-grafo","Cerebro / grafo"],["i-doc","Documento"],["i-check","Listo"],["i-chat","Conversación"],
+               ["i-db","Base de datos"],["i-flujo","Flujo"],["i-comunidad","Comunidad"],["i-avatar","Avatar"],["i-prompt","Prompt"],["i-cohete","Lanzamiento"]];
+document.getElementById("icons").innerHTML = ICONS.map(([id,label],i) => `
+  <div style="display:grid;justify-items:center;gap:12px">
+    <div class="tile ${i%5===0?'lit':''}" style="width:118px;height:118px;display:grid;place-items:center;border-radius:26px">
+      <svg width="52" height="52" fill="none" stroke="#2EF59B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(46,245,155,.55))"><use href="#${id}"/></svg>
+    </div><span style="font:500 13px var(--text);color:#C9D1CE">${label}</span></div>`).join("");
+
+/* ---------- Índice automático ---------- */
+const slides=[...document.querySelectorAll(".slide")];
+document.getElementById("toc").innerHTML = slides.map((s,i)=>s.dataset.toc?`<li style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--acero);break-inside:avoid"><span class="mono" style="color:var(--verde);font-size:14px;width:28px">${String(i+1).padStart(2,"0")}</span>${s.dataset.toc}</li>`:"").join("");
+
+/* ---------- Ajuste a pantalla ---------- */
+function fit(){ const d=document.getElementById("deck"); if(matchMedia("print").matches){d.style.zoom=1;return;} d.style.zoom=Math.min(1,(innerWidth-32)/1440); }
+addEventListener("resize",fit); fit();
+addEventListener("beforeprint",()=>document.getElementById("deck").style.zoom=1);
+addEventListener("afterprint",fit);
+</script>
+</body>
+</html>

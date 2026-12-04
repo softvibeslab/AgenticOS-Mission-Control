@@ -1,0 +1,10 @@
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^comunidad/?$ https://www.skool.com/agenticos [R=301,L]
+# URLs del sitio anterior (agenticos.softvibes.art)
+RewriteRule ^gracias\.html$ /taller/gracias/ [R=301,L]
+RewriteRule ^privacidad\.html$ /privacidad/ [R=301,L]
+<FilesMatch "\.(csv|log|md)$">
+  Require all denied
+</FilesMatch>

@@ -69,6 +69,11 @@ data["stats"] = {"ads": len(ads), "viral": len(vir), "creadores": len(cre),
 data["parrillas"] = PARRILLAS
 data["prompt_sec"] = {t["seccion"]["nombre"]: P.prompt_seccion(p, t) for p in PILARES for t in p["topicos"]}
 
+# Semilla del estado editable (F4): el mismo DATA que consume el dashboard
+semilla = BASE / "06_agente/api/estado_semilla.json"
+semilla.parent.mkdir(parents=True, exist_ok=True)
+semilla.write_text(json.dumps(data, ensure_ascii=False))
+
 html = (SRC / "dashboard_template.html").read_text()
 html = html.replace("/*__DATA__*/", "const DATA = " + json.dumps(data, ensure_ascii=False) + ";")
 out = BASE / "05_entregables/DASHBOARD_CONTENIDO.html"

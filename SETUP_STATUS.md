@@ -13,7 +13,7 @@ Setup base listo para operar como proyecto:
 - Plan y tablero local documentados en `PLAN.md` y `DASHBOARD.md`.
 - Perfil Hermes `agenticos-skool` existe y apunta al workspace del proyecto.
 - MCP filesystem, Playwright y sequential-thinking configurados en el perfil.
-- Telegram está preparado, pero NO se debe iniciar gateway hasta tener un token único de BotFather.
+- Telegram está configurado y el gateway del perfil está activo.
 
 ## Nombre / identidad
 
@@ -77,20 +77,14 @@ Estado verificado:
 - `SOUL.md` existe.
 - `.env` existe.
 - Config ajustada: `display.language=es`, `display.personality=concise`, `terminal.cwd` al workspace del proyecto.
-- Gateway detenido.
-- `TELEGRAM_BOT_TOKEN` pendiente.
+- Gateway activo.
+- `TELEGRAM_BOT_TOKEN` configurado.
 
-## Telegram pendiente
+## Telegram
 
-Bloqueante real:
-
-Falta crear un bot nuevo en BotFather y pegar su token.
-
-Cuando esté el token:
+Estado actual: token configurado y gateway activo. Para verificar:
 
 ```bash
-python3 /Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/scripts/set_telegram_token.py 'TOKEN_DE_BOTFATHER'
-agenticos-skool gateway start
 agenticos-skool gateway status
 ```
 
@@ -139,4 +133,4 @@ Montar el Skool manualmente con `SKOOL_BASE.md`.
 
 Prioridad 3:
 
-Conseguir token único de BotFather y activar Telegram del perfil `agenticos-skool`.
+Activar miembros y medir participación antes de producir más cursos.

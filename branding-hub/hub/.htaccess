@@ -1,0 +1,14 @@
+Options -Indexes
+DirectoryIndex index.php
+# pdf.js (vista previa de PDF): los módulos ES exigen un tipo JavaScript
+AddType text/javascript .mjs
+AddType application/wasm .wasm
+# Archivos internos: no se sirven directo
+<FilesMatch "^(lib|config)\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(json|lock|md)$">
+  Require all denied
+</FilesMatch>
+# Respaldo de almacenamiento dentro del sitio (solo si el hosting no deja guardar fuera)
+RedirectMatch 404 ^/branding/hub/_datos(/|$)

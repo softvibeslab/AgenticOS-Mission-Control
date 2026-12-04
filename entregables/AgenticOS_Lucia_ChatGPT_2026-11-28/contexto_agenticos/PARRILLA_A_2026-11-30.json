@@ -1,0 +1,65 @@
+{
+  "status": "snapshot_from_local_editorial_calendar; not_publication_status",
+  "strategy": "Método Definitivo · orgánico",
+  "events": [
+    {
+      "fecha": "2026-11-30",
+      "hora": "08:30",
+      "canal": "IG + FB",
+      "titulo": "Antes: «hazme un post». Ahora: resultado + público + tono + ejemplo",
+      "seccion": "Prompt Antes/Ahora",
+      "ronda": "R1",
+      "semana": "S1 · 30-nov → 5-dic",
+      "foco": "Atraer al taller",
+      "pilar": "P1",
+      "topico": "T1.3",
+      "formato": "Carrusel",
+      "tipo": "T1",
+      "nivel": "N2",
+      "bp": "BP1",
+      "intencion": "Captar",
+      "cta": "Guárdalo / comenta SISTEMA y te mando la plantilla de instrucciones",
+      "palabra": "SISTEMA",
+      "plantilla": "Carrusel 5 láminas · «Yo antes» (prompt vago + respuesta genérica) vs. «Yo ahora» (instrucción con resultado, contexto, formato, límite) → por qué funciona → plantilla para copiar · pie «Prompt Antes/Ahora #00X»",
+      "ads": {
+        "recomendado": true,
+        "accion": "Si supera la interacción ideal a 24 h: pautar como campaña de interacción (comentarios con palabra clave)",
+        "presupuesto": "USD 10 · 3 días",
+        "objetivo": "Interacción → DM"
+      },
+      "nota": "Si R1 no llega a la interacción ideal, en R2 cambia hora, plantilla o formato (nunca los 3 iguales)."
+    },
+    {
+      "fecha": "2026-11-30",
+      "hora": "19:00",
+      "canal": "IG + FB",
+      "titulo": "Si la IA te responde genérico → dale estas 4 piezas de contexto",
+      "seccion": "Dale Contexto",
+      "ronda": "R1",
+      "semana": "S1 · 30-nov → 5-dic",
+      "foco": "Atraer al taller",
+      "pilar": "P2",
+      "topico": "T2.3",
+      "formato": "Carrusel",
+      "tipo": "T5",
+      "nivel": "N2",
+      "bp": "BP1·BP2",
+      "intencion": "Captar",
+      "cta": "Guárdalo / comenta CEREBRO y te mando la ficha de contexto en 1 página",
+      "palabra": "CEREBRO",
+      "plantilla": "Carrusel 6 láminas · «Si… [síntoma]» a la izquierda, «Haz esto» con 3-4 casillas a la derecha → ejemplo de ficha → pie «Dale Contexto #00X»",
+      "ads": {
+        "recomendado": true,
+        "accion": "Si supera la interacción ideal a 24 h: pautar como campaña de interacción (comentarios con palabra clave)",
+        "presupuesto": "USD 10 · 3 días",
+        "objetivo": "Interacción → DM"
+      },
+      "nota": "Si R1 no llega a la interacción ideal, en R2 cambia hora, plantilla o formato (nunca los 3 iguales)."
+    }
+  ],
+  "section_prompts": {
+    "Prompt Antes/Ahora": "MARCA: AgenticOS by Softvibes — comunidad-laboratorio en Skool para pasar de usar la IA como chat a ponerla a trabajar (avatares, agentes, automatizaciones y sistemas) siempre con una persona que dirige y revisa.\nTagline: «Menos prompts, más sistemas». Principio: «Personas + IA, trabajando juntas». Regla de oro: «Tú diriges, la IA ayuda: lo sensible lo aprueba una persona».\nFundadores: Chris (15+ años dirigiendo equipos de ventas en Cancún) y Roger (construye y opera agentes de IA en producción en Softvibes Lab).\nMercado: México y LATAM (España secundario), español neutro con giros mexicanos. Canales: Instagram @agenticos.mx · Página de Facebook «Agentic OS» · Skool skool.com/agenticos · agenticos.club/taller · grupo de WhatsApp del taller.\nTono: cercano, claro, sin tecnicismos innecesarios, honesto (sin cifras ni testimonios inventados; lo ilustrativo va rotulado), demostrativo (mostrar al agente trabajando).\nDiferencia frente al mercado: Frente al «agente 24/7 mientras duermes» y «construye agentes y revéndelos» del mercado: agentes medidos y supervisados, con reglas y una persona que aprueba.\n\nTengo una sección de contenido que se llama «Prompt Antes/Ahora» y trata sobre de prompts sueltos a instrucciones: resultado, contexto, formato, ejemplos, verificación y límites.\nPilar P1 «Entiende y dirige la IA» · tópico T1.3 «Dirige a la IA» · nivel N2 · periodicidad 2 por semana (miércoles y sábado).\nFormato: Carrusel · tipo de post: T1 Yo antes / Yo ahora (Izquierda lo erróneo, derecha lo correcto; mini consejos visuales).\nPlantilla fija: Carrusel 5 láminas · «Yo antes» (prompt vago + respuesta genérica) vs. «Yo ahora» (instrucción con resultado, contexto, formato, límite) → por qué funciona → plantilla para copiar · pie «Prompt Antes/Ahora #00X»\nCTA única: Guárdalo / comenta SISTEMA y te mando la plantilla de instrucciones\nFuente de investigación: Lecciones de «Aprende a dirigir la IA» y prompts reales (anonimizados) de miembros\n\nENTREGA:\n1. 10 ideas nuevas para esta sección en forma de títulos llamativos y una breve explicación de lo que haría cada una.\n2. Elige la mejor y desarróllala COMPLETA siguiendo la plantilla:\n   - si es Carrusel: texto lámina por lámina (máx. 25 palabras por lámina) + descripción del post + 5 hashtags;\n   - si es Reels: guion con tiempos (0-3 s gancho, desarrollo, cierre), texto en pantalla, indicaciones de toma/pantalla + descripción;\n   - si es Imagen: titular, subtítulo, texto de la imagen + descripción.\n3. 3 variantes de gancho para probar (R1, R2, R3) y qué cambiar si R1 no llega a la interacción ideal (hora, plantilla o formato).\n4. El pie de la pieza: «AgenticOS · Prompt Antes/Ahora #00X».\n\nREGLAS DE CALIDAD (obligatorias):\n1. Nada de cifras, testimonios ni casos inventados. Si algo es ilustrativo, rotúlalo como «ejemplo ilustrativo». Si citas un dato, di la fuente o márcalo [VERIFICAR].\n2. Una sola CTA por pieza.\n3. Cada pieza debe cumplir al menos 2 de los 6 elementos SUCCES (simple, inesperada, concreta, creíble, emocional, historia).\n4. Gancho honesto: una brecha de curiosidad real o una pregunta a la que la persona responda «sí»; nada de clickbait ni miedo a ser reemplazado.\n5. Mostrar antes que afirmar: preferir demos, pantallazos y ejemplos concretos.\n6. Español de México, cercano, sin tecnicismos sin explicar.\n7. Siempre que haya un agente actuando, deja claro qué revisa o aprueba una persona.\n",
+    "Dale Contexto": "MARCA: AgenticOS by Softvibes — comunidad-laboratorio en Skool para pasar de usar la IA como chat a ponerla a trabajar (avatares, agentes, automatizaciones y sistemas) siempre con una persona que dirige y revisa.\nTagline: «Menos prompts, más sistemas». Principio: «Personas + IA, trabajando juntas». Regla de oro: «Tú diriges, la IA ayuda: lo sensible lo aprueba una persona».\nFundadores: Chris (15+ años dirigiendo equipos de ventas en Cancún) y Roger (construye y opera agentes de IA en producción en Softvibes Lab).\nMercado: México y LATAM (España secundario), español neutro con giros mexicanos. Canales: Instagram @agenticos.mx · Página de Facebook «Agentic OS» · Skool skool.com/agenticos · agenticos.club/taller · grupo de WhatsApp del taller.\nTono: cercano, claro, sin tecnicismos innecesarios, honesto (sin cifras ni testimonios inventados; lo ilustrativo va rotulado), demostrativo (mostrar al agente trabajando).\nDiferencia frente al mercado: Frente al «agente 24/7 mientras duermes» y «construye agentes y revéndelos» del mercado: agentes medidos y supervisados, con reglas y una persona que aprueba.\n\nTengo una sección de contenido que se llama «Dale Contexto» y trata sobre proyectos, instrucciones personalizadas, archivos y fichas para que la IA deje de responder genérico.\nPilar P2 «Tu conocimiento como sistema» · tópico T2.3 «Contexto y memoria para tu asistente» · nivel N2 · periodicidad Semanal (viernes).\nFormato: Carrusel · tipo de post: T5 Si… / Haz esto (Síntoma a la izquierda, pasos de solución a la derecha).\nPlantilla fija: Carrusel 6 láminas · «Si… [síntoma]» a la izquierda, «Haz esto» con 3-4 casillas a la derecha → ejemplo de ficha → pie «Dale Contexto #00X»\nCTA única: Guárdalo / comenta CEREBRO y te mando la ficha de contexto en 1 página\nFuente de investigación: Errores frecuentes en «Trabaja con tu asistente» y «Prácticas de IA», preguntas del grupo\n\nENTREGA:\n1. 10 ideas nuevas para esta sección en forma de títulos llamativos y una breve explicación de lo que haría cada una.\n2. Elige la mejor y desarróllala COMPLETA siguiendo la plantilla:\n   - si es Carrusel: texto lámina por lámina (máx. 25 palabras por lámina) + descripción del post + 5 hashtags;\n   - si es Reels: guion con tiempos (0-3 s gancho, desarrollo, cierre), texto en pantalla, indicaciones de toma/pantalla + descripción;\n   - si es Imagen: titular, subtítulo, texto de la imagen + descripción.\n3. 3 variantes de gancho para probar (R1, R2, R3) y qué cambiar si R1 no llega a la interacción ideal (hora, plantilla o formato).\n4. El pie de la pieza: «AgenticOS · Dale Contexto #00X».\n\nREGLAS DE CALIDAD (obligatorias):\n1. Nada de cifras, testimonios ni casos inventados. Si algo es ilustrativo, rotúlalo como «ejemplo ilustrativo». Si citas un dato, di la fuente o márcalo [VERIFICAR].\n2. Una sola CTA por pieza.\n3. Cada pieza debe cumplir al menos 2 de los 6 elementos SUCCES (simple, inesperada, concreta, creíble, emocional, historia).\n4. Gancho honesto: una brecha de curiosidad real o una pregunta a la que la persona responda «sí»; nada de clickbait ni miedo a ser reemplazado.\n5. Mostrar antes que afirmar: preferir demos, pantallazos y ejemplos concretos.\n6. Español de México, cercano, sin tecnicismos sin explicar.\n7. Siempre que haya un agente actuando, deja claro qué revisa o aprueba una persona.\n"
+  },
+  "note": "Las horas 08:30 y 19:00 no tienen zona explícita en la fuente. No se programó ni publicó desde este paquete."
+}

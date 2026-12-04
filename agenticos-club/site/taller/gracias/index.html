@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Último paso · únete al grupo · AgenticOS</title><meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets.css?v=3">
+<meta name="theme-color" content="#070B0B">
+<style>
+body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background:radial-gradient(ellipse 60% 45% at 50% 110%,rgba(46,245,155,.22),transparent 70%),
+             linear-gradient(rgba(37,48,46,.35) 1px,transparent 1px) 0 0/44px 44px,
+             linear-gradient(90deg,rgba(37,48,46,.35) 1px,transparent 1px) 0 0/44px 44px,var(--negro)}
+.c{max-width:580px;background:linear-gradient(160deg,rgba(195,247,230,.08),rgba(195,247,230,.015) 50%),var(--grafito);border:1px solid rgba(46,245,155,.45);border-radius:24px;padding:40px 36px;text-align:center;box-shadow:inset 0 0 26px rgba(46,245,155,.07),0 0 50px rgba(46,245,155,.12),0 30px 60px rgba(0,0,0,.5)}
+.c .badge{justify-content:center}
+.c .ring{width:76px;height:76px;margin:30px auto 6px;display:block;filter:drop-shadow(0 0 12px rgba(46,245,155,.55))}
+.c h1{font-size:clamp(2.2rem,6vw,3.2rem);margin:.25em 0 .4em}
+.c p{color:#C9D1CE}.c p strong{color:var(--blanco)}
+.c .btn{margin-top:16px;width:100%;max-width:380px}
+@media (max-width:420px){.c{padding:30px 20px;border-radius:20px}.c .badge span{display:none}.c .btn{font-size:.95rem;padding:16px 14px}}
+@media (max-height:500px) and (orientation:landscape){.c{padding:22px 28px}.c .ring{width:52px;height:52px;margin:14px auto 2px}.c h1{font-size:2rem}}
+.s{font-size:.85rem;color:var(--niebla)!important;margin-top:18px}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','967875526176150');fbq('track','PageView');fbq('track','CompleteRegistration');
+</script>
+</head><body>
+<div class="c">
+  <a class="badge" href="/" aria-label="AgenticOS by Softvibes · inicio"><svg width="36" height="36" viewBox="0 0 120 120" aria-hidden="true"><rect x="3" y="3" width="114" height="114" rx="32" fill="#111817" stroke="#2EF59B" stroke-opacity=".4" stroke-width="3"/><circle cx="47" cy="60" r="21" fill="none" stroke="#2EF59B" stroke-width="9"/><path d="M68 60H84" stroke="#2EF59B" stroke-width="5" stroke-linecap="round"/><circle cx="91" cy="60" r="9" fill="#C3F7E6"/></svg><b>Agentic<i>OS</i></b><span>by Softvibes</span></a>
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="rgba(46,245,155,.06)" stroke="#2EF59B" stroke-width="5"/><path d="m40 61 14 14 27-29" fill="none" stroke="#2EF59B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1 class="display">¡Listo! <span class="lime">Falta un paso</span></h1>
+  <p>El enlace del taller y los recordatorios llegan <strong>solo por el grupo de WhatsApp</strong>. Únete ahora para no perderlo.</p>
+  <a class="btn solid" id="wa" href="https://chat.whatsapp.com/EZEAcp7RQbC26Nw4q5q9is?mode=gi_t" rel="noopener">Unirme al grupo de WhatsApp →</a>
+  <p class="s">Es un grupo de avisos: solo escriben los organizadores.</p>
+</div>
+<script>document.getElementById('wa').addEventListener('click',function(){try{window.fbq&&fbq('trackCustom','JoinGroupClick')}catch(e){}});</script>
+</body></html>

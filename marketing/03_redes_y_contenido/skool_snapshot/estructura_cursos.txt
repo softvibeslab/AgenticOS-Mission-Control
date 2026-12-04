@@ -1,0 +1,89 @@
+- Diseña tu ayudante de IA
+  - Módulo 1 — Fundamentos rápidos
+    - Clase 1 — Qué es un agente (y qué no)
+    - Plantillas y recursos
+  - Módulo 2 — Construye tu agente conmigo
+    - Clase 2 — Define la tarea de tu agente
+    - Clase 3 — El cerebro: prompt de sistema
+    - Clase 4 — Dale herramientas (acciones)
+    - Clase 5 — Conéctalo a Telegram/WhatsApp
+  - Módulo 3 — Publica y mejora
+    - Clase 6 — Pruébalo y arregla fallos
+    - Clase 7 — Siguiente paso: automatiza
+  - Nueva página
+
+- Trabaja con dot
+  - Tu primera tarea con dot
+
+- Hermes: ayudantes con herramientas
+  - Módulo 1 — Fundamentos rápidos
+    - Clase 1 — Qué es Hermes y qué hace
+    - Plantillas y recursos
+  - Módulo 2 — Configura tu Hermes conmigo
+    - Clase 2 — Crea tu agente Hermes
+    - Clase 3 — Dale instrucciones y rol
+    - Clase 4 — Conecta skills y herramientas
+    - Clase 5 — Conéctalo a WhatsApp/Telegram
+  - Módulo 3 — Opera y mejora
+    - Clase 6 — Workflows y automatización
+    - Clase 7 — Pruébalo y escala
+
+- Publicidad con IA: Meta y Google Ads
+  - Módulo 1 — Fundamentos rápidos
+    - Clase 1 — Qué automatiza un agente de ads
+    - Plantillas y recursos
+  - Módulo 2 — Arma tu agente de ads conmigo
+    - Clase 2 — Agente que investiga audiencia
+    - Clase 3 — Agente que genera copys
+    - Clase 4 — Agente que crea creativos
+    - Clase 5 — Agente que arma la campaña
+  - Módulo 3 — Opera y mejora
+    - Clase 6 — Reportes automáticos
+    - Clase 7 — Optimiza con el agente
+
+- Tu cerebro de negocio con grafos
+  - 1. Elige una pregunta que merezca un grafo
+  - 2. Reúne fuentes que puedas comprobar
+  - 3. Define entidades e identificadores
+  - 4. Construye tu primer grafo
+  - 5. Consulta conexiones y muestra evidencia
+  - 6. Actualiza hechos sin perder su historia
+  - 7. Dale contexto acotado a tu asistente
+  - 8. Evalúa la utilidad y decide qué ampliar
+
+- Aprende a trabajar con tu asistente
+  - 🤝 Conoce a tu asistente
+  - 🧳 Dale contexto
+  - 🎯 Hazle un encargo claro
+  - 🔎 Revisa y vuelve a probar
+
+- Empieza aquí
+  - Empieza aquí · Bienvenida
+  - Fundamentos de IA
+  - Profundiza · Fundamentos de IA
+
+- Tu segundo cerebro con IA
+  - Módulo 1 — Fundamentos rápidos
+    - Clase 1 — Qué es un segundo cerebro IA
+    - Plantillas y recursos
+  - Módulo 2 — Construye tu cerebro conmigo
+    - Clase 2 — Captura tus notas en .md
+    - Clase 3 — Estructura nodos y relaciones
+    - Clase 4 — Conéctalo a un agente
+    - Clase 5 — Consúltalo desde Telegram
+  - Módulo 3 — Opera y mejora
+    - Clase 6 — Mantenlo actualizado
+    - Clase 7 — Siguiente paso
+
+- Fundamentos de IA
+  - Fundamentos de IA
+  - Guía para elegir tu agente de IA
+
+- Bóveda de recursos
+  - Cómo elegir un recurso
+  - Plan y ficha del negocio
+  - Instrucción y seguimiento
+  - Pruebas y revisión
+  - Archivo · Orientación inicial (versión anterior)
+  - Implementa IA en tu negocio
+

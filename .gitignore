@@ -24,8 +24,16 @@ tmp/
 *.bak
 *.backup
 
+# Duplicado exacto del entregable Lucía (60 MB, idéntico a la carpeta sin " 2")
+entregables/AgenticOS_Lucia_ChatGPT_2026-11-28 2/
+
 # Método de contenido: datos crudos de investigación (pesados, regenerables)
 marketing/04_metodo_contenido/03_research_ads/_raw/
 marketing/04_metodo_contenido/03_research_ads/_work/all_ads_raw.json
 marketing/04_metodo_contenido/01_skool/_raw/
 marketing/04_metodo_contenido/04_research_viral/_raw/
+
+# Credenciales de equipo (nunca subir)
+agenticos-club/PRIVADO/
+**/PRIVADO/
+branding-hub/hub/config.php
