@@ -1,9 +1,9 @@
 import type Database from "better-sqlite3";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
-export const MUSE_LINK_NOTICE_VERSION = "muse-link-2026-12-08-v1";
+export const MUSE_LINK_NOTICE_VERSION = "muse-link-readonly-2026-12-08-v2";
 export const MUSE_LINK_NOTICE =
-  "Autorizo que mi asistente Muse lea mi contexto confirmado y mis workflows a través del conector MCP de AgenticOS, y que pueda enviar tareas a Hermes en mi nombre. Puedo revocar este acceso cuando quiera.";
+  "Autorizo que un cliente MCP al que yo entregue mi token lea mi contexto confirmado y mis workflows de AgenticOS. Este acceso no vincula mi sesión de Muse ni permite enviar tareas a Hermes; puedo revocarlo cuando quiera.";
 
 export function migrateMuseLinks(db: Database.Database) {
   db.exec(`CREATE TABLE IF NOT EXISTS muse_link (

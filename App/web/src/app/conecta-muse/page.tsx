@@ -29,8 +29,8 @@ export default async function ConectaMusePage() {
         </span>
       </div>
       <div>
-        <h1 className="font-display text-[28px] font-extrabold leading-tight sm:text-4xl">Conecta tu Muse</h1>
-        <p className="mt-2 text-niebla">Vincula tu asistente de IA con tu bóveda de contexto. Muse leerá solo tu contexto y tu ruta, y puedes revocar el acceso cuando quieras.</p>
+        <h1 className="font-display text-[28px] font-extrabold leading-tight sm:text-4xl">Acceso MCP personal</h1>
+        <p className="mt-2 text-niebla">El vínculo con una sesión propia de Muse y el envío de mensajes mediante Hermes todavía no están disponibles. Por ahora puedes crear acceso MCP de solo lectura a tu contexto confirmado y tus workflows.</p>
       </div>
       <ConectaMuse mcpUrl={MCP_URL} notice={MUSE_LINK_NOTICE} noticeVersion={MUSE_LINK_NOTICE_VERSION} initialStatus={initialStatus} />
       <Link href="/inicio" className="self-center py-3 text-sm font-semibold text-niebla hover:text-blanco">Lo hago después</Link>
