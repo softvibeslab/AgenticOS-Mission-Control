@@ -1,0 +1,5 @@
+Update content only (keep logo, layout, exact brand colors, fonts). In the right login card:
+- Keep the white "Continuar con Google" button.
+- Replace the disabled email option with an ACTIVE email magic-link form: label "Tu correo", input placeholder "nombre@correo.com", secondary button (outlined, border #2EF59B text #F5F7F4) "Recibir enlace por correo", helper "Te enviamos un enlace de acceso de un solo uso (vence en 15 min)." Remove the "Próximamente" chip from this option.
+- Below, add a small section "Próximamente" with a row of 5 disabled circular icon buttons (#111817 bg, #25302E border, icons in #8E9C98 at 40% opacity, monochrome outline logos) labeled underneath in caption: Facebook, WhatsApp, LinkedIn, Apple, ChatGPT. Not clickable; tooltip text "Disponible pronto".
+- Keep the legal text and "¿Primera vez? Te guiamos paso a paso".

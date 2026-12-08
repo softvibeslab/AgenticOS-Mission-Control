@@ -1,0 +1,8 @@
+Screen O01 "Regístrate con tu correo de Google — paso a paso" — DESKTOP 1440, onboarding layout without sidebar. Top bar: logo left, progress stepper right "1 Cuenta · 2 Permisos · 3 Perfil · 4 Conecta tu Muse · 5 Primera prueba" (step 1 active in #2EF59B, others #8E9C98).
+Main: headline "Crea tu cuenta con Google en 3 pasos", subtitle "Tarda menos de un minuto. No guardamos tu contraseña de Google."
+Three horizontal step cards with numbered green ring badges and a small mock of what the user will see:
+1) "Elige tu cuenta" — mock of a Google account chooser list (2 accounts: "ana.lopez@gmail.com" selected, "Usar otra cuenta").
+2) "Revisa qué compartes" — mock permission list: "Nombre y foto de perfil", "Correo electrónico (verificado)". Note in caption: "No pedimos acceso a tu Gmail, Drive ni Calendario."
+3) "Vuelve a AgenticOS" — mock success: green check node + "Cuenta creada: ana.lopez@gmail.com".
+Below: info card (glass plate) "¿Qué pasa después?": "Creamos tu espacio privado y tu identificador. Tu bóveda solo la ves tú." 
+Primary CTA "Continuar con Google" (white Google button) + secondary "Volver". FAQ accordion collapsed: "¿Puedo usar un correo que no es Gmail?", "¿Puedo borrar mi cuenta?".

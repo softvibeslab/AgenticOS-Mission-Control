@@ -1,0 +1,1328 @@
+[
+ {
+  "nombre": "Pablo Martínez (Divulgador IA)",
+  "handles": {
+   "instagram": "@pablomartinezgarcia_",
+   "tiktok": "@pablomartinezgarcia",
+   "youtube": "Pablo Martínez"
+  },
+  "seguidores": {
+   "instagram": 268496,
+   "tiktok": 137700,
+   "youtube": 175000
+  },
+  "pais": "ES",
+  "nicho": "Tutoriales de herramientas + noticias + comunidad Skool gratis",
+  "secciones_recurrentes": [
+   "«La IA en Llamas nº N» (noticias semanales numeradas)",
+   "Comparativas «definitivas» largas",
+   "Tutorial «función OCULTA que nadie usa»",
+   "Alertas de privacidad (WhatsApp/Muse)"
+  ],
+  "formatos": [
+   "Reel pantalla grabada",
+   "TikTok largo 27 min",
+   "Curso largo YouTube"
+  ],
+  "frecuencia": "~1 pieza/día por plataforma",
+  "cta_tipico": "Comenta 'comunidad' y te mando una invitación (comunidad Skool 16.000+)",
+  "urls": [
+   "https://www.instagram.com/pablomartinezgarcia_",
+   "https://www.tiktok.com/@pablomartinezgarcia",
+   "https://www.skool.com/pablo-martinez-garcia/about"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)",
+   "Nimble Search focus=creators 27-11-2026",
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Competidor directo de formato: comunidad Skool gratuita de IA en español alimentada por TikTok/IG. Referencia de embudo «comenta comunidad».",
+  "pilares": [
+   "P1",
+   "P2",
+   "P3"
+  ]
+ },
+ {
+  "nombre": "Jon Hernández / Club de la IA",
+  "handles": {
+   "instagram": "@jonhernandezia",
+   "tiktok": "@jonhernandezia"
+  },
+  "seguidores": {
+   "instagram": 256877,
+   "tiktok": 103900
+  },
+  "pais": "ES",
+  "nicho": "IA aplicada, NotebookLM, noticias",
+  "secciones_recurrentes": [
+   "Noticia diaria + «Guía Pro de X» por DM",
+   "Club Pro (membresía)"
+  ],
+  "formatos": [
+   "Reel noticia",
+   "Demo de pantalla"
+  ],
+  "frecuencia": "5-10 piezas/día (cuenta + medio)",
+  "cta_tipico": "Pon like, comenta 'IA' y te enviaremos la Guía Pro de NotebookLM/ChatGPT",
+  "urls": [
+   "https://www.instagram.com/jonhernandezia",
+   "https://www.tiktok.com/@jonhernandezia"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)",
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Mejor ejemplo de lead magnet repetible con nombre fijo («Guía Pro»): 16,6 K comentarios en un reel.",
+  "pilares": [
+   "P1",
+   "P2"
+  ]
+ },
+ {
+  "nombre": "IAenlinea",
+  "handles": {
+   "instagram": "@iaenlinea"
+  },
+  "seguidores": {
+   "instagram": 322695
+  },
+  "pais": "ES",
+  "nicho": "Medio de noticias IA",
+  "secciones_recurrentes": [
+   "Noticia diaria + guía",
+   "«5 herramientas de IA y un bonus»"
+  ],
+  "formatos": [
+   "Reel noticia",
+   "Tutorial mini"
+  ],
+  "frecuencia": "Diaria",
+  "cta_tipico": "Pon like, comenta 'IA'…",
+  "urls": [
+   "https://www.instagram.com/iaenlinea"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Volumen alto, rendimiento bajo por pieza: muestra la saturación de «noticia + herramienta».",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Dot CSV (Carlos Santana)",
+  "handles": {
+   "youtube": "@DotCSV",
+   "instagram": "@dotcsv",
+   "tiktok": "@dotcsv"
+  },
+  "seguidores": {
+   "youtube": 919000,
+   "instagram": 106578,
+   "tiktok": 425000
+  },
+  "pais": "ES",
+  "nicho": "Divulgación profunda de IA",
+  "secciones_recurrentes": [
+   "Análisis de hitos/lanzamientos"
+  ],
+  "formatos": [
+   "Video largo de análisis",
+   "Reel noticia"
+  ],
+  "frecuencia": "Baja en TikTok (1 post/30 d)",
+  "cta_tipico": "Ver el video completo",
+  "urls": [
+   "https://www.youtube.com/@DotCSV",
+   "https://www.tiktok.com/@dotcsv"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)",
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Autoridad técnica; no compite en «IA para negocio».",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Xavier Mitjana",
+  "handles": {
+   "youtube": "Xavier Mitjana"
+  },
+  "seguidores": {
+   "youtube": 397000
+  },
+  "pais": "ES",
+  "nicho": "Tutoriales prácticos de IA",
+  "secciones_recurrentes": [
+   "Tutoriales «crea tu primer X en N minutos»"
+  ],
+  "formatos": [
+   "Video largo talking head + pantalla"
+  ],
+  "frecuencia": null,
+  "cta_tipico": "Recursos en descripción",
+  "urls": [
+   "https://www.youtube.com/@XavierMitjana"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)",
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Su «Crea tu primer AGENTE de IA en 15 minutos (sin programar)» tiene 779 K vistas: el gancho exacto de P3.",
+  "pilares": [
+   "P1",
+   "P3"
+  ]
+ },
+ {
+  "nombre": "Adrián Sáenz",
+  "handles": {
+   "youtube": "Adrián Sáenz"
+  },
+  "seguidores": {
+   "youtube": 4140000
+  },
+  "pais": "ES",
+  "nicho": "IA para ganar dinero/productividad, agencias de IA",
+  "secciones_recurrentes": [
+   "Fórmula «Estos hacks de [herramienta] te harán tan productivo que parece ilegal» (ChatGPT, Claude)",
+   "Cursos completos de 8 h (n8n, agencia de IA, Claude Cowork)"
+  ],
+  "formatos": [
+   "Video largo",
+   "Curso maratón"
+  ],
+  "frecuencia": "Semanal",
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/@AdrianSaenz"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Mayor canal hispano de IA aplicada a dinero; demuestra que los cursos maratón (8 h) rinden 400-800 K.",
+  "pilares": [
+   "P1",
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Benjamín Cordero",
+  "handles": {
+   "youtube": "Benjamín Cordero"
+  },
+  "seguidores": {
+   "youtube": 273000
+  },
+  "pais": null,
+  "nicho": "Agentes IA y Claude Code",
+  "secciones_recurrentes": [
+   "«X en N minutos (lo que el 95 % no entiende)»",
+   "Curso completo «2026 (actualizado)»"
+  ],
+  "formatos": [
+   "Explicador largo con metáforas",
+   "Curso de 6 h"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/watch?v=7HlfFHLoYK8",
+   "https://bencorde.com"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "«Agentes IA en 18 minutos» (610 K) y curso de Claude Code (1,55 M): el público hispano busca agentes explicados para no técnicos.",
+  "pilares": [
+   "P1",
+   "P3"
+  ]
+ },
+ {
+  "nombre": "EDteam",
+  "handles": {
+   "youtube": "EDteam",
+   "tiktok": "@edteam"
+  },
+  "seguidores": {
+   "youtube": 1030000
+  },
+  "pais": "PE",
+  "nicho": "Escuela online tech",
+  "secciones_recurrentes": [
+   "«Curso gratis: [X] para todos (2026)»",
+   "#NadieExplicaMejor"
+  ],
+  "formatos": [
+   "Curso largo gratis",
+   "TikTok de 78 s"
+  ],
+  "frecuencia": "Semanal",
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/@EDteam"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026",
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Sección repetible con nombre fijo; su video «En 2026 ya no necesitas prompts, ahora NECESITAS SKILLS» (224 K) valida el tagline de AgenticOS.",
+  "pilares": [
+   "P1",
+   "P3"
+  ]
+ },
+ {
+  "nombre": "Platzi",
+  "handles": {
+   "youtube": "Platzi"
+  },
+  "seguidores": {
+   "youtube": 1950000
+  },
+  "pais": "CO/MX",
+  "nicho": "Escuela online",
+  "secciones_recurrentes": [
+   "Clases cortas «Qué es X»"
+  ],
+  "formatos": [
+   "Clase corta"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/@Platzi"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Referente educativo LATAM; «Qué es un agente de AI» 506 K.",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Canal «Inteligencia Artificial»",
+  "handles": {
+   "youtube": "Inteligencia Artificial"
+  },
+  "seguidores": {
+   "youtube": 833000
+  },
+  "pais": null,
+  "nicho": "Cursos y podcast de IA",
+  "secciones_recurrentes": [
+   "«Curso de IA Gratis: … - Clase N»",
+   "Podcast con expertos"
+  ],
+  "formatos": [
+   "Clase larga",
+   "Podcast"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/watch?v=Wlyiydx6cD4"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Serie numerada de clases gratis (849 K en la clase 1).",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Migue Baena IA",
+  "handles": {
+   "youtube": "Migue Baena IA",
+   "tiktok": "@migue.baena",
+   "instagram": "@miguebaenaia"
+  },
+  "seguidores": {
+   "youtube": 282000,
+   "tiktok": 273100,
+   "instagram": 152243
+  },
+  "pais": "ES",
+  "nicho": "Prueba herramientas y enseña a usarlas",
+  "secciones_recurrentes": [
+   "Tutorial diario de una herramienta",
+   "«X explicado para gente normal»",
+   "«Guía definitiva 2026»"
+  ],
+  "formatos": [
+   "Reel pantalla grabada",
+   "Video largo"
+  ],
+  "frecuencia": "~1/día (28 posts/30 d en TikTok)",
+  "cta_tipico": "Guarda este tutorial",
+  "urls": [
+   "https://www.tiktok.com/@migue.baena",
+   "https://www.instagram.com/miguebaenaia"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026",
+   "Nimble Web Search Agent 27-11-2026 (perfil público)",
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Muy cercano al tono «sin humo» que busca AgenticOS; fuerte en Claude/Claude Code.",
+  "pilares": [
+   "P1",
+   "P3"
+  ]
+ },
+ {
+  "nombre": "Víctor Crespo Vaillo",
+  "handles": {
+   "tiktok": "@victorcrespovaillo"
+  },
+  "seguidores": {
+   "tiktok": 426100
+  },
+  "pais": null,
+  "nicho": "«IA y tecnología sin humo»: trucos y novedades",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "TikTok talking head"
+  ],
+  "frecuencia": "~1/día (28/30 d)",
+  "cta_tipico": "Comunidad en Skool (link en bio)",
+  "urls": [
+   "https://www.tiktok.com/@victorcrespovaillo",
+   "https://www.skool.com/maestria-digital-8832/about"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Otra comunidad Skool de IA alimentada por TikTok (426 K en 1 año): competidor de modelo.",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "John Rojas IA / Creative Global House",
+  "handles": {
+   "tiktok": "@johnrojas_ia",
+   "instagram": "@johnrojas_ia"
+  },
+  "seguidores": {
+   "tiktok": 262100,
+   "instagram": 62836
+  },
+  "pais": "CO",
+  "nicho": "IA, marketing y agentes; agencia de IA",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "TikTok/Reel"
+  ],
+  "frecuencia": "~1/día",
+  "cta_tipico": "Curso «Protocolo MIA Plus»",
+  "urls": [
+   "https://www.tiktok.com/@johnrojas_ia",
+   "https://www.instagram.com/johnrojas_ia"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Modelo creador + agencia de IA (DIY → DFY) en LATAM.",
+  "pilares": [
+   "P1",
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Juan Lombana · Mercatitlán",
+  "handles": {
+   "tiktok": "@juanlombana.mercatitlan"
+  },
+  "seguidores": {
+   "tiktok": 657900
+  },
+  "pais": "MX",
+  "nicho": "Vender más con IA para emprendedores",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "TikTok talking head"
+  ],
+  "frecuencia": "~11 posts/30 d",
+  "cta_tipico": "Implementa IA en tu negocio",
+  "urls": [
+   "https://www.tiktok.com/@juanlombana.mercatitlan"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Competidor local (ya en BENCHMARKING); la mayor cuenta MX de IA para negocio en TikTok.",
+  "pilares": [
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Mey Cuan",
+  "handles": {
+   "instagram": "@mey_cuan",
+   "tiktok": "@meycuanc"
+  },
+  "seguidores": {
+   "instagram": 172577,
+   "tiktok": 485400
+  },
+  "pais": "MX",
+  "nicho": "IA/tech para mujeres latinas, cursos gratis",
+  "secciones_recurrentes": [
+   "«X vs Y: así utilizó cada una»",
+   "«N cursos gratis…»"
+  ],
+  "formatos": [
+   "Talking head cercano («bb»)"
+  ],
+  "frecuencia": "Diaria (40 posts/30 d)",
+  "cta_tipico": "Déjame el tuyo 👇 / Mándale este video",
+  "urls": [
+   "https://www.instagram.com/mey_cuan",
+   "https://www.tiktok.com/@meycuanc"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026",
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Tono mexicano cercano que convierte (8,6 K likes en un TikTok de cursos gratis).",
+  "pilares": [
+   "P1",
+   "P2"
+  ]
+ },
+ {
+  "nombre": "Manuel Murcia (El Hipster)",
+  "handles": {
+   "instagram": "@el_hipster"
+  },
+  "seguidores": {
+   "instagram": 699810
+  },
+  "pais": "ES",
+  "nicho": "Tutoriales IA para creadores y negocio",
+  "secciones_recurrentes": [
+   "«TUTORIAL» (serie fija)"
+  ],
+  "formatos": [
+   "Reel pantalla grabada (a menudo publi)"
+  ],
+  "frecuencia": "~1/día",
+  "cta_tipico": "Comentarios masivos con palabra clave",
+  "urls": [
+   "https://www.instagram.com/el_hipster"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Sección con etiqueta fija «TUTORIAL»; comentarios 700-2.000 por pieza.",
+  "pilares": [
+   "P1",
+   "P3"
+  ]
+ },
+ {
+  "nombre": "Rodrigo de la Portilla",
+  "handles": {
+   "instagram": "@rocodelaportilla"
+  },
+  "seguidores": {
+   "instagram": 1187930
+  },
+  "pais": "MX",
+  "nicho": "IA generativa para creadores/negocios + entretenimiento",
+  "secciones_recurrentes": [
+   "«Capítulo N» (serie narrativa con IA)",
+   "Masterclass de anuncios con IA"
+  ],
+  "formatos": [
+   "Reel demo",
+   "Serie"
+  ],
+  "frecuencia": "Diaria",
+  "cta_tipico": "Comenta 'MASTER' / 'GRIS' y te envío…",
+  "urls": [
+   "https://www.instagram.com/rocodelaportilla"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Mexicano; ancla en temporadas locales (Buen Fin). 2,76 M plays en una serie.",
+  "pilares": [
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Pablo Prompt",
+  "handles": {
+   "instagram": "@pabloprompt"
+  },
+  "seguidores": {
+   "instagram": 1135394
+  },
+  "pais": "ES",
+  "nicho": "Video IA generativo",
+  "secciones_recurrentes": [
+   "Personajes recurrentes",
+   "Promesa «pronto tutorial»"
+  ],
+  "formatos": [
+   "Reel IA generativa"
+  ],
+  "frecuencia": "Casi diaria",
+  "cta_tipico": "Comenta 'POWERS' y te envío la oferta y los prompts",
+  "urls": [
+   "https://www.instagram.com/pabloprompt"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026",
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Ejemplo de espectáculo visual; fuera del foco «sistemas».",
+  "pilares": [
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Romuald Fons",
+  "handles": {
+   "instagram": "@romualdfons"
+  },
+  "seguidores": {
+   "instagram": 295459
+  },
+  "pais": "ES",
+  "nicho": "Marketing y negocios con IA",
+  "secciones_recurrentes": [
+   "Mini-clases con lead magnet"
+  ],
+  "formatos": [
+   "Reel talking head corto"
+  ],
+  "frecuencia": "Diaria",
+  "cta_tipico": "Comenta 'PDF' / 'NEGOCIO' / 'SKILLS'…",
+  "urls": [
+   "https://www.instagram.com/romualdfons"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Ganchos contraintuitivos de negocio + gate por DM.",
+  "pilares": [
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Juan Merodio",
+  "handles": {
+   "instagram": "@juanmerodio"
+  },
+  "seguidores": {
+   "instagram": 353780
+  },
+  "pais": "ES",
+  "nicho": "IA + criterio humano para profesionales",
+  "secciones_recurrentes": [
+   "Reflexiones IA"
+  ],
+  "formatos": [
+   "Talking head"
+  ],
+  "frecuencia": "Diaria",
+  "cta_tipico": "Inspiracional",
+  "urls": [
+   "https://www.instagram.com/juanmerodio"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Línea «tú tienes la última palabra», alineada con «Personas + IA».",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Jimena con jota",
+  "handles": {
+   "instagram": "@soyjimenaconjota"
+  },
+  "seguidores": {
+   "instagram": 382717
+  },
+  "pais": "MX",
+  "nicho": "Tech/IA lifestyle",
+  "secciones_recurrentes": [
+   "Demo de agentes personales"
+  ],
+  "formatos": [
+   "Reel vlog"
+  ],
+  "frecuencia": "Diaria",
+  "cta_tipico": "Probar la herramienta",
+  "urls": [
+   "https://www.instagram.com/soyjimenaconjota"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026",
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "6,4 M plays explicando chat vs agente (probable publi de Muse).",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Stephano Brooke",
+  "handles": {
+   "instagram": "@soyenriquerocha",
+   "web": "stephanobrooke.ai"
+  },
+  "seguidores": {
+   "instagram": "~300.000 (autodeclarado)"
+  },
+  "pais": "MX",
+  "nicho": "IA para negocios: WhatsApp, CRM, cobranza, cotizar",
+  "secciones_recurrentes": [
+   "«Biblioteca» de guías por sector (agencias aduanales, despachos, transportistas, textiles, agencias de viaje)",
+   "Newsletter semanal"
+  ],
+  "formatos": [
+   "Guías/carruseles"
+  ],
+  "frecuencia": "Semanal",
+  "cta_tipico": "Pide tu diagnóstico gratis",
+  "urls": [
+   "https://stephanobrooke.ai/biblioteca/mejores-creadores-ia-espanol/"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "El más cercano a N4 en México; secciones por industria = modelo a imitar para P4.",
+  "pilares": [
+   "P2",
+   "P4"
+  ]
+ },
+ {
+  "nombre": "JavadexAI (Javier Santos)",
+  "handles": {
+   "instagram": "@javadexai",
+   "tiktok": "@javadex"
+  },
+  "seguidores": {
+   "instagram": "42.000+ (ene-2026)"
+  },
+  "pais": "ES",
+  "nicho": "Casos con ROI, RAG, n8n",
+  "secciones_recurrentes": [
+   "Infografías de arquitectura RAG",
+   "Tips de 60 s"
+  ],
+  "formatos": [
+   "Carrusel/infografía",
+   "Tutorial largo"
+  ],
+  "frecuencia": "3-4/semana",
+  "cta_tipico": "Guardar",
+  "urls": [
+   "https://www.upliora.es/comparativas/mejores-cuentas-instagram-ia-espana-2026"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Único que trabaja RAG visualmente; engagement 9,2 % (dato de terceros).",
+  "pilares": [
+   "P2"
+  ]
+ },
+ {
+  "nombre": "Javier Wiott",
+  "handles": {
+   "instagram": "@mrwiott"
+  },
+  "seguidores": {
+   "instagram": 178975
+  },
+  "pais": "ES",
+  "nicho": "Humor + IA",
+  "secciones_recurrentes": [
+   "Sketches «Abecedario de ChatGPT»"
+  ],
+  "formatos": [
+   "Sketch"
+  ],
+  "frecuencia": "Diaria",
+  "cta_tipico": "Pregunta directa",
+  "urls": [
+   "https://www.instagram.com/mrwiott"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "2,5 M plays con humor sobre ChatGPT: el meme rinde más que la clase.",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Lucas Gonzalez",
+  "handles": {
+   "instagram": "@lucastechnews"
+  },
+  "seguidores": {
+   "instagram": 366312
+  },
+  "pais": "AR",
+  "nicho": "Noticias tech/IA LATAM",
+  "secciones_recurrentes": [
+   "Recopilatorio semanal de noticias"
+  ],
+  "formatos": [
+   "Reel noticia"
+  ],
+  "frecuencia": "Diaria",
+  "cta_tipico": null,
+  "urls": [
+   "https://www.instagram.com/lucastechnews"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)",
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Formato «noticias de la semana» para LATAM.",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Arelis Reyes (Chicapython)",
+  "handles": {
+   "instagram": "@arelis_reyes19",
+   "tiktok": "@arelis_reyes"
+  },
+  "seguidores": {
+   "instagram": 125933,
+   "tiktok": 276900
+  },
+  "pais": "MX",
+  "nicho": "Programación + IA para principiantes",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "Reel/TikTok tutorial"
+  ],
+  "frecuencia": "~39 posts/30 d",
+  "cta_tipico": null,
+  "urls": [
+   "https://www.instagram.com/arelis_reyes19"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026",
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Audiencia MX joven/técnica.",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Salvatore Giuseppe",
+  "handles": {
+   "instagram": "@salvatoregiuseppee"
+  },
+  "seguidores": {
+   "instagram": 590547
+  },
+  "pais": "MX",
+  "nicho": "IA aplicada + finanzas",
+  "secciones_recurrentes": [
+   "Noticias tech/fallas tecnológicas"
+  ],
+  "formatos": [
+   "Reel"
+  ],
+  "frecuencia": "~26/30 d",
+  "cta_tipico": "Empieza hoy, es gratis",
+  "urls": [
+   "https://www.instagram.com/salvatoregiuseppee"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Cruce IA + dinero en México.",
+  "pilares": [
+   "P1",
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Seba Koroch",
+  "handles": {
+   "instagram": "@seba.koroch"
+  },
+  "seguidores": {
+   "instagram": 39493
+  },
+  "pais": "AR",
+  "nicho": "IA para ventas, pymes",
+  "secciones_recurrentes": [
+   "#SinManual (columna en El Cronista)"
+  ],
+  "formatos": [
+   "Reel"
+  ],
+  "frecuencia": "~18/30 d",
+  "cta_tipico": null,
+  "urls": [
+   "https://www.instagram.com/seba.koroch"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Nicho IA para ventas B2B en LATAM.",
+  "pilares": [
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Don Pablo · IA para pymes",
+  "handles": {
+   "tiktok": "@donpabloia"
+  },
+  "seguidores": {
+   "tiktok": 53000
+  },
+  "pais": null,
+  "nicho": "IA para pymes, ManyChat, Claude",
+  "secciones_recurrentes": [
+   "Tutoriales ManyChat + API"
+  ],
+  "formatos": [
+   "Tutorial pantalla hablada"
+  ],
+  "frecuencia": "Muy alta (62 posts/30 d)",
+  "cta_tipico": "Comenta MANYCHAT y te mando la guía paso a paso",
+  "urls": [
+   "https://www.tiktok.com/@donpabloia"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026",
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Mismo público que BP2; alta frecuencia, baja tracción por pieza.",
+  "pilares": [
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Erik Taveras",
+  "handles": {
+   "tiktok": "@erik.py"
+  },
+  "seguidores": {
+   "tiktok": 90100
+  },
+  "pais": "DO",
+  "nicho": "Automatiza empresas, software",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "TikTok"
+  ],
+  "frecuencia": "~17/30 d",
+  "cta_tipico": null,
+  "urls": [
+   "https://www.tiktok.com/@erik.py"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Automatización para empresas en español caribeño.",
+  "pilares": [
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Hackea Tu Tiempo",
+  "handles": {
+   "tiktok": "@hackeatutiempo"
+  },
+  "seguidores": {
+   "tiktok": 59600
+  },
+  "pais": null,
+  "nicho": "Contenido con IA y dirigir agentes",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "TikTok"
+  ],
+  "frecuencia": "~6/30 d",
+  "cta_tipico": null,
+  "urls": [
+   "https://www.tiktok.com/@hackeatutiempo"
+  ],
+  "fuente": [
+   "Nimble Search focus=creators 27-11-2026"
+  ],
+  "relevancia_agenticos": "Mensaje «dirigir a tus agentes» muy próximo a AgenticOS.",
+  "pilares": [
+   "P1",
+   "P3"
+  ]
+ },
+ {
+  "nombre": "David | Claude e IA sin humo",
+  "handles": {
+   "tiktok": "@david_ai_pro"
+  },
+  "seguidores": {
+   "tiktok": null
+  },
+  "pais": null,
+  "nicho": "Claude/agentes sin jerga",
+  "secciones_recurrentes": [
+   "Explicadores con metáforas (diario declarado)"
+  ],
+  "formatos": [
+   "Talking head"
+  ],
+  "frecuencia": "Diaria (declarada)",
+  "cta_tipico": "¿Qué le mandarías hacer al tuyo? Te leo en comentarios",
+  "urls": [
+   "https://www.tiktok.com/@david_ai_pro"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Plantilla de explicador «el agente tiene brazos».",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Miguel Lemus",
+  "handles": {
+   "instagram": "@miguellemus.co"
+  },
+  "seguidores": {
+   "instagram": null
+  },
+  "pais": null,
+  "nicho": "Marketing con IA / segundo cerebro",
+  "secciones_recurrentes": [
+   "Carruseles de 8 láminas contra-hype"
+  ],
+  "formatos": [
+   "Carrusel"
+  ],
+  "frecuencia": null,
+  "cta_tipico": "Comenta CEREBRO y te mando por DM la guía",
+  "urls": [
+   "https://www.instagram.com/p/DXt_JxclRUh/"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Contra-ángulo en P2 con 1,1 K comentarios.",
+  "pilares": [
+   "P2"
+  ]
+ },
+ {
+  "nombre": "Círculo Agéntico",
+  "handles": {
+   "youtube": "@CirculoAgentico",
+   "instagram": "@circuloagentico"
+  },
+  "seguidores": {
+   "youtube": null
+  },
+  "pais": "PE/LATAM",
+  "nicho": "IA para principiantes y agentes",
+  "secciones_recurrentes": [
+   "«IA desde cero» (serie)",
+   "«Noticias de IA del día, explicadas en simple»"
+  ],
+  "formatos": [
+   "Video largo con capítulos"
+  ],
+  "frecuencia": "Semanal",
+  "cta_tipico": "Canal de WhatsApp circuloagentico.com/whatsapp",
+  "urls": [
+   "https://www.youtube.com/watch?v=lHybV1RCNtg"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Mismo concepto «agéntico» y mismo público; aún sin tracción (oportunidad de liderar).",
+  "pilares": [
+   "P1",
+   "P3"
+  ]
+ },
+ {
+  "nombre": "Juan Carlos Salgado",
+  "handles": {
+   "tiktok": "@juancarlossalgado__"
+  },
+  "seguidores": {
+   "tiktok": null
+  },
+  "pais": "MX",
+  "nicho": "Agentes IA / n8n / MCP sin código",
+  "secciones_recurrentes": [
+   "Tutoriales largos (8 min)"
+  ],
+  "formatos": [
+   "Tutorial pantalla"
+  ],
+  "frecuencia": null,
+  "cta_tipico": "Tutorial paso a paso ⬆️",
+  "urls": [
+   "https://www.tiktok.com/@juancarlossalgado__"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Creador MX de n8n+MCP.",
+  "pilares": [
+   "P3"
+  ]
+ },
+ {
+  "nombre": "Pablo Asensi",
+  "handles": {
+   "instagram": "@pabloasensii_",
+   "tiktok": "@pabloasensii_"
+  },
+  "seguidores": {
+   "instagram": null
+  },
+  "pais": "ES",
+  "nicho": "Automatizaciones n8n para empresas",
+  "secciones_recurrentes": [
+   "«Día N creando automatizaciones únicas»"
+  ],
+  "formatos": [
+   "Reel diario de caso"
+  ],
+  "frecuencia": "Diaria",
+  "cta_tipico": null,
+  "urls": [
+   "https://www.instagram.com/reel/DSDsybsDIG6/"
+  ],
+  "fuente": [
+   "Nimble Web Search Agent 27-11-2026 (perfil público)"
+  ],
+  "relevancia_agenticos": "Sección-diario numerada (Día 5 → Día 48) muy replicable.",
+  "pilares": [
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Camilo Barbosa TV · Master Ads",
+  "handles": {
+   "youtube": "Camilo Barbosa TV"
+  },
+  "seguidores": {
+   "youtube": 365000
+  },
+  "pais": "CO",
+  "nicho": "Publicidad y WhatsApp con IA",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "Tutorial largo"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/watch?v=IjyXIYtxesA"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "«Automatiza WhatsApp con IA y crea tu agente de ventas» 262 K; comentarios llenos de dudas de precio.",
+  "pilares": [
+   "P3",
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Alan Valdez",
+  "handles": {
+   "youtube": "Alan Valdez"
+  },
+  "seguidores": {
+   "youtube": 127000
+  },
+  "pais": "MX",
+  "nicho": "Google Ads + IA",
+  "secciones_recurrentes": [
+   "Tutoriales de Google Ads 2026"
+  ],
+  "formatos": [
+   "Tutorial largo"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/watch?v=saStJ2YJH0o"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Único creador MX visible en Ads + Claude; videos de IA rinden 12-14 K → hueco.",
+  "pilares": [
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Felipe Vergara",
+  "handles": {
+   "youtube": "Felipe Vergara"
+  },
+  "seguidores": {
+   "youtube": 556000
+  },
+  "pais": "CO",
+  "nicho": "Marketing digital y anuncios",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "Tutorial largo"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/watch?v=YnvIYqSvpIA",
+   "https://felipevergara.co/blogs/ia/chatgpt-meta-ads/"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "«ChatGPT crea anuncios increíbles» 165 K.",
+  "pilares": [
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Caro Dubi · Marketing de Resultados",
+  "handles": {
+   "youtube": "Caro Dubi"
+  },
+  "seguidores": {
+   "youtube": 44200
+  },
+  "pais": "AR",
+  "nicho": "Marketing + Claude/n8n para negocios",
+  "secciones_recurrentes": [
+   "«Un viewer me dio su negocio y lo optimicé con IA»"
+  ],
+  "formatos": [
+   "Caso en vivo"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/watch?v=IzfNdc7d3YQ"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Formato caso-con-negocio-de-la-audiencia: 188 K con 44 K subs.",
+  "pilares": [
+   "P4"
+  ]
+ },
+ {
+  "nombre": "Virola",
+  "handles": {
+   "youtube": "Virola"
+  },
+  "seguidores": {
+   "youtube": 21300
+  },
+  "pais": null,
+  "nicho": "n8n + WhatsApp",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "Tutorial"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/watch?v=M5ZSjBnACtM"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Outlier: 575 K en chatbot de WhatsApp con 21 K subs.",
+  "pilares": [
+   "P3"
+  ]
+ },
+ {
+  "nombre": "Marc Vidal",
+  "handles": {
+   "youtube": "Marc Vidal"
+  },
+  "seguidores": {
+   "youtube": 1270000
+  },
+  "pais": "ES",
+  "nicho": "Economía y futuro del trabajo",
+  "secciones_recurrentes": [
+   "«Las N mentiras de la IA…»"
+  ],
+  "formatos": [
+   "Video largo"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/watch?v=Yq8k0sqwTMM"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Domina el ángulo miedo/economía de T1.4.",
+  "pilares": [
+   "P1"
+  ]
+ },
+ {
+  "nombre": "Velocity Media",
+  "handles": {
+   "youtube": "Velocity Media",
+   "instagram": "(IG 749 K según benchmark)"
+  },
+  "seguidores": {
+   "youtube": 185000
+  },
+  "pais": null,
+  "nicho": "Workshops/high ticket de IA",
+  "secciones_recurrentes": [],
+  "formatos": [
+   "Short"
+  ],
+  "frecuencia": null,
+  "cta_tipico": null,
+  "urls": [
+   "https://www.youtube.com/watch?v=b0C_mOXisvQ"
+  ],
+  "fuente": [
+   "yt-dlp metadatos 27-11-2026"
+  ],
+  "relevancia_agenticos": "Competidor del benchmark: un short de 7,5 M con 467 likes (señal de pauta).",
+  "pilares": [
+   "P4"
+  ]
+ }
+]

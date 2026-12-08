@@ -1,0 +1,97 @@
+{
+  "status": "completed_and_delivered",
+  "output_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CKGQT9IK4c2HHdgSstAeFYNhBf/hf_20261128_102940_49ac0be6-d50a-4c61-a129-7ae6cbc13f57.mp4",
+  "balance_after_submit": 2228.98,
+  "observed_balance_change": 80,
+  "job_id": "49ac0be6-d50a-4c61-a129-7ae6cbc13f57",
+  "date": "2026-11-28",
+  "approved_max_credits": 80,
+  "quoted_credits": 80,
+  "prior_balance": 2308.98,
+  "params": {
+    "model": "seedance_2_5",
+    "mode": "omni_reference",
+    "duration": 5,
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "generate_audio": false,
+    "bitrate_mode": "standard",
+    "count": 1,
+    "prompt": "Animate the supplied starting frame as one continuous five-second photorealistic shot. The second image is an identity reference only: preserve the exact same woman, facial proportions, natural skin texture and small beauty mark on her left cheek. Preserve the starting frame's pose, mustard apron, white T-shirt, low bun, gold hoop earrings and warm bakery office. She remains seated with both hands lightly touching her temples, looking at the laptop with a worried expression. She blinks naturally, makes one very small temple-rubbing gesture with her existing fingertips, and gently exhales. Her shoulders lower only slightly; she still looks overwhelmed at the end. Very slow, subtle camera push-in, almost locked off. The phone screen softly pulses once; the phone, blank papers and laptop stay in place. Keep the laptop's outer lid plain metal, its display facing her and hidden from the camera. Stable face, mole placement, fingers, objects, lighting and background throughout. No dialogue, no lip-sync, no new objects, no holograms, no cuts, no orbit, no sudden zoom, no readable text, no logos or watermarks.",
+    "medias": [
+      {
+        "role": "start_image",
+        "value": "7168e6c9-b200-4871-b73a-bcb8b765d46c"
+      },
+      {
+        "role": "image",
+        "value": "bd58c04d-6bcf-462c-a1b2-232cd2b8fdd0"
+      }
+    ]
+  },
+  "quote": {
+    "cost": {
+      "credits": 80,
+      "credits_exact": 80
+    },
+    "adjustments": {
+      "medias[1].role": {
+        "requested": "image",
+        "used": "image_references",
+        "reason": "Seedance 2.5 backend expects schema-key media roles"
+      }
+    },
+    "quote_ref": "quote:WhMMWbXKHiv-HdzTaBcKrA"
+  },
+  "media": {
+    "start": {
+      "media_id": "7168e6c9-b200-4871-b73a-bcb8b765d46c",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "lucia_clip_02_problema.png",
+      "content_type": "image/png",
+      "size_bytes": 2210255,
+      "source_file_id": "file_00000000a04081f6b79e06be83d5a9c1",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CKGQT9IK4c2HHdgSstAeFYNhBf/7168e6c9-b200-4871-b73a-bcb8b765d46c.png"
+    },
+    "identity": {
+      "media_id": "bd58c04d-6bcf-462c-a1b2-232cd2b8fdd0",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "lucia_referencia.png",
+      "content_type": "image/png",
+      "size_bytes": 2675987,
+      "source_file_id": "file_00000000043881f693f200aaccb88b9b",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CKGQT9IK4c2HHdgSstAeFYNhBf/bd58c04d-6bcf-462c-a1b2-232cd2b8fdd0.png"
+    }
+  },
+  "notes": [
+    "Direct media_upload_and_confirm accepted the user-provided absolute local paths and returned OpenAI source_file_id values.",
+    "UI app launch and browser creation failed before any generation.",
+    "Submit only one job. Do not retry if submission outcome is unclear."
+  ],
+  "final_balance": 2228.98,
+  "generation_jobs_submitted": 1,
+  "outputs": {
+    "clean": "lucia_clip_02_5s_v01_clean.mp4",
+    "captioned": "lucia_clip_02_5s_v01_texto.mp4",
+    "native_source": "lucia_clip_02_source_seedance.mp4"
+  },
+  "technical_qc": {
+    "native_duration_seconds": 5.041667,
+    "native_frames": 121,
+    "final_duration_seconds": 5.0,
+    "final_frames": 120,
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "audio": false,
+    "codec": "h264"
+  },
+  "visual_qc": {
+    "method": "five sampled frames plus full-size midpoint and captioned midpoint",
+    "finding": "No evident face, mole, wardrobe, hand or object discontinuity in inspected samples; full motion not assessed by playback.",
+    "acting_note": "At midpoint eyes close and head rises slightly; final sample remains worried."
+  },
+  "local_edit": "Removed one terminal frame; created clean and captioned H.264 outputs locally with no further Higgsfield generation."
+}

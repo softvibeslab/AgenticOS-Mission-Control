@@ -1,0 +1,53 @@
+AGENTICOS · PLANTILLA DE INSTRUCCIONES
+Recurso SISTEMA · Borrador editorial
+
+Una tarea por encargo. Completa los campos antes de pegarlo en tu asistente.
+
+QUIERO CONSEGUIR
+[Qué resultado necesitas y para qué lo vas a usar.]
+
+CONTEXTO Y PÚBLICO
+[Qué haces, a quién te diriges y qué información necesita para esta tarea.]
+
+ENTREGA
+[Formato, extensión y elementos que debe incluir.]
+
+TONO Y EJEMPLO
+[Cómo debe sonar. Incluye una muestra de tus propias palabras.]
+
+LÍMITES
+Usa solo la información que te proporcioné. No inventes precios, plazos,
+testimonios, cifras ni resultados. Si falta algo necesario, pregúntame.
+[Añade límites específicos de tu tarea.]
+
+REVISIÓN
+Señala qué datos requieren mi confirmación. Entrega un borrador que yo
+pueda revisar antes de publicarlo, enviarlo o aplicarlo.
+
+EJEMPLO ILUSTRATIVO · LUCÍA
+
+Soy Lucía, profesional independiente. Diseño presentaciones para
+consultores que necesitan explicar sus propuestas comerciales.
+
+Quiero recibir consultas sobre mi servicio. Escribe un post de hasta
+40 palabras, con una situación concreta que ese público reconozca.
+Cierra invitando a conversar sobre su presentación.
+
+Usa un tono claro y cercano. Esta frase representa mi forma de hablar:
+«Vamos a ordenar tus ideas para que tu propuesta se entienda».
+
+No inventes precios, plazos, clientes ni resultados de ventas.
+Si necesitas algún dato para escribir el post, pregúntame primero.
+
+ANTES DE USAR EL RESULTADO
+
+[ ] Describe correctamente lo que ofrezco.
+[ ] Le habla al público indicado.
+[ ] Se entiende y suena como yo.
+[ ] No añade hechos ni promesas sin respaldo.
+[ ] Cumple el formato y la extensión pedidos.
+
+Si algo falla, señala una corrección concreta y pide una nueva versión.
+La plantilla ayuda a preparar el encargo; no garantiza una respuesta correcta.
+
+AgenticOS · Menos prompts, más sistemas.

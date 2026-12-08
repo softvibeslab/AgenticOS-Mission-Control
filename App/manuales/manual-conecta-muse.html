@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta tu Muse · AgenticOS — Guía rápida</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070B0B; --surface:#111817; --surface-2:#0d1312; --border:#25302E;
+  --text:#F5F7F4; --green:#2EF59B; --green-soft:#0e2118; --green-border:#20583c;
+  --muted:#93a39d; --amber:#ffd27d; --amber-border:#5d4a24;
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+code,kbd{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:.92em;background:#0b1110;border:1px solid var(--border);border-radius:4px;padding:2px 6px;overflow-wrap:anywhere}
+.wrap{max-width:880px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+
+/* ───── hero ───── */
+header{background:radial-gradient(ellipse at 70% -20%,#133527 0%,#0b1612 45%,var(--bg) 78%);border-bottom:1px solid var(--border);padding:54px 0 46px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.05em}
+.brand .mark{color:var(--green);font-size:30px;line-height:1}
+.brand span:not(.mark){color:var(--green)}
+.brand small{font-size:10px;color:var(--muted);letter-spacing:.16em;font-weight:600;margin-left:5px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--green);margin:40px 0 0}
+h1{font-size:clamp(44px,7vw,80px);line-height:1.02;letter-spacing:-.075em;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--green)}
+.lede{font-size:17px;color:var(--muted);max-width:560px;margin:0 0 28px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--green-border);color:var(--green);border-radius:3px;background:var(--green-soft);font-size:10px;font-weight:700;letter-spacing:.15em}
+.pill.neutral{border-color:var(--border);color:var(--muted);background:var(--surface)}
+
+/* ───── progreso ───── */
+.progress-bar{position:sticky;top:0;z-index:10;background:#070b0bf0;backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+.progress-inner{display:flex;align-items:center;gap:14px;padding:12px 0}
+.progress-track{flex:1;height:6px;background:var(--surface);border:1px solid var(--border);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--green);border-radius:99px;transition:width .35s ease;box-shadow:0 0 14px #2ef59b66}
+.progress-label{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.progress-label b{color:var(--green)}
+
+/* ───── pasos ───── */
+main{padding:56px 0 20px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;margin:0 0 20px;position:relative}
+.step-rail{display:flex;flex-direction:column;align-items:center;gap:8px}
+.step-num{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;background:var(--surface);font-weight:800;font-size:16px;letter-spacing:-.04em;transition:all .25s}
+.step-line{flex:1;width:1px;background:var(--border)}
+.step-card{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:26px 26px 24px;margin-bottom:14px;transition:border-color .25s}
+.step.done .step-num{background:var(--green);border-color:var(--green);color:var(--bg)}
+.step.done .step-card{border-color:var(--green-border)}
+.step-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.step-card h2{margin:0;font-size:24px;letter-spacing:-.045em;line-height:1.15}
+.step-card .meta{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin:6px 0 0}
+.step-card p{color:#cdd9d3;margin:16px 0 0}
+.step-card p.dim{color:var(--muted);font-size:13px}
+.check{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;border:1px solid var(--border);border-radius:6px;padding:9px 13px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);background:var(--surface-2);white-space:nowrap;transition:all .2s}
+.check input{accent-color:var(--green);width:16px;height:16px;margin:0}
+.check:hover{border-color:var(--green)}
+.step.done .check{color:var(--green);border-color:var(--green-border);background:var(--green-soft)}
+
+/* mensaje copiable */
+.copybox{margin-top:18px;border:1px solid var(--green-border);background:#0b1512;border-radius:8px;padding:18px 18px 14px}
+.copybox-label{font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--green);margin:0 0 10px}
+.copybox blockquote{margin:0;font-size:15px;line-height:1.55;color:var(--text)}
+.copy-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.button{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--border);border-radius:6px;padding:9px 18px;font-weight:700;font-size:13px;transition:all .18s;cursor:pointer;background:transparent;color:var(--text);font-family:inherit}
+.button:hover{border-color:var(--green);text-decoration:none}
+.button.primary{background:var(--green);border-color:var(--green);color:var(--bg)}
+.button.primary:hover{background:#7cfbbb}
+.button.copied{background:var(--green-soft);border-color:var(--green-border);color:var(--green)}
+
+/* flujo visual mini */
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.flow-node{border:1px solid var(--border);background:var(--surface-2);border-radius:6px;padding:9px 13px;font-size:12px;font-weight:600;color:#cdd9d3;white-space:nowrap}
+.flow-node.hot{border-color:var(--green-border);background:var(--green-soft);color:var(--green)}
+.flow-arrow{color:var(--green);font-weight:700;flex:none}
+
+/* avisos */
+.callout{display:flex;gap:14px;border:1px solid var(--amber-border);background:#1a160d;border-radius:8px;padding:16px 18px;margin-top:18px}
+.callout.ok{border-color:var(--green-border);background:var(--green-soft)}
+.callout .icon{flex:none;font-size:17px;line-height:1.4}
+.callout p{margin:0!important;font-size:13px;color:#e8dcc0}
+.callout.ok p{color:#cfeee0}
+.callout b{color:var(--text)}
+
+/* secciones finales */
+.section{margin:70px 0 0}
+.section-heading{border-top:1px solid var(--border);padding-top:26px;margin-bottom:22px}
+.section-heading .eyebrow{margin:0 0 8px}
+.section-heading h2{font-size:30px;letter-spacing:-.05em;margin:0}
+details{border:1px solid var(--border);background:var(--surface);border-radius:8px;margin-bottom:10px;overflow:hidden}
+details summary{cursor:pointer;padding:17px 20px;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--green);font-size:19px;font-weight:400;flex:none}
+details[open] summary::after{content:"–"}
+details .answer{padding:0 20px 18px;color:#cdd9d3;font-size:14px}
+details .answer p{margin:0 0 10px}
+details .answer p:last-child{margin:0}
+.badge{border:1px solid var(--border);border-radius:30px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:5px 10px;white-space:nowrap}
+.badge.warn{color:var(--amber);border-color:var(--amber-border)}
+
+footer{margin-top:80px;border-top:1px solid var(--border);padding:26px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+footer span{color:var(--green)}
+
+@media(max-width:620px){
+  .step{grid-template-columns:38px minmax(0,1fr);gap:12px}
+  .step-num{width:34px;height:34px;font-size:13px}
+  .step-card{padding:20px 16px}
+  .flow-arrow{display:none}
+  .flow-node{flex:1 1 100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="mark">⌘</span><span>AgenticOS</span><small>BY SOFTVIBES</small></div>
+    <p class="eyebrow">GUÍA RÁPIDA · ESCENARIO DE PRUEBA</p>
+    <h1>Conecta tu <em>Muse</em> al MCP</h1>
+    <p class="lede">Vincula tu asistente Muse con el conector MCP de AgenticOS en unos 3 minutos. Sin tokens a mano: autorizas con tu cuenta de Google y listo.</p>
+    <div class="pills">
+      <span class="pill">⏱ ~3 MIN</span>
+      <span class="pill">🔐 OAUTH + GOOGLE</span>
+      <span class="pill neutral">REQUISITO: CUENTA EN LA APP AGENTICOS</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-bar">
+  <div class="wrap progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+    <div class="progress-label"><b id="done-count">0</b>/5 PASOS</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- PASO 0 -->
+  <div class="step" data-step>
+    <div class="step-rail"><div class="step-num">0</div><div class="step-line"></div></div>
+    <div class="step-card">
+      <div class="step-head">
+        <div>
+          <h2>Ten tu cuenta de AgenticOS lista</h2>
+          <p class="meta">SOLO LA PRIMERA VEZ</p>
+        </div>
+        <label class="check"><input type="checkbox"> HECHO</label>
+      </div>
+      <p>Regístrate en la app de AgenticOS con el botón <b>Continuar con Google</b> y completa tu información. La cuenta de Google que uses aquí es la misma con la que autorizarás el conector más adelante.</p>
+      <p class="dim">¿Ya tienes cuenta? Marca el paso y sigue adelante.</p>
+    </div>
+  </div>
+
+  <!-- PASO 1 -->
+  <div class="step" data-step>
+    <div class="step-rail"><div class="step-num">1</div><div class="step-line"></div></div>
+    <div class="step-card">
+      <div class="step-head">
+        <div>
+          <h2>Pídele el conector a Muse</h2>
+          <p class="meta">EN LA APP DE MUSE O EN SU WHATSAPP</p>
+        </div>
+        <label class="check"><input type="checkbox"> HECHO</label>
+      </div>
+      <p>Abre tu chat de Muse y envíale este mensaje tal cual:</p>
+      <div class="copybox">
+        <p class="copybox-label">MENSAJE PARA MUSE</p>
+        <blockquote id="muse-msg">Crea un conector MCP hacia https://mcp.agenticvibes.cloud/oauth/mcp con autenticación OAuth y conéctalo.</blockquote>
+        <div class="copy-actions">
+          <button class="button primary" id="copy-btn">⧉ Copiar mensaje</button>
+          <a class="button" id="wa-btn" target="_blank" rel="noopener">Abrir en WhatsApp ↗</a>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="icon">⚠️</div>
+        <p><b>Nunca pegues un token en el chat de Muse.</b> La autorización siempre ocurre en tu navegador; si Muse te pide una clave por chat, no se la des.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="step" data-step>
+    <div class="step-rail"><div class="step-num">2</div><div class="step-line"></div></div>
+    <div class="step-card">
+      <div class="step-head">
+        <div>
+          <h2>Continúa con Google</h2>
+          <p class="meta">SE ABRE SOLO EN TU NAVEGADOR</p>
+        </div>
+        <label class="check"><input type="checkbox"> HECHO</label>
+      </div>
+      <p>Muse te abrirá la página de acceso de AgenticAuth en <code>mcp.agenticvibes.cloud</code>. Pulsa <b>Continuar con Google</b> y elige <b>la misma cuenta de Google con la que te registraste en la app</b>.</p>
+      <div class="flow">
+        <div class="flow-node">Muse</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node hot">Login AgenticAuth</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">Cuenta de Google</div>
+      </div>
+      <p class="dim">Si usas otra cuenta de Google, verás "Tu cuenta no está registrada en AgenticOS" — vuelve a intentarlo con la correcta.</p>
+    </div>
+  </div>
+
+  <!-- PASO 3 -->
+  <div class="step" data-step>
+    <div class="step-rail"><div class="step-num">3</div><div class="step-line"></div></div>
+    <div class="step-card">
+      <div class="step-head">
+        <div>
+          <h2>Autoriza el acceso</h2>
+          <p class="meta">PANTALLA DE CONSENTIMIENTO AGENTICOS</p>
+        </div>
+        <label class="check"><input type="checkbox"> HECHO</label>
+      </div>
+      <p>Verás la pantalla de consentimiento con el detalle de lo que Muse podrá hacer (alcance <code>mcp:use</code>). Pulsa <b>Permitir</b>. Si pulsas Cancelar, no pasa nada: Muse recibe la negativa y puedes reintentar cuando quieras.</p>
+      <div class="callout ok">
+        <div class="icon">✓</div>
+        <p>Tras Permitir, Muse recibe su acceso automáticamente. <b>Tú no tienes que copiar nada.</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 4 -->
+  <div class="step" data-step>
+    <div class="step-rail"><div class="step-num">4</div><div class="step-line"></div></div>
+    <div class="step-card">
+      <div class="step-head">
+        <div>
+          <h2>Pruébalo</h2>
+          <p class="meta">LA PRIMERA LLAMADA CONFIRMA LA CONEXIÓN</p>
+        </div>
+        <label class="check"><input type="checkbox"> HECHO</label>
+      </div>
+      <p>De vuelta en el chat, pídele a Muse algo que use el conector, por ejemplo:</p>
+      <div class="copybox">
+        <p class="copybox-label">MENSAJE DE PRUEBA</p>
+        <blockquote>Usa el conector de AgenticOS y dime qué herramientas tienes disponibles.</blockquote>
+      </div>
+      <p class="dim">Si Muse lista herramientas como <code>enviar_tarea</code> o <code>consultar_tarea</code>, la vinculación quedó completa. 🎉</p>
+    </div>
+  </div>
+
+  <!-- TROUBLESHOOTING -->
+  <div class="section">
+    <div class="section-heading">
+      <p class="eyebrow">SI ALGO FALLA</p>
+      <h2>Problemas frecuentes</h2>
+    </div>
+
+    <details>
+      <summary>"Tu cuenta de Google no está registrada en AgenticOS" <span class="badge warn">403</span></summary>
+      <div class="answer">
+        <p>Elegiste una cuenta de Google distinta a la de tu registro en la app. Vuelve al login y selecciona la cuenta correcta (Google te deja cambiar de cuenta en su selector).</p>
+        <p>Si nunca te has registrado, primero completa el <b>Paso 0</b> en la app de AgenticOS.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Muse reintenta y falla varias veces seguidas <span class="badge warn">LÍMITE</span></summary>
+      <div class="answer">
+        <p>El registro de conectores tiene un límite de <b>5 intentos por hora</b> por conexión. Si Muse se atoró reintentando, espera una hora y vuelve a enviar el mensaje del Paso 1.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Pulsé Cancelar por error <span class="badge">SIN RIESGO</span></summary>
+      <div class="answer">
+        <p>No pasa nada: la solicitud queda denegada y ningún acceso se concede. Pide de nuevo el conector a Muse (Paso 1) y esta vez pulsa <b>Permitir</b>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Muse no soporta OAuth y me pide un token <span class="badge">PLAN B</span></summary>
+      <div class="answer">
+        <p>Un administrador puede generar un <b>token personal</b> desde el panel de AgenticAuth (sección de tokens). El token se muestra <b>una sola vez</b>: pégalo directamente en la configuración del conector de Muse como Bearer — nunca en el chat.</p>
+        <p>Los tokens personales caducan a los 30 días; cuando venza, genera uno nuevo.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- QUÉ PASÓ POR DETRÁS -->
+  <div class="section">
+    <div class="section-heading">
+      <p class="eyebrow">PARA CURIOSOS</p>
+      <h2>Qué pasó por detrás</h2>
+    </div>
+    <div class="flow" style="margin-top:0">
+      <div class="flow-node">1 · Muse registra su cliente (DCR)</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node hot">2 · Tú autorizas con Google (OIDC)</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node">3 · Code + PKCE → token</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node hot">4 · Muse llama al MCP</div>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-top:16px">El gateway AgenticAuth valida tu identidad contra la misma cuenta de Google de la app, emite el acceso con alcance <code>mcp:use</code> y proxyea las llamadas de Muse hacia las herramientas de AgenticOS. El token nunca viaja por el chat ni queda visible para ti.</p>
+  </div>
+
+</main>
+
+<footer class="wrap">
+  <div>AGENTICOS <span>·</span> CONECTA TU MUSE <span>·</span> V1</div>
+  <div>AGENTICAUTH GATEWAY <span>·</span> DIC 2026</div>
+</footer>
+
+<script>
+(function(){
+  var KEY='agenticos-muse-manual-v1';
+  var steps=[].slice.call(document.querySelectorAll('[data-step]'));
+  var fill=document.getElementById('fill'), count=document.getElementById('done-count');
+  var saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  steps.forEach(function(s,i){
+    var cb=s.querySelector('input[type=checkbox]');
+    if(saved[i]){cb.checked=true;s.classList.add('done')}
+    cb.addEventListener('change',function(){
+      s.classList.toggle('done',cb.checked);
+      var state=steps.map(function(x){return x.querySelector('input').checked});
+      try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+      update();
+    });
+  });
+  function update(){
+    var done=steps.filter(function(x){return x.querySelector('input').checked}).length;
+    fill.style.width=(done/steps.length*100)+'%';
+    count.textContent=done;
+  }
+  update();
+
+  // copiar mensaje
+  var msg=document.getElementById('muse-msg').textContent.trim();
+  var btn=document.getElementById('copy-btn');
+  btn.addEventListener('click',function(){
+    function ok(){btn.textContent='✓ Copiado';btn.classList.add('copied');btn.classList.remove('primary');
+      setTimeout(function(){btn.textContent='⧉ Copiar mensaje';btn.classList.remove('copied');btn.classList.add('primary')},2200)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(ok)}
+    else{var t=document.createElement('textarea');t.value=msg;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);ok()}
+  });
+  document.getElementById('wa-btn').href='https://wa.me/?text='+encodeURIComponent(msg);
+})();
+</script>
+</body>
+</html>

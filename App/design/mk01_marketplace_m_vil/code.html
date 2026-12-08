@@ -1,0 +1,363 @@
+<!DOCTYPE html><html class="dark" lang="es-MX"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Marketplace — AgenticOS by Softvibes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#2ef59b",
+            "on-tertiary-container": "#006d31",
+            "primary": "#d1ffde",
+            "secondary-fixed": "#baeddc",
+            "surface-container": "#1c2020",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#e0e3e2",
+            "tertiary-fixed": "#94f8a7",
+            "on-tertiary": "#003916",
+            "on-secondary-container": "#90c3b3",
+            "surface-container-high": "#262b2b",
+            "surface-tint": "#00e38c",
+            "surface-container-low": "#181c1c",
+            "surface-container-highest": "#313635",
+            "tertiary-fixed-dim": "#78db8d",
+            "surface": "#101414",
+            "on-secondary-fixed-variant": "#1d4f43",
+            "on-primary-fixed-variant": "#00522f",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#005323",
+            "on-surface-variant": "#bacbbc",
+            "error-container": "#93000a",
+            "on-secondary-fixed": "#002019",
+            "on-primary-container": "#006c40",
+            "surface-container-lowest": "#0b0f0f",
+            "primary-fixed": "#55ffa8",
+            "on-primary-fixed": "#002110",
+            "secondary-fixed-dim": "#9ed1c1",
+            "error": "#ffb4ab",
+            "outline": "#849588",
+            "surface-dim": "#101414",
+            "secondary": "#9ed1c1",
+            "surface-bright": "#363a3a",
+            "inverse-primary": "#006d40",
+            "on-tertiary-fixed": "#00210a",
+            "tertiary-container": "#8aed9d",
+            "background": "#101414",
+            "outline-variant": "#3b4a3f",
+            "inverse-surface": "#e0e3e2",
+            "primary-fixed-dim": "#00e38c",
+            "on-background": "#e0e3e2",
+            "on-primary": "#00391f",
+            "tertiary": "#d4ffd6",
+            "on-secondary": "#00382d",
+            "secondary-container": "#205145",
+            "inverse-on-surface": "#2d3131",
+            "surface-variant": "#313635"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "32px",
+            "gutter": "24px",
+            "space-xl": "32px",
+            "space-md": "16px",
+            "space-xs": "4px",
+            "space-sm": "8px",
+            "space-xxl": "48px",
+            "space-lg": "24px"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "headline-mobile": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display": ["Inter"],
+            "caption": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["16px", { "lineHeight": "1.25", "fontWeight": "600" }],
+            "headline-mobile": ["28px", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "1.12", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "display": ["48px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "caption": ["12px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "1.55", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen pb-24 selection:bg-primary-container selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface dark:bg-surface">
+<div class="flex justify-between items-center w-full px-4 py-3 min-h-[44px]">
+<div class="flex items-center gap-2.5">
+<div class="flex items-center justify-center w-9 h-9 rounded-xl bg-secondary-container text-primary-container">
+<span class="material-symbols-outlined text-[22px]" data-icon="hub" style="font-variation-settings: &quot;FILL&quot; 1;">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface tracking-tight leading-none">AgenticOS</span>
+<span class="text-caption font-caption text-on-surface-variant tracking-wider leading-tight">BY SOFTVIBES</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-caption font-caption">Sincronizado</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface font-label-md text-label-md">
+          SV
+        </div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-4 pt-4 space-y-6 max-w-md mx-auto">
+<!-- Encabezado -->
+<section class="space-y-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary-container" data-icon="science">science</span>
+<span class="text-caption font-caption">Datos de ejemplo</span>
+</div>
+<h1 class="text-headline-mobile font-headline-mobile text-on-surface">Marketplace</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Templates e integraciones listos para tu espacio</p>
+</section>
+<!-- Búsqueda y Filtros -->
+<section class="space-y-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="w-full bg-surface-container text-on-surface placeholder:text-on-surface-variant text-body-md font-body-md pl-11 pr-4 py-3 rounded-xl border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container focus:outline-none transition-colors" id="search-input" placeholder="Buscar templates o integraciones..." type="text">
+</div>
+<!-- Pills horizontales -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-pills">
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-primary-container text-on-primary min-h-[40px] transition-all active:scale-95" data-filter="all">
+          Todos
+        </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface min-h-[40px] transition-all active:scale-95" data-filter="Template">
+          Templates
+        </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface min-h-[40px] transition-all active:scale-95" data-filter="Integración">
+          Integraciones
+        </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface min-h-[40px] transition-all active:scale-95" data-filter="Free">
+          Free · Comunidad
+        </button>
+<button class="filter-pill shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface min-h-[40px] transition-all active:scale-95" data-filter="Premium">
+          Premium
+        </button>
+</div>
+</section>
+<!-- Sección Destacados -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Destacados</h2>
+<span class="text-caption font-caption text-on-surface-variant" id="results-count">4 disponibles</span>
+</div>
+<div class="space-y-4" id="cards-container">
+<!-- Card 1: Asistente de Cotizaciones para Restaurantes -->
+<article class="marketplace-card bg-surface-container border border-outline-variant rounded-xl p-5 space-y-4 transition-all hover:border-outline" data-category="Template" data-tier="Free">
+<div class="flex items-start justify-between gap-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-secondary text-caption font-caption">
+              Free · Comunidad
+            </span>
+<span class="inline-flex items-center gap-1 text-caption font-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]" data-icon="description">description</span>
+              Template
+            </span>
+</div>
+<div class="space-y-1.5">
+<h3 class="text-label-lg font-label-lg text-on-surface">Asistente de Analisis de Presencia Digital&nbsp;</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Revisa tus redes, perfil de Google y sitio web, compáralos con tu competencia y te entrega 5 mejoras priorizadas para conseguir más clientes.
+            </p>
+</div>
+<div class="pt-1">
+<button class="w-full py-2.5 px-4 rounded-xl border border-outline-variant bg-surface-container-high hover:bg-surface-bright text-on-surface text-label-md font-label-md transition-all active:scale-95 min-h-[44px]">
+              Usar template
+            </button>
+</div>
+</article>
+<!-- Card 2: Conector WhatsApp Business + CRM -->
+<article class="marketplace-card bg-surface-container border border-outline-variant rounded-xl p-5 space-y-4 transition-all hover:border-outline" data-category="Integración" data-tier="Premium">
+<div class="flex items-start justify-between gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-tertiary-fixed-dim text-tertiary-fixed text-caption font-caption">
+<span class="material-symbols-outlined text-[14px]" data-icon="workspace_premium" style="font-variation-settings: &quot;FILL&quot; 1;">workspace_premium</span>
+              Premium
+            </span>
+<span class="inline-flex items-center gap-1 text-caption font-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]" data-icon="extension">extension</span>
+              Integración
+            </span>
+</div>
+<div class="space-y-1.5">
+<h3 class="text-label-lg font-label-lg text-on-surface">Conector WhatsApp Business + CRM</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Sincroniza conversaciones, califica prospectos automáticamente y registra seguimientos en tu CRM.
+            </p>
+</div>
+<div class="pt-1">
+<button class="w-full py-2.5 px-4 rounded-xl bg-primary-container hover:bg-primary-fixed text-on-primary text-label-lg font-label-lg transition-all active:scale-95 min-h-[44px]">
+              Explorar
+            </button>
+</div>
+</article>
+<!-- Card 3: Generador de Propuestas desde Minutas -->
+<article class="marketplace-card bg-surface-container border border-outline-variant rounded-xl p-5 space-y-4 transition-all hover:border-outline" data-category="Template" data-tier="Free">
+<div class="flex items-start justify-between gap-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-secondary text-caption font-caption">
+              Free · Comunidad
+            </span>
+<span class="inline-flex items-center gap-1 text-caption font-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]" data-icon="description">description</span>
+              Template
+            </span>
+</div>
+<div class="space-y-1.5">
+<h3 class="text-label-lg font-label-lg text-on-surface">Generador de Propuestas desde Minutas</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Convierte notas de reunión en propuestas comerciales estructuradas con alcance, tiempos y entregables.
+            </p>
+</div>
+<div class="pt-1">
+<button class="w-full py-2.5 px-4 rounded-xl border border-outline-variant bg-surface-container-high hover:bg-surface-bright text-on-surface text-label-md font-label-md transition-all active:scale-95 min-h-[44px]">
+              Usar template
+            </button>
+</div>
+</article>
+<!-- Card 4: Sincronización Automática Google Workspace -->
+<article class="marketplace-card bg-surface-container border border-outline-variant rounded-xl p-5 space-y-4 transition-all hover:border-outline" data-category="Integración" data-tier="Premium">
+<div class="flex items-start justify-between gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-tertiary-fixed-dim text-tertiary-fixed text-caption font-caption">
+<span class="material-symbols-outlined text-[14px]" data-icon="workspace_premium" style="font-variation-settings: &quot;FILL&quot; 1;">workspace_premium</span>
+              Premium
+            </span>
+<span class="inline-flex items-center gap-1 text-caption font-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]" data-icon="extension">extension</span>
+              Integración
+            </span>
+</div>
+<div class="space-y-1.5">
+<h3 class="text-label-lg font-label-lg text-on-surface">Sincronización Automática Google Workspace</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Conecta Drive, Calendar y Gmail para que tus agentes organicen archivos y agenden sin intervención manual.
+            </p>
+</div>
+<div class="pt-1">
+<button class="w-full py-2.5 px-4 rounded-xl bg-primary-container hover:bg-primary-fixed text-on-primary text-label-lg font-label-lg transition-all active:scale-95 min-h-[44px]">
+              Explorar
+            </button>
+</div>
+</article>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden bg-surface-container border border-outline-variant rounded-xl p-8 text-center space-y-2" id="empty-state">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant" data-icon="search_off">search_off</span>
+<p class="text-label-lg font-label-lg text-on-surface">Sin resultados</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Intenta con otro término o cambia el filtro seleccionado.</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 bg-surface-container dark:bg-surface-container px-1">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200 px-2" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="text-caption font-caption mt-0.5">Inicio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200 px-2" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="route">route</span>
+<span class="text-caption font-caption mt-0.5">Mi ruta</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200 px-2" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="folder_special">folder_special</span>
+<span class="text-caption font-caption mt-0.5">Mi bóveda</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-secondary-container text-primary-container dark:text-primary-container rounded-xl py-1.5 min-h-[44px] min-w-[44px] active:scale-95 transition-all duration-200 px-2" href="#"><span class="material-symbols-outlined text-[22px]" data-icon="storefront" style="font-variation-settings: &quot;FILL&quot; 1;">storefront</span><span class="text-caption font-caption mt-0.5">Marketplace</span></a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200 px-2" href="#"><span class="material-symbols-outlined text-[22px]" data-icon="person">person</span><span class="text-caption font-caption mt-0.5">Perfil</span></a></nav>
+<script>
+    const searchInput = document.getElementById('search-input');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.marketplace-card');
+    const resultsCount = document.getElementById('results-count');
+    const emptyState = document.getElementById('empty-state');
+
+    let activeFilter = 'all';
+
+    function updateCards() {
+      const query = searchInput.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const category = card.dataset.category;
+        const tier = card.dataset.tier;
+        const text = card.innerText.toLowerCase();
+
+        const matchesFilter =
+          activeFilter === 'all' ||
+          category === activeFilter ||
+          tier === activeFilter;
+
+        const matchesQuery = !query || text.includes(query);
+
+        if (matchesFilter && matchesQuery) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      resultsCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'disponible' : 'disponibles'}`;
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeFilter = pill.dataset.filter;
+
+        filterPills.forEach(p => {
+          p.className = 'filter-pill shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface min-h-[40px] transition-all active:scale-95';
+        });
+
+        pill.className = 'filter-pill shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-primary-container text-on-primary min-h-[40px] transition-all active:scale-95';
+        updateCards();
+      });
+    });
+
+    searchInput.addEventListener('input', updateCards);
+  </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,4 @@
+Fix layout only, keep all content, colors and logo exactly:
+1) Header tabs must never wrap: "Muse y MCP", "Herramientas", "Redes" on one line each (white-space: nowrap); move the "Datos de ejemplo" chip and "Sincronizado" pill to the right end of the header.
+2) The "Nuevo token personal" drawer must be an OVERLAY on top of the page (position fixed, right 0, width 420px) with a dark scrim rgba(7,11,11,0.6) over the main content, so the table layout underneath keeps its full width and is not clipped.
+3) The table must show all columns fully at 1440px: Nombre | Tipo | Creado | Último uso | Vence | Alcance | Estado | Acciones, with the Estado pills fully visible ("Activo" green, "Autorizado, sin primera llamada" amber, "Revocado" gray) and a kebab button in Acciones. Reduce paddings and let Tipo wrap to 2 lines max.

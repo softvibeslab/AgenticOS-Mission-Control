@@ -1,0 +1,74 @@
+// Browser smoke test via CDP, using an isolated browser context and synthetic fixture.
+// Run the HTTP test with CONTEXT_UI_FIXTURE first; no production cookies are used.
+import { readFileSync, writeFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const fixture = JSON.parse(readFileSync(process.env.CONTEXT_UI_FIXTURE, 'utf8'));
+assert.equal(new URL(fixture.base).hostname, '127.0.0.1');
+const debug = process.env.CHROME_DEBUG_URL || 'http://127.0.0.1:9333';
+const info = await (await fetch(debug + '/json/version')).json();
+const ws = new WebSocket(info.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+let id = 0;
+const pending = new Map();
+ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { const { resolve, reject, timer } = pending.get(m.id); clearTimeout(timer); pending.delete(m.id); if (m.error) reject(Error(m.error.message)); else resolve(m.result); } };
+function send(method, params = {}, sessionId) { return new Promise((resolve, reject) => { const n = ++id; const timer = setTimeout(() => { pending.delete(n); reject(Error('Timeout: ' + method)); }, 15000); pending.set(n, { resolve, reject, timer }); ws.send(JSON.stringify({ id: n, method, params, ...(sessionId ? { sessionId } : {}) })); }); }
+const { browserContextId } = await send('Target.createBrowserContext');
+try {
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
+  const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+  const cdp = (m, p = {}) => send(m, p, sessionId);
+  const evaluate = async expression => {
+    const r = await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (r.exceptionDetails) throw Error(r.exceptionDetails.text);
+    return r.result.value;
+  };
+  const wait = async expression => { for (let n = 0; n < 100; n++) { if (await evaluate(expression)) return; await new Promise(r => setTimeout(r, 100)); } throw Error('UI condition not reached: ' + expression); };
+  const fill = (key, value) => evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(key)}); const p=e.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(e,${JSON.stringify(value)});e.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  const click = text => evaluate(`(()=>{const b=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===${JSON.stringify(text)});if(!b||b.disabled)throw Error('Button unavailable');b.click();})()`);
+  await cdp('Network.enable');
+  const separator = fixture.cookie.indexOf('=');
+  await cdp('Network.setCookie', { name: fixture.cookie.slice(0, separator), value: fixture.cookie.slice(separator + 1), url: fixture.base, httpOnly: true, sameSite: 'Lax' });
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await cdp('Page.navigate', { url: fixture.base + '/onboarding' });
+  await wait("document.readyState==='complete' && !!document.getElementById('preferredName')");
+  await evaluate("document.querySelector('input[type=checkbox]').click()");
+  await fill('preferredName', 'Prueba de navegador');
+  await click('Guardar y continuar');
+  await wait("!!document.getElementById('projectName')");
+  await fill('projectName', 'Mi proyecto real de prueba');
+  await fill('goal', 'Reducir trabajo repetitivo');
+  await click('Guardar y salir');
+  await wait("location.pathname==='/inicio'");
+  assert.ok(await evaluate("document.body.innerText.includes('Retoma tu entrevista')"));
+  await cdp('Page.navigate', { url: fixture.base + '/onboarding' });
+  await wait("document.getElementById('projectName')?.value==='Mi proyecto real de prueba'");
+  await click('Guardar y continuar');
+  await wait("!!document.getElementById('task')");
+  await fill('task', 'Preparar propuestas');
+  await cdp('Network.setBlockedURLs', { urls: ['*/api/context'] });
+  await click('Guardar borrador');
+  await wait("!!document.querySelector('[role=alert]')");
+  assert.equal(await evaluate("document.getElementById('task').value"), 'Preparar propuestas');
+  await cdp('Network.setBlockedURLs', { urls: [] });
+  await click('Guardar y continuar');
+  await wait("!!document.getElementById('tools')");
+  await fill('tools', 'Hojas de cálculo');
+  await click('Guardar y continuar');
+  await wait("document.querySelector('h2')?.textContent==='Revisa y confirma'");
+  assert.ok(await evaluate("document.body.innerText.includes('Mi proyecto real de prueba')"));
+  assert.ok(await evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  const shot = await cdp('Page.captureScreenshot', { format: 'png' });
+  writeFileSync(path.join(process.env.PI_SCRATCH_DIR, 'onboarding-review.png'), Buffer.from(shot.data, 'base64'));
+  await click('Confirmar y guardar contexto');
+  await wait("location.pathname==='/boveda'");
+  assert.ok(await evaluate("document.body.innerText.includes('Mi proyecto real de prueba') && document.body.innerText.includes('versión 1')"));
+  await cdp('Page.navigate', { url: fixture.base + '/onboarding' });
+  await wait("document.querySelector('h2')?.textContent==='Revisa y confirma'");
+  await evaluate(`(async()=>{const s=await (await fetch('/api/context')).json();const r=await fetch('/api/context',{method:'PUT',headers:{'Content-Type':'application/json','X-Context-Account':'context-test-b'},body:JSON.stringify({action:'draft',answers:s.draft,step:s.step,revision:s.revision,consent:true,noticeVersion:s.consentVersion})});if(!r.ok)throw Error('Could not simulate concurrent edit');})()`);
+  await click('Guardar borrador');
+  await wait("document.querySelector('[role=alert]')?.textContent.includes('otra pestaña')");
+  await click('Atrás');
+  assert.ok(await evaluate("document.querySelector('[role=alert]')?.textContent.includes('Recargar versión del servidor')"));
+  console.log('PASS UI: mobile layout, resume, network failure/retry, review, confirm and conflict recovery after Back.');
+} finally { await send('Target.disposeBrowserContext', { browserContextId }); ws.close(); writeFileSync(process.env.CONTEXT_UI_FIXTURE + '.done', 'done'); }

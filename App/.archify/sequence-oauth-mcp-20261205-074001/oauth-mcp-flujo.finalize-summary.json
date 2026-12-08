@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/sequence-oauth-mcp-20261205-074001/candidate.json",
+    "sha256": "eb7a17d94e46ed66503cd4489870b3123d72bd5eb488493d6e6dc6376978bf6f",
+    "bytes": 7252
+  },
+  "artifact": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/sequence-oauth-mcp-20261205-074001/oauth-mcp-flujo.html",
+    "sha256": "697c7ec423f65c90543871dc14c3910718c8ca35b89679f68ee65ee0320c09c2",
+    "bytes": 952754
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/sequence-oauth-mcp-20261205-074001/oauth-mcp-flujo.finalize.json",
+    "summaryReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/sequence-oauth-mcp-20261205-074001/oauth-mcp-flujo.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/sequence-oauth-mcp-20261205-074001/oauth-mcp-flujo.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-05T13:29:45.160Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2200,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

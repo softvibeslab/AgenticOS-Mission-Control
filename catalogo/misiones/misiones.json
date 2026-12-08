@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "actualizado": "2026-12-05",
+  "nota": "Roadmap de misiones de Mi ruta. Una misión se cumple poniendo en marcha una ficha de su pool; el motor elige la ficha según gaps activos e integraciones conectadas (PLAN_MISIONES.md §4). Verificación: declarado | con_artefacto | verificado.",
+  "niveles": { "1": "Curioso", "2": "Con contexto", "3": "Autónomo", "4": "Ecosistema" },
+  "umbral_subida": { "1": 3, "2": 4, "3": 4, "4": 5 },
+  "misiones": [
+    {
+      "id": "M-CUR-1", "nivel": 1, "orden": 1, "nombre": "Descubre tu nivel",
+      "objetivo": "Contesta el survey completo y el worksheet de nivel.",
+      "tipo": "infraestructura+ficha", "pool": ["ac-n1-001"], "regla_eleccion": "fija",
+      "criterio_verificacion": "Survey guardado en bóveda (analisis/v1 del squad generado).",
+      "dispara": "workflow del squad de análisis y marketing"
+    },
+    {
+      "id": "M-CUR-2", "nivel": 1, "orden": 2, "nombre": "Que la IA te conozca",
+      "objetivo": "Crea tu ficha de contexto (8 apartados) y tu banco de tono.",
+      "tipo": "ficha", "pool": ["pl-n1-005", "pl-n1-007"], "regla_eleccion": "fija: pl-n1-005 primero; pl-n1-007 opcional suma",
+      "criterio_verificacion": "Ficha de contexto con 8 apartados en bóveda (cierra gap-007).",
+      "cierra_gap": "gap-007"
+    },
+    {
+      "id": "M-CUR-3", "nivel": 1, "orden": 3, "nombre": "Tu primera victoria",
+      "objetivo": "Usa una plantilla N1 durante 3 días seguidos.",
+      "tipo": "ficha", "pool": ["pl-n1-001", "pl-n1-002", "pl-n1-003", "pl-n1-004", "pl-n1-006"],
+      "regla_eleccion": "por gap: correo→pl-n1-001; gap-002→pl-n1-002|pl-n1-006; gap-003|gap-005→pl-n1-003; aprendizaje→pl-n1-004; default→pl-n1-001",
+      "criterio_verificacion": "3 artefactos en bóveda en días distintos."
+    },
+    {
+      "id": "M-CON-1", "nivel": 2, "orden": 1, "nombre": "Enciende tu sistema",
+      "objetivo": "Instala Muse y vincula el MCP de AgenticOS con tu código.",
+      "tipo": "infraestructura", "pool": [], "regla_eleccion": "fija",
+      "criterio_verificacion": "Evento muse_vinculado recibido con tu user_id.",
+      "dispara": "prompt de arranque a Muse (lee KB → recomienda integraciones)"
+    },
+    {
+      "id": "M-CON-2", "nivel": 2, "orden": 2, "nombre": "Conecta tus canales",
+      "objetivo": "Conecta al menos 2 integraciones que Muse te recomendó.",
+      "tipo": "infraestructura", "pool": [], "regla_eleccion": "Muse recomienda según KB (presencia digital)",
+      "criterio_verificacion": "Tool integraciones_reportar con ≥2 conexiones nuevas; Muse entrega analisis/v2-muse."
+    },
+    {
+      "id": "M-CON-3", "nivel": 2, "orden": 3, "nombre": "Una sola bandeja",
+      "objetivo": "Activa tu workflow de comunicación unificada.",
+      "tipo": "ficha", "pool": ["wf-n2-001", "wf-n2-002"],
+      "regla_eleccion": "gap-001 activo→wf-n2-001; si no→wf-n2-002",
+      "criterio_verificacion": "Workflow corriendo + 1 resumen de bandeja en bóveda.",
+      "cierra_gap": "gap-001"
+    },
+    {
+      "id": "M-CON-4", "nivel": 2, "orden": 4, "nombre": "Tu negocio en datos",
+      "objetivo": "Pon en marcha un workflow N2 de tu mundo dominante.",
+      "tipo": "ficha", "pool": ["wf-n2-004", "wf-n2-005", "wf-n2-006", "wf-n2-007", "wf-n2-008", "wf-n2-009", "wf-n2-010", "pl-n2-003"],
+      "regla_eleccion": "gap-005→wf-n2-006; gap-006→wf-n2-008+pl-n2-003; gap-002→wf-n2-005; gap-004→wf-n2-007|wf-n2-010; gap-003→wf-n2-004|wf-n2-009; default→wf-n2-006",
+      "criterio_verificacion": "Artefacto del workflow en bóveda (informe, CRM, minuta o banco)."
+    },
+    {
+      "id": "M-AUT-1", "nivel": 3, "orden": 1, "nombre": "Tu primer flujo sin ti",
+      "objetivo": "Un workflow programado corre solo 7 días seguidos.",
+      "tipo": "ficha", "pool": ["wf-n3-001", "wf-n3-008"],
+      "regla_eleccion": "default wf-n3-001 (usa lo ya conectado); si su dolor es archivos→wf-n3-008",
+      "criterio_verificacion": "7 ejecuciones programadas consecutivas sin intervención."
+    },
+    {
+      "id": "M-AUT-2", "nivel": 3, "orden": 2, "nombre": "IA que trae clientes",
+      "objetivo": "Activa un flujo autónomo de ventas o prospección.",
+      "tipo": "ficha", "pool": ["wf-n3-002", "wf-n3-003", "wf-n3-006"],
+      "regla_eleccion": "gap-003→wf-n3-003; gap-001→wf-n3-002; gap-005→wf-n3-006; default→wf-n3-003",
+      "criterio_verificacion": "Lista de prospectos/alertas generada automáticamente + 1 acción tomada.",
+      "cierra_gap": "gap-003"
+    },
+    {
+      "id": "M-AUT-3", "nivel": 3, "orden": 3, "nombre": "Operación en piloto",
+      "objetivo": "Automatiza cobranza u onboarding de clientes.",
+      "tipo": "ficha", "pool": ["wf-n3-005", "wf-n3-007"],
+      "regla_eleccion": "gap-006 señal facturar→wf-n3-005; señal papeleo/arranque→wf-n3-007",
+      "criterio_verificacion": "1 ciclo real completado (cobro recordado o cliente onboardeado) con aprobación humana.",
+      "cierra_gap": "gap-006"
+    },
+    {
+      "id": "M-AUT-4", "nivel": 3, "orden": 4, "nombre": "El negocio se reporta solo",
+      "objetivo": "Reporte semanal o contenido en piloto automático.",
+      "tipo": "ficha", "pool": ["wf-n3-009", "wf-n3-004", "wf-n3-010"],
+      "regla_eleccion": "gap-004→wf-n3-004|wf-n3-010; default→wf-n3-009",
+      "criterio_verificacion": "2 entregas automáticas consecutivas en bóveda o canal.",
+      "cierra_gap": "gap-004"
+    },
+    {
+      "id": "M-ECO-1", "nivel": 4, "orden": 1, "nombre": "Tu primer departamento",
+      "objetivo": "Monta un ecosistema multiagente en tu mundo dominante.",
+      "tipo": "ficha", "pool": ["ec-n4-001", "ec-n4-002", "ec-n4-003", "ec-n4-004"],
+      "regla_eleccion": "mundo con más misiones verificadas: contenido→001, ventas→002, comunicacion→003, operacion→004",
+      "criterio_verificacion": "Cadena agente→agente corriendo con registro de ejecuciones."
+    },
+    {
+      "id": "M-ECO-2", "nivel": 4, "orden": 2, "nombre": "El segundo departamento",
+      "objetivo": "Suma el ecosistema que cierra tu siguiente gap.",
+      "tipo": "ficha", "pool": ["ec-n4-001", "ec-n4-002", "ec-n4-003", "ec-n4-004"],
+      "regla_eleccion": "el del gap activo de mayor score no cubierto por M-ECO-1",
+      "criterio_verificacion": "Igual que M-ECO-1, en el segundo dominio."
+    },
+    {
+      "id": "M-ECO-3", "nivel": 4, "orden": 3, "nombre": "Nada se te escapa",
+      "objetivo": "Soporte 24/7 o back-office cubriendo tu flanco débil.",
+      "tipo": "ficha", "pool": ["ec-n4-003", "ec-n4-004"],
+      "regla_eleccion": "el que no haya salido en M-ECO-1/2",
+      "criterio_verificacion": "1 semana operando con escalamiento humano documentado."
+    },
+    {
+      "id": "M-ECO-4", "nivel": 4, "orden": 4, "nombre": "Véndelo como tuyo",
+      "objetivo": "Replica un flujo tuyo para un cliente (white-label).",
+      "tipo": "ficha", "pool": ["ec-n4-005"], "regla_eleccion": "fija",
+      "criterio_verificacion": "1 cliente real con flujo entregado (DIY, DWY o DFY)."
+    },
+    {
+      "id": "M-ECO-5", "nivel": 4, "orden": 5, "nombre": "Torre de control",
+      "objetivo": "Supervisas todo tu sistema desde un panel; ya no operas.",
+      "tipo": "ficha", "pool": ["ec-n4-006"], "regla_eleccion": "fija",
+      "criterio_verificacion": "Panel con tus flujos reales + 1 decisión tomada desde él. Graduación."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+MOBILE version (390px) of screen A01 "Inicio / Tu centro de mando" for AgenticOS by Softvibes — RETURNING MEMBER. Same dark design system: canvas #070B0B, cards #111817 radius 24px, green #2EF59B for primary CTA only, Inter Tight headings, Inter body. Spanish (Mexico) copy. Small chip "Datos de ejemplo".
+Top bar: AgenticOS logo, "Sincronizado" dot badge, avatar.
+Stacked content: greeting "Buenos días, Ana"; project line "Consultoría de marca para restaurantes" + priority "Responder más rápido a clientes nuevos".
+Hero card "Tu siguiente paso": "Configura un asistente que redacte respuestas a cotizaciones", rationale line, chips "≈ 25 min" and "Falta 1 ejemplo", full-width green button "Continuar mi misión".
+Level card compact: "Nivel Operador" + badge "Provisional" + 4-dot stepper, link "Ver explicación".
+"Tus 4 casos de uso": horizontal swipeable cards (show 1.2 cards), each with tag, title, primer paso, readiness chip.
+Compact "Mi podcast" row: "Tu resumen de esta semana · 4:12" with play button.
+Two small tiles side by side: "Mi bóveda — 1 pendiente" and "Conexiones — 1 por comprobar" (amber).
+"Actividad reciente" with 3 items.
+Bottom tab bar: Inicio (active), Mi ruta, Mi bóveda, Más. 44px touch targets. No fake metrics.

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgenticOS · Tablero de lanzamiento · Taller 15-dic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B0B;--card:#111817;--line:#25302E;--txt:#F5F7F4;--txt2:#C9D1CE;--muted:#8E9C98;--brand:#2EF59B;--cristal:#C3F7E6;
+ --ok:#2EF59B;--warn:#F5C451;--bad:#FF7A7A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,sans-serif;padding:28px clamp(14px,3vw,40px) 60px}
+h1,h2,.d{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.05}
+h2{font-size:20px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+h2 small{font:500 13px Inter;color:var(--muted)}
+a{color:var(--cristal)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:22px}
+.brand{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px;margin-bottom:8px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.tile .k{color:var(--muted);font-size:13px}
+.tile .v{font-family:'Inter Tight';font-weight:900;font-size:40px;line-height:1.1;margin-top:4px}
+.tile .s{color:var(--txt2);font-size:13px;margin-top:2px}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--brand);border-radius:99px}
+section{margin-top:26px}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;border:1px solid currentColor;white-space:nowrap}
+.st.ok{color:var(--ok)}.st.warn{color:var(--warn)}.st.bad{color:var(--bad)}.st.mut{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--muted);font-weight:600;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid #1a2321;vertical-align:top}
+.task{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #1a2321}
+.task:last-child{border-bottom:0}
+.task input{accent-color:var(--brand);width:18px;height:18px;margin-top:2px;flex:none}
+.task .n{font-weight:600}
+.task.done .n{text-decoration:line-through;color:var(--muted)}
+.task .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:3px;align-items:center}
+.task ul{margin:6px 0 0 18px;color:var(--txt2);font-size:13px}
+.who{font-weight:700;color:var(--cristal)}
+.tl{position:relative;display:flex;gap:0;overflow-x:auto;padding:8px 0 4px}
+.tl .m{min-width:128px;flex:1;padding:0 8px;border-left:2px solid var(--line);position:relative}
+.tl .m.past{opacity:.5}.tl .m.next{border-left-color:var(--brand)}
+.tl .m b{display:block;font-family:'Inter Tight';font-size:15px}
+.tl .m span{font-size:12px;color:var(--txt2)}
+.dec{border-bottom:1px solid #1a2321;padding:12px 0}
+.dec:last-child{border:0}
+.dec .q{font-weight:700}.dec .p{color:var(--txt2);font-size:14px;margin:3px 0 8px}
+.dec label{font-size:13px;margin-right:14px;cursor:pointer}
+.dec input[type=radio]{accent-color:var(--brand)}
+textarea,input[type=number]{width:100%;background:#0b1110;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
+textarea{margin-top:8px;min-height:40px;display:none}
+.dec.cambiar textarea{display:block}
+.btn{background:var(--brand);color:#06130d;border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.btn.sec{background:transparent;color:var(--cristal);border:1px solid var(--line)}
+.kpi-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi-in label{font-size:12px;color:var(--muted)}
+.fun{margin-top:14px}
+.fun .row{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.fun .bar{height:18px;background:#0b1110;border-radius:4px;position:relative}
+.fun .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--brand);border-radius:0 4px 4px 0;min-width:2px}
+.fun .row:hover .bar i{background:var(--cristal)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.warnbox{border:1px solid var(--warn);background:rgba(245,196,81,.06)}
+.list li{margin:6px 0 6px 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--txt2);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip.on{border-color:var(--brand);color:var(--brand)}
+.foot{margin-top:40px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <div class="brand"><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true"><circle cx="47" cy="60" r="21" fill="none" stroke="#2EF59B" stroke-width="10"/><path d="M68 60H84" stroke="#2EF59B" stroke-width="6" stroke-linecap="round"/><circle cx="91" cy="60" r="10" fill="#C3F7E6"/></svg>AgenticOS by Softvibes · Chris + Roger</div>
+    <h1>Tablero de lanzamiento<br><span style="color:var(--brand)">Taller gratis · 15-dic</span></h1>
+  </div>
+  <div style="text-align:right;color:var(--muted);font-size:13px">Hoy: <b id="hoy" style="color:var(--txt)"></b><br>Generado: <span id="gen"></span><br>Tus marcas se guardan en este navegador.</div>
+</div>
+
+<div class="grid g4">
+  <div class="card tile"><div class="k">Para el taller (mar 15-dic, 19:00 CDMX)</div><div class="v" id="cdTaller">–</div><div class="s" id="cdTaller2"></div></div>
+  <div class="card tile"><div class="k">Para encender anuncios (D0 · mar 1-dic)</div><div class="v" id="cdD0">–</div><div class="s">Prueba de USD 10 en 24 h</div></div>
+  <div class="card tile"><div class="k">Tareas completadas</div><div class="v" id="pTareas">–</div><div class="meter" role="meter" aria-label="Avance de tareas" id="mTareas"><i></i></div></div>
+  <div class="card tile"><div class="k">Decisiones cerradas</div><div class="v" id="pDec">–</div><div class="meter" role="meter" aria-label="Decisiones cerradas" id="mDec"><i></i></div></div>
+</div>
+
+<section class="card">
+  <h2>🚧 Bloquea los anuncios del 1-dic <small>se marca solo al palomear la tarea</small></h2>
+  <table><thead><tr><th>Bloqueador</th><th>Responsable</th><th>Fecha</th><th>Estado</th></tr></thead><tbody id="bloq"></tbody></table>
+</section>
+
+<section class="card">
+  <h2>🗓️ Hitos</h2>
+  <div class="tl" id="tl"></div>
+</section>
+
+<div class="grid g2" style="margin-top:26px">
+<section class="card" style="margin:0">
+  <h2>✍️ Decisiones para firmar <small>Chris + Roger</small></h2>
+  <div id="dec"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+    <button class="btn" id="copiar">Copiar resumen</button>
+    <a class="btn sec" id="mail" href="#">Enviar por correo</a>
+  </div>
+  <p class="note">Detalle y argumentos: <code>marketing/02_estrategias/PROPUESTA_OFERTA_FUNDADORA.md</code></p>
+</section>
+
+<section class="card" style="margin:0">
+  <h2>📈 Embudo <small>captura los números del día</small></h2>
+  <div class="kpi-in" id="kin"></div>
+  <div class="fun" id="fun" aria-label="Embudo: personas por etapa"></div>
+  <div class="grid g4" style="margin-top:14px" id="kout"></div>
+  <p class="note">Umbrales de la prueba: costo por persona en el grupo ≤ USD 1 muy bueno · USD 1–4 normal · &gt; USD 4 cambiar. Hipótesis a reemplazar con datos propios: asistencia 20 %, cierre 10 %.</p>
+  <h2 style="margin-top:18px">🔁 Presupuesto inverso</h2>
+  <div class="kpi-in">
+    <div><label>Ventas meta</label><input type="number" id="rv" value="10" min="1"></div>
+    <div><label>Cierre (%)</label><input type="number" id="rc" value="10" min="1"></div>
+    <div><label>Asistencia (%)</label><input type="number" id="ra" value="20" min="1"></div>
+    <div><label>USD por persona en grupo</label><input type="number" id="rp" value="2" min="0" step="0.1"></div>
+  </div>
+  <p id="rout" style="margin-top:10px;color:var(--txt2)"></p>
+</section>
+</div>
+
+<section class="card">
+  <h2>✅ Tareas <small>fuente: TAREAS_LANZAMIENTO.md · mismo árbol que ClickUp</small></h2>
+  <div class="filters" id="fil"></div>
+  <div class="grid g2" id="tareas"></div>
+</section>
+
+<section class="card">
+  <h2>📱 Calendario de contenido <small>IG + FB · <span id="calres"></span></small></h2>
+  <div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Fecha</th><th>Hora</th><th>Formato</th><th>Pilar</th><th>Red</th><th>Estado</th></tr></thead><tbody id="cal"></tbody></table></div>
+</section>
+
+<div class="grid g2" style="margin-top:26px">
+<section class="card warnbox" style="margin:0">
+  <h2>⚠️ Hallazgos que hay que arreglar</h2>
+  <ul class="list">
+    <li><b>ClickUp (resuelto 27-nov):</b> el ciclo 1 está en la lista «Taller 15-dic · Ciclo 1»; la lista de enero quedó como «Ciclo 2», sin duplicados.</li>
+    <li><b>Skool:</b> el curso del avatar tiene 0 módulos y 7 de 16 cursos dicen «En preparación». No los anuncien.</li>
+    <li><b>Skool:</b> los posts fijados enlazan al nombre viejo <code>emprendedores-con-ia-6640</code>.</li>
+    <li><b>Beneficios del Premium</b> prometen rutas de Avatar, Ads y Agentes que aún están vacías.</li>
+    <li><b>Tres usuarios distintos</b> (@agenticoslab, @agenticos.mx, agenticos.club).</li>
+    <li><b>Chris en ClickUp:</b> su invitación aparece sin aceptar, así que puede no recibir avisos de sus tareas.</li>
+  </ul>
+</section>
+<section class="card" style="margin:0">
+  <h2>🔗 Enlaces</h2>
+  <ul class="list">
+    <li><a href="https://agenticos.club">agenticos.club</a> · <a href="https://agenticos.club/taller/">/taller/</a> · <a href="https://agenticos.club/privacidad/">/privacidad/</a></li>
+    <li><a href="https://www.skool.com/agenticos">Comunidad en Skool</a></li>
+    <li><a href="https://www.instagram.com/agenticos.mx/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61597111676247">Facebook</a></li>
+    <li><a href="https://chat.whatsapp.com/EZEAcp7RQbC26Nw4q5q9is">Grupo de WhatsApp del taller</a></li>
+    <li><a href="https://app.clickup.com/90141850561/v/li/1800640000001227">ClickUp: lista Taller 15-dic · Ciclo 1</a> · <a href="https://app.clickup.com/t/1k5ngnt63rj">aviso de privacidad (Chris)</a></li>
+    <li>Archivos de trabajo en <code>AgenticOS-Skool/marketing/</code>: kit de redes, mensajes de WhatsApp, propuesta de oferta.</li>
+  </ul>
+</section>
+</div>
+
+<p class="foot">AgenticOS by Softvibes · Tablero interno. Para regenerarlo con datos nuevos: <code>python3 marketing/dashboard/generar_dashboard.py</code>. Sin cifras inventadas: lo que no se mide aparece vacío.</p>
+
+<script>
+const DATA=/*__DATA__*/null;
+const LS=k=>{try{return JSON.parse(localStorage.getItem('aos_'+k))}catch(e){return null}};
+const SV=(k,v)=>localStorage.setItem('aos_'+k,JSON.stringify(v));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NOW=new Date();
+const fmtD=d=>d.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
+$('#hoy').textContent=NOW.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('#gen').textContent=DATA.generado;
+
+// ---- cuenta regresiva ----
+function cd(el,target,sub){const ms=target-new Date();const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);
+ $(el).textContent=ms<=0?'¡Ya!':(d>0?d+' d '+h+' h':h+' h');if(sub)$(sub).textContent='19:00 CDMX · 20:00 Cancún · 90 min';}
+const T_TALLER=new Date('2026-12-16T01:00:00Z'),T_D0=new Date('2026-12-01T15:00:00Z');
+function tick(){cd('#cdTaller',T_TALLER,'#cdTaller2');cd('#cdD0',T_D0)}tick();setInterval(tick,6e4);
+
+// ---- tareas ----
+let st=LS('tareas')||{};
+const allT=[];DATA.areas.forEach(a=>a.tareas.forEach(t=>{t.area=a.nombre;allT.push(t)}));
+const key=t=>t.t;
+let filtro=LS('filtro')||'Todas';
+function estadoTarea(t){if(st[key(t)])return['ok','✓ Hecha'];if(!t.f)return['mut','Sin fecha'];
+ const due=new Date(t.f+'T23:59:00-06:00');const dd=(due-NOW)/864e5;
+ if(dd<0)return['bad','✕ Vencida'];if(dd<2)return['warn','⚠ Vence pronto'];return['mut','Pendiente']}
+function renderTareas(){
+ const who=['Todas','Roger','Chris','Pendientes'];
+ $('#fil').innerHTML=who.map(w=>`<button class="chip ${w==filtro?'on':''}" data-f="${w}">${w}</button>`).join('');
+ document.querySelectorAll('#fil .chip').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;SV('filtro',filtro);renderTareas()});
+ const ok=t=>filtro=='Todas'||(filtro=='Pendientes'&&!st[key(t)])||(filtro=='Roger'&&t.q.includes('R'))||(filtro=='Chris'&&t.q.includes('C'));
+ $('#tareas').innerHTML=DATA.areas.map(a=>{const ts=a.tareas.filter(ok);if(!ts.length)return'';
+  return `<div><h2 style="font-size:16px">${esc(a.nombre)}</h2>`+ts.map(t=>{const[c,l]=estadoTarea(t);
+   const q=t.q.replace('R+C','Roger + Chris').replace(/^R$/,'Roger').replace(/^C$/,'Chris');
+   return `<div class="task ${st[key(t)]?'done':''}"><input type="checkbox" data-k="${esc(key(t))}" ${st[key(t)]?'checked':''} aria-label="${esc(t.t)}"><div><div class="n">${esc(t.t)}</div>
+   <div class="meta"><span class="who">${esc(q)}</span><span>${esc(t.c)}</span><span class="st ${c}">${l}</span>${t.ref?`<span title="Archivo de referencia">📄 ${esc(t.ref)}</span>`:''}</div>
+   ${t.sub.length?`<ul>${t.sub.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</div></div>`}).join('')+'</div>'}).join('')
+  +`<div><h2 style="font-size:16px">Hechas</h2>${DATA.hechas.map(h=>`<div class="task done"><input type="checkbox" checked disabled><div class="n">${esc(h)}</div></div>`).join('')}</div>`;
+ document.querySelectorAll('#tareas input[data-k]').forEach(i=>i.onchange=()=>{st[i.dataset.k]=i.checked;SV('tareas',st);renderAll()});
+}
+// ---- bloqueadores ----
+const BLOQ=[['Aviso de privacidad con responsable y domicilio','Chris (datos) → Roger (publica)'],['Firmar la oferta de fundador','Chris + Roger'],['Probar el píxel con un registro real','Roger'],['Método de pago en Meta Ads','Chris'],['Vestir Instagram y Facebook','Chris + Roger'],['Respuestas automáticas en Business Suite','Chris'],['Configurar el grupo «AgenticOS Core»','Chris']];
+function renderBloq(){$('#bloq').innerHTML=BLOQ.map(([n,q])=>{const t=allT.find(x=>x.t==n)||{t:n,f:null,c:''};const[c,l]=estadoTarea(t);
+ return `<tr><td>${esc(n)}</td><td>${esc(q)}</td><td>${esc(t.c||'')}</td><td><span class="st ${c}">${l}</span></td></tr>`}).join('')}
+// ---- hitos ----
+const HITOS=[['2026-11-30','Lun 30-nov','Perfiles + decisiones + píxel'],['2026-12-01','Mar 1-dic','D0 · prueba USD 10'],['2026-12-07','2–7 dic','Escalar o corregir'],['2026-12-09','Mié 9-dic','Live Chris + Roger'],['2026-12-13','11–13 dic','Calentamiento + ensayo'],['2026-12-15','Mar 15-dic','TALLER 19:00'],['2026-12-18','Vie 18-dic','Cierra precio fundador'],['2026-12-16','Mié 16-dic','Post mortem'],['2027-01-12','Mar 12-ene','Arranca ruta en vivo']].sort((a,b)=>a[0]<b[0]?-1:1);
+function renderTl(){let next=false;$('#tl').innerHTML=HITOS.map(([d,l,t])=>{const past=new Date(d+'T23:59:00-06:00')<NOW;let cls=past?'past':'';if(!past&&!next){cls='next';next=true}
+ return `<div class="m ${cls}"><b>${l}</b><span>${t}${cls=='next'?' · <span style="color:var(--brand)">siguiente</span>':''}</span></div>`}).join('')}
+// ---- decisiones ----
+const DEC=[['Precio de fundador','USD 29/mes o USD 297/año (anual = 10 meses)'],['Precio regular (desde el sáb 19-dic)','USD 39/mes o USD 397/año'],['Oferta de fundador','Precio fijo mientras siga activo · 30 cupos · cierre vie 18-dic 23:59'],['Garantía','14 días, si asistió a la 1.ª sesión y entregó 1 práctica'],['¿Quién da las sesiones?','Roger (agentes) y Chris (ventas y operación), 1 cada uno al mes'],['VIP','«Por aplicación», sin precio público; no se vende en el taller'],['Arranque de la ruta «Tu primer agente»','Mar 12-ene-2027, una clase por semana'],['¿Precio en la landing del taller?','Sí: «desde USD 29/mes» en las preguntas frecuentes'],['Usuario de IG/FB','@agenticos.club en las dos redes y en Skool'],['Fecha del lanzamiento','Ciclo 1 = taller del 15-dic; la clase de enero queda como ciclo 2'],['Nombre del método','«De preguntar a delegar» (o «Método 4R»), 3–5 fases explicables en 30 s'],['Pregunta de cualificación','«¿Tienes empresa? ¿Cuántas personas atienden ventas?» → si sí, diagnóstico N4']];
+let ds=LS('dec')||{};
+function renderDec(){$('#dec').innerHTML=DEC.map(([q,p],i)=>{const v=ds[i]||{};return `<div class="dec ${v.o=='c'?'cambiar':''}"><div class="q">${i+1}. ${esc(q)}</div><div class="p">Propuesta: ${esc(p)}</div>
+ <label><input type="radio" name="d${i}" value="a" ${v.o=='a'?'checked':''}> Aceptar</label><label><input type="radio" name="d${i}" value="c" ${v.o=='c'?'checked':''}> Cambiar</label><label><input type="radio" name="d${i}" value="p" ${!v.o||v.o=='p'?'checked':''}> Pendiente</label>
+ <textarea data-i="${i}" placeholder="¿Qué cambia?">${esc(v.t||'')}</textarea></div>`}).join('');
+ document.querySelectorAll('#dec input[type=radio]').forEach(r=>r.onchange=()=>{const i=+r.name.slice(1);ds[i]={...(ds[i]||{}),o:r.value};SV('dec',ds);renderAll()});
+ document.querySelectorAll('#dec textarea').forEach(t=>t.oninput=()=>{const i=+t.dataset.i;ds[i]={...(ds[i]||{}),t:t.value};SV('dec',ds);resumen()});}
+function resumen(){const txt='Decisiones AgenticOS · Cohorte Fundadora\n\n'+DEC.map(([q,p],i)=>{const v=ds[i]||{};const e=v.o=='a'?'ACEPTADA':v.o=='c'?'CAMBIA → '+(v.t||'(sin detalle)'):'PENDIENTE';return `${i+1}. ${q}: ${p}\n   ${e}`}).join('\n');
+ $('#mail').href='mailto:rgarciavital@gmail.com?subject='+encodeURIComponent('Decisiones AgenticOS · Cohorte Fundadora')+'&body='+encodeURIComponent(txt);return txt}
+$('#copiar').onclick=()=>{navigator.clipboard.writeText(resumen()).then(()=>{$('#copiar').textContent='¡Copiado!';setTimeout(()=>$('#copiar').textContent='Copiar resumen',1500)})};
+// ---- embudo ----
+const KIN=[['gasto','Gasto en anuncios (USD)'],['registros','Registros'],['grupo','Personas en el grupo'],['asist','Asistentes al taller'],['oferta','Seguían en la oferta'],['compras','Compras']];
+let kv=LS('kpi')||{};
+$('#kin').innerHTML=KIN.map(([k,l])=>`<div><label for="k_${k}">${l}</label><input type="number" min="0" step="any" id="k_${k}" value="${kv[k]??''}"></div>`).join('');
+KIN.forEach(([k])=>$('#k_'+k).oninput=e=>{kv[k]=e.target.value===''?null:+e.target.value;SV('kpi',kv);renderKpi()});
+function pct(a,b){return a!=null&&b?(a/b*100):null}
+function renderKpi(){const n=k=>kv[k]??null;
+ const etapas=[['Registros','registros'],['En el grupo','grupo'],['Asistentes','asist'],['Hasta la oferta','oferta'],['Compras','compras']];
+ const max=Math.max(1,...etapas.map(([,k])=>n(k)||0));
+ $('#fun').innerHTML=etapas.map(([l,k],i)=>{const v=n(k);const prev=i?n(etapas[i-1][1]):null;const p=pct(v,prev);
+  return `<div class="row" title="${l}: ${v??'sin dato'}${p!=null?' · '+p.toFixed(0)+' % de la etapa anterior':''}"><span>${l}</span><div class="bar"><i style="width:${v?v/max*100:0}%"></i></div><span style="text-align:right">${v??'–'}${p!=null?`<br><small style="color:var(--muted)">${p.toFixed(0)} %</small>`:''}</span></div>`}).join('');
+ const cpg=n('gasto')!=null&&n('grupo')?n('gasto')/n('grupo'):null;
+ const cpl=n('gasto')!=null&&n('registros')?n('gasto')/n('registros'):null;
+ const cac=n('gasto')!=null&&n('compras')?n('gasto')/n('compras'):null;
+ const sCpg=cpg==null?['mut','Sin datos']:cpg<=1?['ok','✓ Muy bueno']:cpg<=4?['warn','⚠ Normal']:['bad','✕ Cambiar'];
+ const t=(k,v,s,stt)=>`<div class="tile"><div class="k">${k}</div><div class="v" style="font-size:28px">${v}</div><div class="s">${s||''}</div>${stt?`<span class="st ${stt[0]}">${stt[1]}</span>`:''}</div>`;
+ const f=(v,p='USD ')=>v==null?'–':p+v.toFixed(2);
+ $('#kout').innerHTML=t('Costo por persona en el grupo',f(cpg),'Métrica principal',sCpg)+t('Costo por registro',f(cpl))
+  +t('Asistencia',pct(n('asist'),n('grupo'))==null?'–':pct(n('asist'),n('grupo')).toFixed(0)+' %','Hipótesis: 20 %')
+  +t('Cierre',pct(n('compras'),n('asist'))==null?'–':pct(n('compras'),n('asist')).toFixed(0)+' %','Hipótesis: 10 % · CAC '+f(cac));}
+function renderRev(){const v=+$('#rv').value,c=+$('#rc').value/100,a=+$('#ra').value/100,p=+$('#rp').value;
+ if(!(v&&c&&a)){$('#rout').textContent='';return}const asis=Math.ceil(v/c),grp=Math.ceil(asis/a);
+ $('#rout').innerHTML=`Para <b>${v} ventas</b> necesitan ~<b>${asis} asistentes</b> → ~<b>${grp} personas en el grupo</b> → pauta ≈ <b>USD ${(grp*p).toLocaleString('es-MX',{maximumFractionDigits:0})}</b> a USD ${p} por persona.`}
+['#rv','#rc','#ra','#rp'].forEach(s=>$(s).oninput=renderRev);
+// ---- calendario ----
+function renderCal(){const pub=DATA.cal.filter(c=>c.pub).length;$('#calres').textContent=`${pub} de ${DATA.cal.length} publicadas al generar`;
+ $('#cal').innerHTML=DATA.cal.map(c=>`<tr><td><b>${esc(c.id)}</b></td><td>${esc(c.f)}</td><td>${esc(c.h)}</td><td>${esc(c.fmt)}</td><td>${esc(c.pilar)}</td><td>${esc(c.red)}</td><td>${c.pub?`<span class="st ok">✓ Publicada</span>${c.link?` <a href="${esc(c.link)}">ver</a>`:''}`:'<span class="st mut">Programada</span>'}</td></tr>`).join('')}
+// ---- totales ----
+function renderAll(){renderTareas();renderBloq();
+ const h=allT.filter(t=>st[key(t)]).length+DATA.hechas.length,tot=allT.length+DATA.hechas.length;
+ $('#pTareas').textContent=h+' / '+tot;$('#mTareas i').style.width=(h/tot*100)+'%';$('#mTareas').setAttribute('aria-valuenow',h);
+ const dc=DEC.filter((_,i)=>ds[i]&&ds[i].o&&ds[i].o!='p').length;$('#pDec').textContent=dc+' / '+DEC.length;$('#mDec i').style.width=(dc/DEC.length*100)+'%';
+ resumen()}
+renderTl();renderDec();renderKpi();renderRev();renderCal();renderAll();
+</script>
+</body>
+</html>

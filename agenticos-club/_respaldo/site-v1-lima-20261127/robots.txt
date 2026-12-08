@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /taller/registro.php
+Disallow: /taller/gracias/

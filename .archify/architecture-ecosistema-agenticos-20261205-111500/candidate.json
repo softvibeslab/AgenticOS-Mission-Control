@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Ecosistema AgenticOS — App · Hermes · Muse · Composio",
+    "output": "wiki/diagramas/ecosistema-agenticos.html",
+    "locale": "es",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "usuario", "type": "external", "label": "Usuario AgenticOS", "sublabel": "dueño de negocio · MX" },
+    { "id": "google", "type": "security", "label": "Google OAuth", "sublabel": "login único", "tag": "sub = user_id" },
+    { "id": "app", "type": "frontend", "label": "App AgenticOS", "sublabel": "Mi ruta · Marketplace · Playground" },
+    { "id": "muse", "type": "external", "label": "Muse", "sublabel": "53 conectores nativos", "tag": "integraciones simples" },
+    { "id": "mcp", "type": "backend", "label": "MCP AgenticOS", "sublabel": "identidad + enrutador", "tag": "bidireccional" },
+    { "id": "hermes", "type": "backend", "label": "Hermes Agent", "sublabel": "guía e interlocutor", "tag": "perfiles" },
+    { "id": "boveda", "type": "database", "label": "Bóveda / Cerebro", "sublabel": "grafo por user_id" },
+    { "id": "catalogo", "type": "database", "label": "Catálogo de fichas", "sublabel": "catalogo.json · 41 ítems" },
+    { "id": "composio", "type": "cloud", "label": "Composio", "sublabel": "OAuth gestionado", "tag": "API key por usuario" },
+    { "id": "apps", "type": "external", "label": "Apps del usuario", "sublabel": "Gmail · WhatsApp · Notion" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Infraestructura Softvibes (VPS)", "wraps": ["mcp", "hermes", "boveda", "catalogo"] }
+  ],
+  "connections": [
+    { "id": "usuario-app", "from": "usuario", "to": "app", "label": "usa", "variant": "emphasis" },
+    { "id": "usuario-muse", "from": "usuario", "to": "muse", "label": "conversa" },
+    { "id": "app-google", "from": "app", "to": "google", "label": "login Google", "variant": "security" },
+    { "id": "google-mcp", "from": "google", "to": "mcp", "label": "mismo user_id", "variant": "security" },
+    { "id": "app-mcp", "from": "app", "to": "mcp", "label": "misiones y diagnóstico", "variant": "emphasis" },
+    { "id": "muse-mcp", "from": "muse", "to": "mcp", "label": "tools MCP + user_id", "variant": "emphasis" },
+    { "id": "mcp-muse", "from": "mcp", "to": "muse", "label": "ideas y resultados", "variant": "dashed" },
+    { "id": "mcp-hermes", "from": "mcp", "to": "hermes", "label": "encargos" },
+    { "id": "mcp-boveda", "from": "mcp", "to": "boveda", "label": "crea cerebro (user_id)" },
+    { "id": "hermes-boveda", "from": "hermes", "to": "boveda", "label": "lee / escribe" },
+    { "id": "catalogo-hermes", "from": "catalogo", "to": "hermes", "label": "fichas + gaps" },
+    { "id": "app-catalogo", "from": "app", "to": "catalogo", "label": "Marketplace lee", "variant": "dashed" },
+    { "id": "hermes-composio", "from": "hermes", "to": "composio", "label": "ejecuta herramientas" },
+    { "id": "composio-apps", "from": "composio", "to": "apps", "label": "OAuth por app", "variant": "security" },
+    { "id": "muse-apps", "from": "muse", "to": "apps", "label": "conectores nativos", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Identidad única",
+      "items": [
+        "Google OAuth entrega el sub: ese es el user_id en App, Muse (vía MCP) y Hermes",
+        "Con el primer contacto, el MCP crea la bóveda/cerebro de ese user_id",
+        "El mismo id vincula diagnóstico, misiones y workflows del usuario"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Ruteo de integraciones",
+      "items": [
+        "Apps simples (Gmail, Instagram, Facebook): conector nativo de Muse",
+        "Workflows y ejecución programada: Composio vía Hermes",
+        "Cada usuario registra su API key de Composio en Ajustes → Avanzado"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Control y privacidad",
+      "items": [
+        "Aviso de privacidad y consentimiento por canal (LFPDPPP México, derechos ARCO)",
+        "Acceso concedido o revocado por app, cuando el usuario quiera",
+        "Nada se envía a terceros sin aprobación del usuario"
+      ]
+    }
+  ]
+}

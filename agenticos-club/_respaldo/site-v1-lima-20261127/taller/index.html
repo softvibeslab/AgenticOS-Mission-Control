@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller gratuito · De preguntarle a la IA a ponerla a trabajar · AgenticOS</title>
+<meta name="description" content="Taller gratuito en vivo, martes 15 de diciembre: 3 tareas de tu semana que puedes delegar a un agente de IA, sin programar.">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets.css">
+<style>
+.t{padding:56px 0 80px}
+.tg{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.pill{display:inline-block;background:var(--lime);color:#0A0A0A;font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:4px}
+h1.display{font-size:clamp(2.6rem,7vw,4.6rem);margin:18px 0 18px;line-height:1.02}
+h1 .hl{background:none;color:var(--lime);padding:0}
+ul.pts{list-style:none;padding:0;margin:26px 0}
+ul.pts li{padding:14px 0 14px 32px;border-top:1px solid var(--line);position:relative}
+ul.pts li:before{content:"→";position:absolute;left:2px;color:var(--lime);font-weight:800}
+.who{color:var(--muted);font-size:.95rem}
+.form{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:26px;position:sticky;top:84px}
+.form h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;font-size:1.8rem;margin:0 0 4px;letter-spacing:.01em}
+.form p.small{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;padding:12px 14px;border:1px solid #33362f;border-radius:8px;font-size:1rem;background:#0A0A0A;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--lime);border-color:transparent}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin-top:14px}
+.consent input{width:auto;margin-top:3px}
+.consent a{color:var(--lime)}
+button{width:100%;margin-top:18px;padding:15px;border:0;border-radius:8px;background:var(--lime);color:#0A0A0A;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:1.2rem;letter-spacing:.03em;cursor:pointer}
+button:hover{filter:brightness(1.05)}
+.hp{position:absolute;left:-9999px}
+.err{display:none;background:#3a1212;border:1px solid #7a2a2a;color:#ffd6d6;border-radius:8px;padding:10px 12px;font-size:.9rem;margin-bottom:10px}
+@media (max-width:860px){.tg{grid-template-columns:minmax(0,1fr)}.form{position:static}}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','967875526176150');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=967875526176150&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="badge" href="/"><b>AgenticOS</b><span>by Softvibes</span></a>
+  <a class="btn ghost sm" href="#registro">Reservar</a>
+</div></nav>
+<main class="t"><div class="wrap tg">
+  <section style="padding:0;border:0">
+    <span class="pill">Taller gratuito en vivo · martes 15 de diciembre · 19:00 CDMX (20:00 Cancún) · 90 min</span>
+    <h1 class="display">De preguntarle a la IA a <span class="hl">ponerla a trabajar</span></h1>
+    <p class="lead">Para personas en México que ya usan ChatGPT, Gemini o Claude y quieren delegarle tareas reales de su trabajo o negocio, sin programar.</p>
+    <ul class="pts">
+      <li><strong>3 tareas de tu semana</strong> que un agente de IA puede hacer por ti.</li>
+      <li>Cómo darle <strong>instrucciones y revisar</strong> lo que entrega, para que sea útil y no un riesgo.</li>
+      <li><strong>Cuándo NO usar IA</strong> y qué revisa siempre una persona.</li>
+      <li>Demo en vivo: armamos un agente sencillo paso a paso.</li>
+    </ul>
+    <p class="who">Lo imparten <strong style="color:var(--ink)">Chris y Roger</strong>, fundadores de AgenticOS. Chris lleva más de 15 años formando y dirigiendo equipos de ventas en Cancún; Roger construye y opera agentes de IA en producción en Softvibes Lab.</p>
+  </section>
+  <aside class="form" id="registro">
+    <h2>Reserva tu lugar gratis</h2>
+    <p class="small">El enlace del taller llega por el grupo de WhatsApp.</p>
+    <div class="err" id="err">Revisa tus datos: nombre, WhatsApp (10 dígitos o más), correo y la casilla de privacidad.</div>
+    <form id="f" method="post" action="registro.php">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" required maxlength="80" autocomplete="name">
+      <label for="whatsapp">WhatsApp</label>
+      <input id="whatsapp" name="whatsapp" required inputmode="tel" pattern="[0-9 +()\-]{10,20}" placeholder="+52 ..." autocomplete="tel">
+      <label for="email">Correo</label>
+      <input id="email" name="email" type="email" required maxlength="120" autocomplete="email">
+      <label for="dedicacion">¿A qué te dedicas?</label>
+      <select id="dedicacion" name="dedicacion" required>
+        <option value="">Elige una opción</option>
+        <option>Tengo un negocio o empresa</option>
+        <option>Trabajo independiente / freelance</option>
+        <option>Empleado(a)</option>
+        <option>Estudiante</option>
+        <option>Otro</option>
+      </select>
+      <input class="hp" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="utm" id="utm">
+      <div class="consent"><input type="checkbox" id="ok" name="ok" required><label for="ok" style="font-weight:400;margin:0">Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a> y recibir mensajes sobre este taller por WhatsApp.</label></div>
+      <button type="submit">Quiero mi lugar</button>
+    </form>
+  </aside>
+</div></main>
+<footer><div class="wrap">
+  <span><b style="color:var(--ink)">AgenticOS</b> by Softvibes · México · Taller gratuito; al final se presenta una oferta opcional de la comunidad.</span>
+  <span><a href="/">Inicio</a> · <a href="/privacidad/">Aviso de privacidad</a></span>
+</div></footer>
+<script>
+document.getElementById('utm').value=location.search.slice(1,300);
+if(/[?&]error=1/.test(location.search))document.getElementById('err').style.display='block';
+document.getElementById('f').addEventListener('submit',function(){try{window.fbq&&fbq('track','Lead')}catch(e){}});
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conecta tu Muse con AgenticOS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#2EF59B",
+            "on-primary": "#070B0B",
+            "on-tertiary": "#070B0B",
+            "surface-variant": "#25302E",
+            "surface-tint": "#2EF59B",
+            "on-primary-fixed": "#070B0B",
+            "on-background": "#F5F7F4",
+            "inverse-primary": "#0B7A4B",
+            "secondary-fixed-dim": "#C3F7E6",
+            "surface-container-highest": "#25302E",
+            "on-surface": "#F5F7F4",
+            "tertiary-fixed": "#82E596",
+            "on-secondary": "#070B0B",
+            "on-surface-variant": "#8E9C98",
+            "secondary-fixed": "#C3F7E6",
+            "tertiary": "#82E596",
+            "tertiary-fixed-dim": "#82E596",
+            "inverse-on-surface": "#070B0B",
+            "surface-container-lowest": "#070B0B",
+            "surface-container-low": "#111817",
+            "primary-fixed": "#82E596",
+            "secondary": "#C3F7E6",
+            "on-secondary-container": "#C3F7E6",
+            "outline-variant": "#25302E",
+            "on-primary-fixed-variant": "#0E3B2A",
+            "on-error-container": "#FF8B8B",
+            "surface": "#070B0B",
+            "on-tertiary-container": "#82E596",
+            "on-primary-container": "#070B0B",
+            "on-secondary-fixed-variant": "#0E3B2A",
+            "on-tertiary-fixed": "#070B0B",
+            "on-error": "#070B0B",
+            "on-tertiary-fixed-variant": "#0E3B2A",
+            "outline": "#25302E",
+            "on-secondary-fixed": "#070B0B",
+            "tertiary-container": "#0E3B2A",
+            "primary-fixed-dim": "#2EF59B",
+            "secondary-container": "#0E3B2A",
+            "surface-container": "#111817",
+            "error": "#FF8B8B",
+            "surface-dim": "#070B0B",
+            "primary": "#2EF59B",
+            "error-container": "#3A1414",
+            "inverse-surface": "#F5F7F4",
+            "surface-container-high": "#17211E",
+            "background": "#070B0B",
+            "surface-bright": "#25302E"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-xxl": "48px",
+            "space-md": "16px",
+            "space-lg": "24px",
+            "space-xl": "32px",
+            "gutter": "24px",
+            "space-xs": "4px",
+            "space-sm": "8px"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Inter Tight", "Inter"],
+            "headline-lg": ["Inter Tight", "Inter"],
+            "caption": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Inter Tight", "Inter"],
+            "body-lg": ["Inter"],
+            "display": ["Inter Tight", "Inter"],
+            "headline-mobile": ["Inter Tight", "Inter"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "1.25", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "1.12", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "caption": ["12px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "display": ["48px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-mobile": ["28px", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- Top Header -->
+<header class="w-full bg-surface-container-lowest sticky top-0 z-30">
+<div class="max-w-7xl mx-auto px-8 h-18 py-4 flex items-center justify-between">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 focus:outline-none" href="#">
+<svg aria-hidden="true" height="36" viewbox="0 0 120 120" width="36">
+<rect fill="#111817" height="114" rx="32" stroke="#2EF59B" stroke-opacity=".4" stroke-width="3" width="114" x="3" y="3"></rect>
+<circle cx="47" cy="60" fill="none" r="21" stroke="#2EF59B" stroke-width="9"></circle>
+<path d="M68 60H84" stroke="#2EF59B" stroke-linecap="round" stroke-width="5"></path>
+<circle cx="91" cy="60" fill="#C3F7E6" r="9"></circle>
+</svg>
+<div class="flex flex-col">
+<div class="font-headline-sm text-headline-sm tracking-tight leading-none">
+<span class="text-on-surface">Agentic</span><span class="text-primary-container">OS</span>
+</div>
+<span class="text-[10px] font-semibold uppercase tracking-[0.32em] text-on-surface-variant mt-1 leading-none">BY SOFTVIBES</span>
+</div>
+</a>
+<!-- Right Action Chip -->
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-secondary font-caption text-caption">
+          Datos de ejemplo
+        </span>
+</div>
+</div>
+<!-- Centered 5-step Onboarding Stepper -->
+<div class="max-w-7xl mx-auto px-8 pb-4 pt-1 flex justify-center">
+<nav aria-label="Progreso de configuración" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-label-md text-label-md">
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span>1 Cuenta</span>
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="check">check</span>
+</span>
+<span aria-hidden="true" class="text-outline-variant">·</span>
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span>2 Permisos</span>
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="check">check</span>
+</span>
+<span aria-hidden="true" class="text-outline-variant">·</span>
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span>3 Perfil</span>
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="check">check</span>
+</span>
+<span aria-hidden="true" class="text-outline-variant">·</span>
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary-container border border-outline-variant">
+<span>4 Conecta tu Muse</span>
+</span>
+<span aria-hidden="true" class="text-outline-variant">·</span>
+<span class="text-on-surface-variant opacity-60">
+          5 Primera prueba
+        </span>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-8 pt-8 pb-16 flex flex-col gap-8">
+<!-- Hero / Title -->
+<section class="text-center max-w-2xl mx-auto flex flex-col gap-3">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+        Conecta tu Muse a tu AgenticOS
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Tu asistente de IA (Muse) leerá solo TU contexto y tu ruta. Puedes revocar el acceso cuando quieras.
+      </p>
+</section>
+<!-- Two Option Cards Side by Side -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+<!-- Left Card: OAuth -->
+<article class="bg-surface-container border border-outline-variant rounded-[24px] p-6 flex flex-col justify-between gap-6">
+<div class="flex flex-col gap-5"><div class="flex items-start justify-between gap-4"><h2 class="font-headline-sm text-headline-sm text-on-surface">Conecta tu Muse (OAuth)</h2><span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-secondary font-caption text-caption shrink-0">Recomendado</span></div><ol class="flex flex-col gap-3 font-body-sm text-body-sm text-on-surface"><li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-caption text-caption text-primary-container shrink-0">1</span><span>Toca Enviar a Muse: te damos el mensaje listo</span></li><li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-caption text-caption text-primary-container shrink-0">2</span><span>Muse crea el conector y te pide autorizar</span></li><li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-caption text-caption text-primary-container shrink-0">3</span><span>Inicia sesión en AgenticOS y acepta</span></li></ol><div class="flex flex-col gap-3"><button class="w-full h-12 px-5 rounded-xl bg-primary-container hover:bg-tertiary-container text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-150" type="button"><span>Enviar a Muse</span><span class="material-symbols-outlined text-[20px]" data-icon="send">send</span></button><div class="flex items-center justify-center gap-4 font-label-md text-label-md"><button class="text-primary-container hover:underline transition-colors" type="button">Copiar mensaje</button><span aria-hidden="true" class="text-outline-variant">·</span><button class="text-on-surface-variant hover:text-on-surface transition-colors" type="button">Abrir en WhatsApp</button></div><p class="font-caption text-caption text-on-surface-variant text-center">Incluye un código de vinculación de un solo uso (vence en 10 min). Nunca enviamos tu token por chat.</p></div><div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary font-caption text-caption shrink-0">Próximamente</span><span class="font-caption text-caption text-on-surface-variant">Conector oficial en Muse › Configuración › Conectores</span></div></div>
+<!-- Secondary Section: Copy Server URL -->
+<div class="pt-4 border-t border-outline-variant flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="oauth-url">
+            Copiar URL del servidor
+          </label>
+<div class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5">
+<input class="w-full bg-transparent border-none p-0 font-mono text-[13px] text-on-surface focus:ring-0" id="oauth-url" readonly="" type="text" value="https://mcp.agenticvibes.cloud/oauth/mcp"/>
+<button aria-label="Copiar URL del servidor" class="copy-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0 inline-flex items-center gap-1" data-copy-target="oauth-url" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Right Card: Personal Token -->
+<article class="bg-surface-container border border-outline-variant rounded-[24px] p-6 flex flex-col justify-between gap-6">
+<div class="flex flex-col gap-5">
+<div class="flex flex-col gap-1.5"><h2 class="font-headline-sm text-headline-sm text-on-surface">Token personal para otros clientes MCP</h2><p class="font-body-sm text-body-sm text-on-surface-variant">Para Claude, ChatGPT, Cursor o n8n. No lo pegues en el chat de Muse.</p></div>
+<!-- Masked Token Field -->
+<div class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5">
+<input class="w-full bg-transparent border-none p-0 font-mono text-[13px] text-on-surface focus:ring-0" data-masked="agos_pat_••••••••••••3f9a" data-revealed="agos_pat_8c21e9b4a7103f9a" id="personal-token" readonly="" type="text" value="agos_pat_••••••••••••3f9a"/>
+<button class="px-2.5 py-1 rounded-lg font-caption text-caption text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0" id="toggle-token-btn" type="button">
+              Mostrar
+            </button>
+<button class="copy-btn px-2.5 py-1 rounded-lg font-caption text-caption text-primary-container hover:bg-surface-container-high transition-colors shrink-0 inline-flex items-center gap-1" data-copy-target="personal-token" type="button">
+<span>Copiar</span>
+</button>
+</div>
+<!-- Warning Row -->
+<div class="flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[#F5C76B] text-[18px] shrink-0 mt-0.5" data-icon="warning">warning</span>
+<p class="font-body-sm text-body-sm text-[#F5C76B]">
+              Se muestra completo solo una vez. Trátalo como una contraseña.
+            </p>
+</div>
+<!-- Metadata Line -->
+<p class="font-caption text-caption text-on-surface-variant">
+            Creado hoy · Vence en 90 días · Alcance: mcp:use (solo tu cuenta)
+          </p>
+</div>
+<!-- Actions -->
+<div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4"><button class="h-11 px-5 rounded-xl border border-primary-container text-primary-container hover:bg-secondary-container/40 font-label-md text-label-md inline-flex items-center justify-center gap-2 transition-colors duration-150" type="button"><span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span><span>Regenerar token</span></button><span class="font-caption text-caption text-on-surface-variant">Al regenerarlo, el anterior deja de funcionar.</span></div>
+</article>
+</section>
+<!-- Collapsible Manual Configuration -->
+<section class="bg-surface-container border border-outline-variant rounded-[24px] overflow-hidden">
+<button aria-expanded="true" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-surface-container-high/50 transition-colors" id="manual-config-toggle" type="button">
+<span class="font-label-lg text-label-lg text-on-surface">
+          Configuración manual (JSON)
+        </span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-150 rotate-180" data-icon="expand_more" id="manual-config-chevron">expand_more</span>
+</button>
+<div class="px-6 pb-6 pt-1" id="manual-config-panel">
+<div class="relative bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex items-center justify-between gap-4">
+<pre class="font-mono text-[13px] text-secondary overflow-x-auto" id="json-config-code">{"mcpServers":{"agenticos":{"url":"https://mcp.agenticvibes.cloud/oauth/mcp"}}}</pre>
+<button aria-label="Copiar configuración JSON" class="copy-btn p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0 inline-flex items-center gap-1.5 font-caption text-caption" data-copy-text='{"mcpServers":{"agenticos":{"url":"https://mcp.agenticvibes.cloud/oauth/mcp"}}}' type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="content_copy">content_copy</span>
+<span>Copiar</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Status Strip -->
+<section class="bg-surface-container border border-outline-variant rounded-[24px] px-6 py-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+<div class="flex items-start gap-3.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#F5C76B] mt-2 shrink-0" id="status-dot"></span>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#F5C76B] text-[18px]" data-icon="schedule" id="status-icon">schedule</span>
+<span class="font-label-lg text-label-lg text-on-surface" id="status-title">
+              Estado: Autorizado, sin primera llamada
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="status-helper">
+            Pídele a tu Muse: «Dame mi contexto de AgenticOS» para confirmar la conexión.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0 w-full lg:w-auto justify-end">
+<button class="px-4 py-2.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+          Lo hago después
+        </button>
+<button class="h-11 px-6 rounded-xl bg-primary-container hover:bg-tertiary-container text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-150" id="check-connection-btn" type="button">
+<span>Comprobar conexión</span>
+</button>
+</div>
+</section>
+</main>
+<script>
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const directText = btn.getAttribute('data-copy-text');
+        let textToCopy = directText || '';
+        if (targetId) {
+          const el = document.getElementById(targetId);
+          if (el) textToCopy = el.getAttribute('data-revealed') && el.value.includes('•')
+            ? el.getAttribute('data-revealed')
+            : el.value;
+        }
+        if (textToCopy && navigator.clipboard) {
+          navigator.clipboard.writeText(textToCopy);
+        }
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-primary-container">check</span><span class="text-primary-container">Copiado</span>';
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+        }, 1600);
+      });
+    });
+
+    // Toggle token visibility
+    const toggleTokenBtn = document.getElementById('toggle-token-btn');
+    const tokenInput = document.getElementById('personal-token');
+    let tokenVisible = false;
+    toggleTokenBtn.addEventListener('click', () => {
+      tokenVisible = !tokenVisible;
+      tokenInput.value = tokenVisible
+        ? tokenInput.getAttribute('data-revealed')
+        : tokenInput.getAttribute('data-masked');
+      toggleTokenBtn.textContent = tokenVisible ? 'Ocultar' : 'Mostrar';
+    });
+
+    // Collapsible manual config
+    const manualToggle = document.getElementById('manual-config-toggle');
+    const manualPanel = document.getElementById('manual-config-panel');
+    const manualChevron = document.getElementById('manual-config-chevron');
+    manualToggle.addEventListener('click', () => {
+      const expanded = manualToggle.getAttribute('aria-expanded') === 'true';
+      manualToggle.setAttribute('aria-expanded', String(!expanded));
+      manualPanel.classList.toggle('hidden', expanded);
+      manualChevron.classList.toggle('rotate-180', !expanded);
+    });
+
+    // Check connection simulation
+    const checkBtn = document.getElementById('check-connection-btn');
+    const statusDot = document.getElementById('status-dot');
+    const statusIcon = document.getElementById('status-icon');
+    const statusTitle = document.getElementById('status-title');
+    const statusHelper = document.getElementById('status-helper');
+
+    checkBtn.addEventListener('click', () => {
+      checkBtn.disabled = true;
+      checkBtn.innerHTML = '<span>Verificando...</span>';
+      setTimeout(() => {
+        statusDot.classList.remove('bg-[#F5C76B]');
+        statusDot.classList.add('bg-primary-container');
+        statusIcon.classList.remove('text-[#F5C76B]');
+        statusIcon.classList.add('text-primary-container');
+        statusIcon.textContent = 'check_circle';
+        statusTitle.textContent = 'Estado: Conectado y listo';
+        statusHelper.textContent = 'Tu Muse ya tiene acceso a tu contexto de AgenticOS.';
+        checkBtn.innerHTML = '<span>Continuar</span>';
+        checkBtn.disabled = false;
+      }, 900);
+    });
+  </script>
+</body></html>

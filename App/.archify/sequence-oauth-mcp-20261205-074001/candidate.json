@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Flujo OAuth de un asistente hacia el MCP de AgenticOS",
+    "locale": "es",
+    "output": ".archify/sequence-oauth-mcp-20261205-074001/oauth-mcp-flujo.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "usuario",
+      "type": "external",
+      "label": "Usuario",
+      "sublabel": "navegador"
+    },
+    {
+      "id": "asistente",
+      "type": "frontend",
+      "label": "Asistente MCP",
+      "sublabel": "Muse / Claude Code"
+    },
+    {
+      "id": "gateway",
+      "type": "security",
+      "label": "AgenticAuth",
+      "sublabel": "/oauth (AS + proxy)"
+    },
+    {
+      "id": "gdb",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "users · tokens (hash)"
+    },
+    {
+      "id": "bridge",
+      "type": "backend",
+      "label": "Bridge MCP",
+      "sublabel": ":8080"
+    },
+    {
+      "id": "hermes",
+      "type": "messagebus",
+      "label": "Hermes",
+      "sublabel": "cola de tareas"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 350,
+      "label": "Descubrimiento y registro (DCR)"
+    },
+    {
+      "from": 356,
+      "to": 730,
+      "label": "Autorización en el navegador"
+    },
+    {
+      "from": 736,
+      "to": 820,
+      "label": "Canje de token (PKCE)"
+    },
+    {
+      "from": 826,
+      "to": 1056,
+      "label": "Uso del MCP"
+    }
+  ],
+  "messages": [
+    {
+      "id": "pide-conexion",
+      "from": "usuario",
+      "to": "asistente",
+      "y": 160,
+      "label": "conecta AgenticOS",
+      "variant": "default"
+    },
+    {
+      "id": "mcp-sin-token",
+      "from": "asistente",
+      "to": "gateway",
+      "y": 190,
+      "label": "POST /oauth/mcp (sin token)",
+      "variant": "default"
+    },
+    {
+      "id": "metadata-401",
+      "from": "gateway",
+      "to": "asistente",
+      "y": 220,
+      "label": "401 + resource_metadata",
+      "variant": "return"
+    },
+    {
+      "id": "dcr",
+      "from": "asistente",
+      "to": "gateway",
+      "y": 250,
+      "label": "POST /oauth/register (DCR)",
+      "variant": "default",
+      "note": "Desde el 5-dic acepta callbacks loopback (Claude Code)."
+    },
+    {
+      "id": "client-id",
+      "from": "gateway",
+      "to": "asistente",
+      "y": 335,
+      "label": "client_id",
+      "variant": "return"
+    },
+    {
+      "id": "abre-navegador",
+      "from": "asistente",
+      "to": "usuario",
+      "y": 365,
+      "label": "abre /oauth/authorize en el navegador",
+      "variant": "dashed"
+    },
+    {
+      "id": "authorize",
+      "from": "usuario",
+      "to": "gateway",
+      "y": 395,
+      "label": "GET /oauth/authorize (PKCE S256)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a-login",
+      "from": "gateway",
+      "to": "usuario",
+      "y": 425,
+      "label": "303 → /oauth/login branded",
+      "variant": "return"
+    },
+    {
+      "id": "login",
+      "from": "usuario",
+      "to": "gateway",
+      "y": 455,
+      "label": "POST /oauth/login",
+      "variant": "security",
+      "note": "Con G2 será «Continuar con Google», la cuenta de la app."
+    },
+    {
+      "id": "valida-usuario",
+      "from": "gateway",
+      "to": "gdb",
+      "y": 540,
+      "label": "valida usuario activo",
+      "variant": "default"
+    },
+    {
+      "id": "usuario-ok",
+      "from": "gdb",
+      "to": "gateway",
+      "y": 570,
+      "label": "ok",
+      "variant": "return"
+    },
+    {
+      "id": "consentimiento",
+      "from": "gateway",
+      "to": "usuario",
+      "y": 600,
+      "label": "consentimiento: Permitir / Cancelar",
+      "variant": "return",
+      "note": "Pantalla branded nueva (G1); Cancelar devuelve access_denied."
+    },
+    {
+      "id": "permitir",
+      "from": "usuario",
+      "to": "gateway",
+      "y": 685,
+      "label": "POST /oauth/approve (Permitir)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "code",
+      "from": "gateway",
+      "to": "asistente",
+      "y": 715,
+      "label": "302 con code + iss",
+      "variant": "return"
+    },
+    {
+      "id": "token",
+      "from": "asistente",
+      "to": "gateway",
+      "y": 745,
+      "label": "POST /oauth/token (code + verifier)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "guarda-hash",
+      "from": "gateway",
+      "to": "gdb",
+      "y": 775,
+      "label": "guarda hash access/refresh",
+      "variant": "default"
+    },
+    {
+      "id": "tokens",
+      "from": "gateway",
+      "to": "asistente",
+      "y": 805,
+      "label": "access + refresh token",
+      "variant": "return"
+    },
+    {
+      "id": "llamada-mcp",
+      "from": "asistente",
+      "to": "gateway",
+      "y": 835,
+      "label": "POST /oauth/mcp (Bearer)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "valida-token",
+      "from": "gateway",
+      "to": "gdb",
+      "y": 865,
+      "label": "valida hash · audiencia · scope",
+      "variant": "security"
+    },
+    {
+      "id": "proxy",
+      "from": "gateway",
+      "to": "bridge",
+      "y": 895,
+      "label": "proxy con Bearer interno",
+      "variant": "default",
+      "note": "El Bearer interno se redacta en cada respuesta."
+    },
+    {
+      "id": "tarea",
+      "from": "bridge",
+      "to": "hermes",
+      "y": 980,
+      "label": "enviar_tarea (cola)",
+      "variant": "dashed"
+    },
+    {
+      "id": "respuesta-bridge",
+      "from": "bridge",
+      "to": "gateway",
+      "y": 1010,
+      "label": "respuesta MCP (SSE)",
+      "variant": "return"
+    },
+    {
+      "id": "respuesta",
+      "from": "gateway",
+      "to": "asistente",
+      "y": 1040,
+      "label": "respuesta al asistente",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "asistente",
+      "from": 185,
+      "to": 1046,
+      "type": "frontend"
+    },
+    {
+      "participant": "gateway",
+      "from": 186,
+      "to": 1045,
+      "type": "security"
+    },
+    {
+      "participant": "gdb",
+      "from": 535,
+      "to": 576,
+      "type": "database"
+    },
+    {
+      "participant": "gdb",
+      "from": 770,
+      "to": 811,
+      "type": "database"
+    },
+    {
+      "participant": "gdb",
+      "from": 860,
+      "to": 901,
+      "type": "database"
+    },
+    {
+      "participant": "bridge",
+      "from": 890,
+      "to": 1016,
+      "type": "backend"
+    },
+    {
+      "participant": "hermes",
+      "from": 975,
+      "to": 1016,
+      "type": "messagebus"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Camino feliz",
+      "items": [
+        "Descubrimiento estándar MCP: 401 con resource_metadata",
+        "DCR + PKCE S256 sin secretos de cliente",
+        "El code viaja con iss para evitar mezcla de emisores"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Seguridad",
+      "items": [
+        "Solo se comparan hashes de tokens",
+        "Audiencia y scope se validan en cada llamada",
+        "Cancelar niega el acceso con error=access_denied (G1)"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Qué cambia con el plan",
+      "items": [
+        "G2: el login del gateway usa Google, la misma cuenta de la app",
+        "G3: los usuarios se dan de alta solos al registrarse en la app"
+      ]
+    }
+  ]
+}

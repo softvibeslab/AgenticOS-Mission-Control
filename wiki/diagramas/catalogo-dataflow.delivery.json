@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7736c379-8547-49be-ab70-ebd6f0f4ffb3",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/.archify/dataflow-catalogo-agenticos-20261205-111500/candidate.json",
+  "output": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/catalogo-dataflow.html",
+  "specification": {
+    "sha256": "66fc52940054353884c8ce0436e621fc9f1ff440ef0123acee2fb1a6cc517477",
+    "bytes": 4300
+  },
+  "artifact": {
+    "sha256": "77366a0857260942f3fab651f7b5d9bd07e4ad7ea1f7ef2dcdfb462d7641b57d",
+    "bytes": 949266
+  }
+}

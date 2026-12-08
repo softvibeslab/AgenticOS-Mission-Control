@@ -1,0 +1,232 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Del registro en la app a Muse conectado (plan G2–G4)",
+    "locale": "es",
+    "output": ".archify/workflow-registro-a-muse-20261205-074002/registro-a-muse.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "usuario",
+      "label": "Usuario"
+    },
+    {
+      "id": "app",
+      "label": "App AgenticOS"
+    },
+    {
+      "id": "auth",
+      "label": "AgenticAuth (VPS)"
+    },
+    {
+      "id": "asistente",
+      "label": "Asistente (Muse / Claude)"
+    }
+  ],
+  "phases": [
+    {
+      "id": "registro",
+      "label": "Registro",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "provision",
+      "label": "Aprovisionamiento (G3)",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "conexion",
+      "label": "Conexión MCP (G2 + G4)",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "registro",
+    "cuenta",
+    "hook",
+    "alta",
+    "o04",
+    "muse",
+    "consent",
+    "conectado"
+  ],
+  "nodes": [
+    {
+      "id": "registro",
+      "lane": "usuario",
+      "col": 0,
+      "type": "external",
+      "label": "Se registra",
+      "sublabel": "Google o enlace mágico",
+      "width": 136
+    },
+    {
+      "id": "cuenta",
+      "lane": "app",
+      "col": 1,
+      "type": "backend",
+      "label": "Better Auth crea cuenta",
+      "sublabel": "user + account google",
+      "width": 170
+    },
+    {
+      "id": "hook",
+      "lane": "app",
+      "col": 2,
+      "type": "backend",
+      "label": "Hook post-registro",
+      "sublabel": "S2S con secreto",
+      "tag": "plan G3",
+      "width": 140
+    },
+    {
+      "id": "alta",
+      "lane": "auth",
+      "col": 3,
+      "type": "database",
+      "label": "Alta en users",
+      "sublabel": "email + google_sub",
+      "tag": "visible en admin",
+      "width": 140
+    },
+    {
+      "id": "o04",
+      "lane": "app",
+      "col": 4,
+      "type": "frontend",
+      "label": "Conecta tu Muse (O04)",
+      "sublabel": "OAuth o token personal",
+      "width": 150
+    },
+    {
+      "id": "pat",
+      "lane": "auth",
+      "col": 4,
+      "type": "security",
+      "label": "Emite agos_pat_…",
+      "sublabel": "hash · 90 días · se ve 1 vez",
+      "width": 150
+    },
+    {
+      "id": "muse",
+      "lane": "asistente",
+      "col": 4,
+      "type": "external",
+      "label": "Muse crea el conector",
+      "sublabel": "DCR + PKCE",
+      "width": 146
+    },
+    {
+      "id": "consent",
+      "lane": "auth",
+      "col": 5,
+      "type": "security",
+      "label": "Google + Permitir",
+      "sublabel": "consentimiento branded",
+      "tag": "plan G2",
+      "width": 150
+    },
+    {
+      "id": "conectado",
+      "lane": "asistente",
+      "col": 5,
+      "type": "backend",
+      "label": "Conectado",
+      "sublabel": "tras la primera llamada real",
+      "tag": "estado honesto",
+      "width": 146
+    }
+  ],
+  "edges": [
+    {
+      "id": "registro-cuenta",
+      "from": "registro",
+      "to": "cuenta",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cuenta-hook",
+      "from": "cuenta",
+      "to": "hook",
+      "variant": "default"
+    },
+    {
+      "id": "hook-alta",
+      "from": "hook",
+      "to": "alta",
+      "label": "POST /oauth/provision",
+      "variant": "security"
+    },
+    {
+      "id": "alta-o04",
+      "from": "alta",
+      "to": "o04",
+      "label": "usuario válido",
+      "variant": "default"
+    },
+    {
+      "id": "o04-muse",
+      "from": "o04",
+      "to": "muse",
+      "label": "«Enviar a Muse»",
+      "variant": "emphasis"
+    },
+    {
+      "id": "o04-pat",
+      "from": "o04",
+      "to": "pat",
+      "label": "token personal",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "pat-conectado",
+      "from": "pat",
+      "to": "conectado",
+      "label": "URL + header en Claude/Cursor",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "muse-consent",
+      "from": "muse",
+      "to": "consent",
+      "label": "OAuth con la cuenta Google",
+      "variant": "security"
+    },
+    {
+      "id": "consent-conectado",
+      "from": "consent",
+      "to": "conectado",
+      "label": "primera llamada",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ya en producción (5-dic)",
+      "items": [
+        "G0: branding visible en mcp.agenticvibes.cloud",
+        "G1: consentimiento en español con Permitir / Cancelar",
+        "DCR acepta loopback: Claude Code conectado"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Reglas del plan",
+      "items": [
+        "El gateway nunca auto-crea cuentas: el alta llega de la app",
+        "El token se muestra una sola vez y nunca viaja por el chat de Muse",
+        "«Conectado» solo después de una llamada real al MCP"
+      ]
+    }
+  ]
+}

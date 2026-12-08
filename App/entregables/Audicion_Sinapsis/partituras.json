@@ -1,0 +1,248 @@
+[
+  {
+    "tema": "el juego de las tres campanadas",
+    "enfoque": "creatividad",
+    "hora_local_audiencia": 9,
+    "franja": "mañana",
+    "dupla": [
+      "regina",
+      "antonio"
+    ],
+    "criterio": [
+      {
+        "voz": "Regina",
+        "perfil": "Cercana y ágil; bienvenida, dudas y acompañamiento.",
+        "afinidad_tema": false,
+        "afinidad_horario": true
+      },
+      {
+        "voz": "Antonio",
+        "perfil": "Suave y pausado; reflexión y escucha.",
+        "afinidad_tema": false,
+        "afinidad_horario": false
+      }
+    ],
+    "apertura": [
+      "Hola, soy Regina. Hoy hablamos de el juego de las tres campanadas.",
+      "Y yo soy Antonio. Vamos a verlo con un ejemplo."
+    ],
+    "turnos": [
+      {
+        "texto": "Cierra los ojos. Estás en un mercado. Suena una campana. ¿Dónde buscarías el siguiente punto del juego?",
+        "intencion": "retar",
+        "sentimiento": "anticipación cómplice",
+        "intensidad": 3,
+        "pausa": 0.17,
+        "ajustes": {
+          "stability": 0.458,
+          "speed": 1.022,
+          "style": 0.068,
+          "similarity_boost": 0.75
+        }
+      },
+      {
+        "texto": "En la iglesia, obvio. Aunque… mi abuela no vendía flores en la iglesia. Las vendía junto al señor de los helados.",
+        "intencion": "dudar",
+        "sentimiento": "incertidumbre que da paso al recuerdo",
+        "intensidad": 3,
+        "pausa": 0.34,
+        "ajustes": {
+          "stability": 0.525,
+          "speed": 0.97,
+          "style": 0.038,
+          "similarity_boost": 0.75
+        }
+      },
+      {
+        "texto": "Te doy otra pista. Esa campana no está quieta. Cada tarde da la vuelta a la manzana.",
+        "intencion": "retar",
+        "sentimiento": "picardía contenida",
+        "intensidad": 4,
+        "pausa": 0.16,
+        "ajustes": {
+          "stability": 0.43,
+          "speed": 1.03,
+          "style": 0.09,
+          "similarity_boost": 0.75
+        }
+      },
+      {
+        "texto": "¡El carrito! Ya entendí. Yo estaba buscando un edificio, y la pista era alguien que pasaba. Ahí sí conecté dos puntos.",
+        "intencion": "descubrir",
+        "sentimiento": "alegría del hallazgo",
+        "intensidad": 5,
+        "pausa": 0.17,
+        "ajustes": {
+          "stability": 0.328,
+          "speed": 1.05,
+          "style": 0.188,
+          "similarity_boost": 0.75
+        }
+      }
+    ]
+  },
+  {
+    "tema": "por qué guardar no siempre es respaldar",
+    "enfoque": "tecnologia",
+    "hora_local_audiencia": 16,
+    "franja": "tarde",
+    "dupla": [
+      "chris",
+      "jorge"
+    ],
+    "criterio": [
+      {
+        "voz": "Chris",
+        "perfil": "Conversacional y directo; tecnología y ejemplos concretos.",
+        "afinidad_tema": true,
+        "afinidad_horario": true
+      },
+      {
+        "voz": "Jorge",
+        "perfil": "Grave y pausado; explicación y aprendizaje guiado.",
+        "afinidad_tema": true,
+        "afinidad_horario": true
+      }
+    ],
+    "apertura": [
+      "Hola, soy Chris. Hoy hablamos de por qué guardar no siempre es respaldar.",
+      "Y yo soy Jorge. Vamos a verlo con un ejemplo."
+    ],
+    "turnos": [
+      {
+        "texto": "Acabo de borrar una foto del celular. Abrí la computadora para recuperarla y tampoco está. ¿No se suponía que tenía dos copias?",
+        "intencion": "preguntar",
+        "sentimiento": "desconcierto",
+        "intensidad": 4,
+        "pausa": 0.28,
+        "ajustes": {
+          "stability": 0.46,
+          "speed": 1.01,
+          "style": 0.06,
+          "similarity_boost": 0.75
+        }
+      },
+      {
+        "texto": "Puede que tuvieras dos pantallas mirando la misma carpeta. Si el borrado se sincroniza, desaparece en las dos. Antes de tocar otra cosa, revisa la papelera.",
+        "intencion": "explicar",
+        "sentimiento": "calma práctica, sin regaño",
+        "intensidad": 4,
+        "pausa": 0.26,
+        "ajustes": {
+          "stability": 0.59,
+          "speed": 0.98,
+          "style": 0.02,
+          "similarity_boost": 0.75
+        }
+      },
+      {
+        "texto": "Aquí está. Uf. Entonces mi prueba no es si veo la foto en dos aparatos. Es si puedo traerla de vuelta.",
+        "intencion": "resolver",
+        "sentimiento": "alivio",
+        "intensidad": 3,
+        "pausa": 0.26,
+        "ajustes": {
+          "stability": 0.532,
+          "speed": 0.992,
+          "style": 0.03,
+          "similarity_boost": 0.75
+        }
+      },
+      {
+        "texto": "Exacto. Prueba con una foto sin importancia: guarda una copia independiente y comprueba que puedes restaurarla. Esa pequeña prueba vale más que el iconito de una palomita.",
+        "intencion": "explicar",
+        "sentimiento": "confianza serena",
+        "intensidad": 3,
+        "pausa": 0.24,
+        "ajustes": {
+          "stability": 0.578,
+          "speed": 0.985,
+          "style": 0.015,
+          "similarity_boost": 0.75
+        }
+      }
+    ]
+  },
+  {
+    "tema": "qué hacer con una tarde que salió al revés",
+    "enfoque": "reflexion",
+    "hora_local_audiencia": 21,
+    "franja": "noche",
+    "dupla": [
+      "lucia",
+      "antonio"
+    ],
+    "criterio": [
+      {
+        "voz": "Lucía",
+        "perfil": "Conversacional y expresiva; preguntas y descubrimiento.",
+        "afinidad_tema": false,
+        "afinidad_horario": false
+      },
+      {
+        "voz": "Antonio",
+        "perfil": "Suave y pausado; reflexión y escucha.",
+        "afinidad_tema": true,
+        "afinidad_horario": true
+      }
+    ],
+    "apertura": [
+      "Hola, soy Lucía. Hoy hablamos de qué hacer con una tarde que salió al revés.",
+      "Y yo soy Antonio. Vamos a verlo con un ejemplo."
+    ],
+    "turnos": [
+      {
+        "texto": "Hoy taché una sola cosa de mi lista. Una. Y mira que no paré en toda la tarde. Me da coraje abrir el cuaderno.",
+        "intencion": "desahogarse",
+        "sentimiento": "frustración contenida",
+        "intensidad": 4,
+        "pausa": 0.55,
+        "ajustes": {
+          "stability": 0.43,
+          "speed": 1.01,
+          "style": 0.12,
+          "similarity_boost": 0.75
+        }
+      },
+      {
+        "texto": "Te escucho. No te voy a decir que veas el lado bueno. ¿Qué pasó justo antes de que dejaras el cuaderno?",
+        "intencion": "acompanar",
+        "sentimiento": "empatía sin consuelo automático",
+        "intensidad": 4,
+        "pausa": 0.42,
+        "ajustes": {
+          "stability": 0.6,
+          "speed": 0.94,
+          "style": 0.03,
+          "similarity_boost": 0.75
+        }
+      },
+      {
+        "texto": "Me llamó mi hermana. Necesitaba que la acompañara. Eso no estaba en mi lista. Y tampoco quiero llamarlo tiempo perdido.",
+        "intencion": "resolver",
+        "sentimiento": "firmeza, no tristeza",
+        "intensidad": 3,
+        "pausa": 0.26,
+        "ajustes": {
+          "stability": 0.532,
+          "speed": 0.992,
+          "style": 0.03,
+          "similarity_boost": 0.75
+        }
+      },
+      {
+        "texto": "Entonces no lo llames así. Puedes dejar la lista como está. Si quieres guardar algo de hoy, que sea esa llamada. Lo demás puede esperar a mañana.",
+        "intencion": "acompanar",
+        "sentimiento": "aceptación y cercanía",
+        "intensidad": 3,
+        "pausa": 0.36,
+        "ajustes": {
+          "stability": 0.585,
+          "speed": 0.955,
+          "style": 0.022,
+          "similarity_boost": 0.75
+        }
+      }
+    ]
+  }
+]

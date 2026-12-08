@@ -1,0 +1,225 @@
+<!DOCTYPE html><html class="dark" lang="es-MX"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AgenticOS — Iniciar sesión</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#070B0B",
+            "on-secondary": "#070B0B",
+            "on-tertiary-fixed-variant": "#0E3B2A",
+            "on-background": "#F5F7F4",
+            "on-primary-fixed-variant": "#0E3B2A",
+            "on-surface-variant": "#8E9C98",
+            "inverse-on-surface": "#070B0B",
+            "secondary-fixed": "#C3F7E6",
+            "inverse-primary": "#0B7A4B",
+            "primary-container": "#2EF59B",
+            "on-surface": "#F5F7F4",
+            "surface-container": "#111817",
+            "outline": "#25302E",
+            "surface-container-lowest": "#070B0B",
+            "surface-container-highest": "#25302E",
+            "on-error-container": "#FF8B8B",
+            "error-container": "#3A1414",
+            "tertiary-container": "#0E3B2A",
+            "inverse-surface": "#F5F7F4",
+            "on-tertiary-fixed": "#070B0B",
+            "surface-bright": "#25302E",
+            "error": "#FF8B8B",
+            "on-primary": "#070B0B",
+            "primary": "#2EF59B",
+            "on-primary-container": "#070B0B",
+            "on-primary-fixed": "#070B0B",
+            "on-tertiary-container": "#82E596",
+            "on-error": "#070B0B",
+            "surface-container-low": "#111817",
+            "primary-fixed-dim": "#2EF59B",
+            "secondary-fixed-dim": "#C3F7E6",
+            "on-secondary-fixed-variant": "#0E3B2A",
+            "tertiary": "#82E596",
+            "secondary": "#C3F7E6",
+            "tertiary-fixed-dim": "#82E596",
+            "on-tertiary": "#070B0B",
+            "on-secondary-container": "#C3F7E6",
+            "tertiary-fixed": "#82E596",
+            "background": "#070B0B",
+            "primary-fixed": "#82E596",
+            "outline-variant": "#25302E",
+            "surface-variant": "#25302E",
+            "surface": "#070B0B",
+            "on-secondary-fixed": "#070B0B",
+            "surface-container-high": "#17211E",
+            "surface-tint": "#2EF59B",
+            "secondary-container": "#0E3B2A"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "8px",
+            "space-xl": "32px",
+            "space-xs": "4px",
+            "space-md": "16px",
+            "margin": "32px",
+            "space-xxl": "48px",
+            "gutter": "24px",
+            "space-lg": "24px"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "display": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "caption": ["Inter"],
+            "headline-mobile": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display": ["48px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "body-md": ["16px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "1.12", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "caption": ["12px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "headline-mobile": ["28px", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-md": ["28px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["16px", { "lineHeight": "1.25", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .grid-pattern {
+      background-image: linear-gradient(to right, rgba(59, 74, 63, 0.2) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(59, 74, 63, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col items-center justify-start py-6 px-4">
+<main class="w-full max-w-[390px] flex flex-col items-center gap-6">
+<div class="w-full flex justify-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-secondary-fixed font-caption text-caption">
+        Datos de ejemplo
+      </span>
+</div>
+<header class="flex flex-col items-center gap-2 text-center">
+<div class="flex items-center gap-2.5">
+<svg aria-hidden="true" height="36" viewBox="0 0 120 120" width="36">
+<rect fill="#111817" height="114" rx="32" stroke="#2EF59B" stroke-opacity=".4" stroke-width="3" width="114" x="3" y="3"></rect>
+<circle cx="47" cy="60" fill="none" r="21" stroke="#2EF59B" stroke-width="9"></circle>
+<path d="M68 60H84" stroke="#2EF59B" stroke-linecap="round" stroke-width="5"></path>
+<circle cx="91" cy="60" fill="#C3F7E6" r="9"></circle>
+</svg>
+<span class="font-headline-md text-headline-md tracking-tight text-on-surface">
+          Agentic<span class="text-primary-container">OS</span>
+</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant uppercase tracking-widest">
+        BY SOFTVIBES
+      </p>
+</header>
+<section class="text-center space-y-2 px-2">
+<h1 class="font-headline-mobile text-headline-mobile text-on-surface">
+        Menos Multitasking, <span class="text-primary-container">más Flow.</span>
+</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Tu espacio privado para convertir tu conocimiento en flujos de trabajo con IA.
+      </p>
+</section>
+<section class="w-full rounded-xl bg-surface-container-low border border-outline-variant grid-pattern py-5 px-4 flex items-center justify-center">
+<svg aria-hidden="true" class="w-56 h-14 text-primary-container" fill="none" viewBox="0 0 240 64">
+<circle cx="36" cy="32" r="12" stroke="currentColor" stroke-width="2"></circle>
+<circle cx="36" cy="32" fill="currentColor" r="4"></circle>
+<line stroke="currentColor" stroke-linecap="round" stroke-width="2" x1="48" x2="108" y1="32" y2="32"></line>
+<circle cx="120" cy="32" r="12" stroke="currentColor" stroke-width="2"></circle>
+<circle cx="120" cy="32" fill="currentColor" r="4"></circle>
+<line stroke="currentColor" stroke-linecap="round" stroke-width="2" x1="132" x2="192" y1="32" y2="32"></line>
+<circle cx="204" cy="32" r="12" stroke="currentColor" stroke-width="2"></circle>
+<circle cx="204" cy="32" fill="currentColor" r="4"></circle>
+</svg>
+</section>
+<section class="w-full bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+<div class="space-y-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+          Entra a AgenticOS
+        </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Solo pedimos tu nombre, correo y foto de Google.
+        </p>
+</div>
+<button class="w-full h-12 rounded-xl bg-inverse-surface text-surface-container-lowest font-label-lg text-label-lg flex items-center justify-center gap-3 hover:opacity-95 active:scale-95 transition-all duration-200" id="google-signin-btn" type="button">
+<svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span>Continuar con Google</span>
+</button>
+<div class="text-center">
+<button class="font-label-md text-label-md text-secondary hover:text-primary-container transition-colors py-1 min-h-[44px] inline-flex items-center justify-center" id="how-it-works-btn" type="button">
+          ¿Cómo funciona el registro?
+        </button>
+</div>
+<div class="hidden rounded-lg bg-surface-container-low border border-outline-variant p-3 font-body-sm text-body-sm text-on-surface-variant" id="how-it-works-panel">
+        Usamos autenticación OAuth de Google para crear tu espacio privado al instante sin contraseñas adicionales.
+      </div>
+</section>
+<footer class="text-center px-4">
+<p class="font-caption text-caption text-on-surface-variant">
+        Al continuar aceptas nuestro
+        <a class="text-on-surface underline underline-offset-2 hover:text-primary-container" href="#">Aviso de privacidad</a>
+        y
+        <a class="text-on-surface underline underline-offset-2 hover:text-primary-container" href="#">Términos</a>.
+      </p>
+</footer>
+
+</main>
+<script>
+    const howItWorksBtn = document.getElementById('how-it-works-btn');
+    const howItWorksPanel = document.getElementById('how-it-works-panel');
+    const retryBtn = document.getElementById('retry-btn');
+
+    howItWorksBtn.addEventListener('click', () => {
+      howItWorksPanel.classList.toggle('hidden');
+    });
+
+    retryBtn.addEventListener('click', () => {
+      retryBtn.textContent = 'Conectando...';
+      setTimeout(() => {
+        retryBtn.textContent = 'Reintentar';
+      }, 1200);
+    });
+  </script>
+
+
+</body></html>

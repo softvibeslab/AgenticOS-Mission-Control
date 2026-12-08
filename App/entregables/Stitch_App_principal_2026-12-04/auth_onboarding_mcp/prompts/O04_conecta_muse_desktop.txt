@@ -1,0 +1,7 @@
+Screen O04 "Conecta tu Muse con AgenticOS" — DESKTOP 1440, onboarding layout, stepper at step 4 active ("1 Cuenta ✓ · 2 Permisos ✓ · 3 Perfil ✓ · 4 Conecta tu Muse · 5 Primera prueba").
+Headline "Conecta tu Muse a tu AgenticOS" subtitle "Tu asistente de IA (Muse) leerá solo TU contexto y tu ruta. Puedes revocar el acceso cuando quieras."
+Two option cards side by side:
+LEFT card (badge "Recomendado"): "Conexión automática (OAuth)". Steps: 1 "Toca Conectar en Muse", 2 "Inicia sesión con Google y autoriza", 3 "Listo". Primary button "Abrir Muse y conectar" (deeplink icon). Secondary "Copiar URL del servidor" showing field with monospace JetBrains Mono "https://mcp.agenticvibes.cloud/oauth/mcp" and copy icon.
+RIGHT card: "Conexión con token personal" for assistants that only accept URL + token. Token field masked "agos_pat_••••••••••••3f9a" with buttons "Mostrar" and "Copiar"; warning row with #F5C76B icon "Se muestra completo solo una vez. Trátalo como una contraseña."; meta "Creado hoy · Vence en 90 días · Alcance: mcp:use (solo tu cuenta)"; button "Enviar a Muse" (secondary, outlined green) and text link "Generar uno nuevo".
+Below: collapsible "Configuración manual (JSON)" showing code block JetBrains Mono: {"mcpServers":{"agenticos":{"url":"https://mcp.agenticvibes.cloud/oauth/mcp"}}} with copy button.
+Status strip at bottom: "Estado: Autorizado, sin primera llamada" (amber dot + icon) and helper "Pídele a tu Muse: «Dame mi contexto de AgenticOS» para confirmar la conexión." Buttons: "Comprobar conexión" (primary) and "Lo hago después" (text).

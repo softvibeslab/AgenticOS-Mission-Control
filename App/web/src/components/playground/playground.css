@@ -1,0 +1,33 @@
+.workflow-canvas {
+  --xy-background-color: var(--color-negro);
+  --xy-edge-stroke: var(--color-acero-fuerte);
+  --xy-edge-stroke-selected: var(--color-verde);
+  --xy-connectionline-stroke: var(--color-verde);
+  --xy-controls-button-background-color: var(--color-grafito);
+  --xy-controls-button-background-color-hover: var(--color-acero);
+  --xy-controls-button-color: var(--color-blanco);
+  --xy-controls-button-border-color: var(--color-acero);
+  --xy-attribution-background-color: var(--color-grafito);
+  --xy-minimap-background-color: var(--color-grafito);
+}
+.workflow-canvas .react-flow__handle {
+  width: 12px;
+  height: 12px;
+  background: var(--color-verde);
+  border: 3px solid var(--color-grafito);
+}
+.workflow-canvas .react-flow__controls-button { width: 36px; height: 36px; }
+.workflow-canvas .react-flow__edge-path { stroke-width: 1.75; }
+.workflow-canvas .react-flow__attribution { color: var(--color-niebla); font-size: 10px; }
+.workflow-canvas .react-flow__attribution a { color: inherit; }
+.workflow-field {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-acero-fuerte);
+  border-radius: 10px;
+  background: var(--color-negro);
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--color-blanco);
+}
+.workflow-field::placeholder { color: var(--color-niebla); }

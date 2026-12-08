@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgenticOS · Operación · Clientes OAuth del MCP</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#070B0B",
+            "surface-dim": "#070B0B",
+            "on-primary-fixed-variant": "#0E3B2A",
+            "error": "#FF8B8B",
+            "on-primary-container": "#070B0B",
+            "on-surface": "#F5F7F4",
+            "secondary-container": "#0E3B2A",
+            "tertiary": "#82E596",
+            "primary-fixed-dim": "#2EF59B",
+            "on-tertiary": "#070B0B",
+            "on-secondary": "#070B0B",
+            "primary-fixed": "#82E596",
+            "surface-tint": "#2EF59B",
+            "secondary-fixed": "#C3F7E6",
+            "on-primary": "#070B0B",
+            "on-surface-variant": "#8E9C98",
+            "outline-variant": "#25302E",
+            "surface-container-highest": "#25302E",
+            "tertiary-container": "#0E3B2A",
+            "on-background": "#F5F7F4",
+            "surface-bright": "#25302E",
+            "surface-variant": "#25302E",
+            "surface-container-high": "#17211E",
+            "primary": "#2EF59B",
+            "tertiary-fixed-dim": "#82E596",
+            "surface-container-lowest": "#070B0B",
+            "surface": "#070B0B",
+            "on-error": "#070B0B",
+            "outline": "#25302E",
+            "on-tertiary-fixed-variant": "#0E3B2A",
+            "on-tertiary-container": "#82E596",
+            "inverse-primary": "#0B7A4B",
+            "on-primary-fixed": "#070B0B",
+            "on-error-container": "#FF8B8B",
+            "tertiary-fixed": "#82E596",
+            "surface-container-low": "#111817",
+            "secondary": "#C3F7E6",
+            "primary-container": "#2EF59B",
+            "secondary-fixed-dim": "#C3F7E6",
+            "on-secondary-fixed-variant": "#0E3B2A",
+            "background": "#070B0B",
+            "inverse-surface": "#F5F7F4",
+            "on-secondary-container": "#C3F7E6",
+            "inverse-on-surface": "#070B0B",
+            "error-container": "#3A1414",
+            "on-tertiary-fixed": "#070B0B",
+            "surface-container": "#111817"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "4px",
+            "gutter": "24px",
+            "space-xl": "32px",
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-xxl": "48px",
+            "margin": "32px",
+            "space-sm": "8px"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "headline-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "caption": ["Inter"],
+            "display": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["16px", { "lineHeight": "1.25", "fontWeight": "600" }],
+            "headline-mobile": ["28px", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-lg": ["36px", { "lineHeight": "1.12", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "caption": ["12px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "display": ["48px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 20;
+    }
+    .font-tight {
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #25302E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #25302E;
+    }
+  </style>
+<style>@media (min-width:768px){body{background-image:linear-gradient(#25302E,#25302E);background-size:1px 100%;background-position:239px 0;background-repeat:no-repeat}}</style></head>
+<body class="bg-surface-container-lowest text-on-surface font-body-sm text-body-sm antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<div class="min-h-screen flex">
+<!-- Left Sidebar (240px fixed) -->
+<aside class="fixed left-0 top-0 bottom-0 w-60 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-4 z-30">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1 pb-6">
+<svg aria-label="AgenticOS isotipo Nodo" class="shrink-0" height="36" viewbox="0 0 120 120" width="36">
+<rect fill="#111817" height="114" rx="32" stroke="#2EF59B" stroke-opacity=".4" stroke-width="3" width="114" x="3" y="3"></rect>
+<circle cx="47" cy="60" fill="none" r="21" stroke="#2EF59B" stroke-width="9"></circle>
+<path d="M68 60H84" stroke="#2EF59B" stroke-linecap="round" stroke-width="5"></path>
+<circle cx="91" cy="60" fill="#C3F7E6" r="9"></circle>
+</svg>
+<div class="flex flex-col leading-none">
+<div class="font-tight font-extrabold text-headline-sm tracking-[-0.035em] text-on-surface">
+              Agentic<span class="text-primary-container">OS</span>
+</div>
+<span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.32em] text-on-surface-variant">BY SOFTVIBES</span>
+</div>
+</div>
+<!-- Section Label -->
+<div class="px-3 pb-2">
+<span class="font-caption text-caption uppercase tracking-wider text-outline">Operación</span>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Navegación de operación" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Resumen</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Participantes</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-secondary-container text-on-surface transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px] text-primary-container">vpn_key</span>
+<span>Clientes OAuth</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">token</span>
+<span>Tokens</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Auditoría</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Configuración</span>
+</a>
+</nav>
+</div>
+<!-- Footer Operator Info -->
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-surface-container">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-secondary-fixed flex items-center justify-center font-label-md text-label-md shrink-0">
+            OP
+          </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Operador MCP</p>
+<p class="font-caption text-caption text-on-surface-variant truncate">mcp.agenticvibes.cloud</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 ml-60 flex flex-col min-w-0">
+<!-- Top Header -->
+<header class="sticky top-0 z-20 h-[72px] bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant px-8 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<h1 class="font-tight font-extrabold text-headline-sm text-on-surface tracking-[-0.02em]">
+            Operación · Clientes OAuth del MCP
+          </h1>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary-fixed font-caption text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            Operador
+          </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-caption text-caption">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">shield_lock</span>
+            Acceso restringido
+          </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-caption text-caption">
+            Datos de ejemplo
+          </span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-6 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- 1. KPI Row (4 compact cards) -->
+<section aria-label="Indicadores de clientes OAuth" class="grid grid-cols-4 gap-4">
+<div class="bg-surface-container border border-outline-variant rounded-[24px] p-5 flex items-center justify-between">
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Cuentas con acceso</p>
+<p class="mt-1 font-tight font-extrabold text-headline-md text-on-surface">128</p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-[24px] p-5 flex items-center justify-between">
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Clientes OAuth activos</p>
+<p class="mt-1 font-tight font-extrabold text-headline-md text-on-surface">141</p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-[24px] p-5 flex items-center justify-between">
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Sin primera llamada</p>
+<p class="mt-1 font-tight font-extrabold text-headline-md text-[#F5C76B]">17</p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-[#F5C76B]/10 border border-[#F5C76B]/30 flex items-center justify-center text-[#F5C76B]">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-[24px] p-5 flex items-center justify-between">
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Revocados (30 días)</p>
+<p class="mt-1 font-tight font-extrabold text-headline-md text-on-surface">6</p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</div>
+</div>
+</section>
+<!-- 2. Filters Bar -->
+<section aria-label="Filtros de búsqueda" class="bg-surface-container border border-outline-variant rounded-[24px] p-4 flex flex-wrap items-center gap-3">
+<div class="relative flex-1 min-w-[260px]">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:border-primary-container focus:ring-0 transition-colors" id="searchInput" placeholder="Buscar por correo, cliente o client_id" type="text"/>
+</div>
+<select class="h-10 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary-container focus:ring-0" id="statusFilter">
+<option value="all">Estado: Todos</option>
+<option value="Activo">Activo</option>
+<option value="Sin primera llamada">Sin primera llamada</option>
+<option value="Suspendido">Suspendido</option>
+<option value="Revocado">Revocado</option>
+</select>
+<select class="h-10 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary-container focus:ring-0" id="typeFilter">
+<option value="all">Tipo: Todos</option>
+<option value="OAuth DCR">OAuth DCR</option>
+<option value="Token personal">Token personal</option>
+</select>
+<select class="h-10 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary-container focus:ring-0">
+<option>Taller: Todos</option>
+<option>Cohorte CDMX · Mar 2025</option>
+<option>Cohorte GDL · Feb 2025</option>
+<option>Acceso directo</option>
+</select>
+<select class="h-10 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm focus:border-primary-container focus:ring-0">
+<option>Últimos 30 días</option>
+<option>Últimos 7 días</option>
+<option>Últimos 90 días</option>
+</select>
+<button class="h-10 px-4 rounded-xl bg-primary-container text-on-primary-fixed font-label-md text-label-md inline-flex items-center gap-2 hover:bg-tertiary-container transition-colors cursor-pointer" id="exportCsvBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Exportar CSV</span>
+</button>
+</section>
+<!-- 3. Main Split Layout (Table on left, Detail Panel on right) -->
+<section class="grid grid-cols-12 gap-6 items-start">
+<!-- Left: OAuth Clients Table (8 cols) -->
+<div class="col-span-8 bg-surface-container border border-outline-variant rounded-[24px] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low/60">
+<th class="py-3.5 px-4 font-caption text-caption text-on-surface-variant">Cuenta</th>
+<th class="py-3.5 px-3 font-caption text-caption text-on-surface-variant">Cliente</th>
+<th class="py-3.5 px-3 font-caption text-caption text-on-surface-variant">client_id</th>
+<th class="py-3.5 px-3 font-caption text-caption text-on-surface-variant">Tipo</th>
+<th class="py-3.5 px-3 font-caption text-caption text-on-surface-variant">Redirect URI / Origen</th>
+<th class="py-3.5 px-3 font-caption text-caption text-on-surface-variant">Creado</th>
+<th class="py-3.5 px-3 font-caption text-caption text-on-surface-variant">Último uso</th>
+<th class="py-3.5 px-3 font-caption text-caption text-on-surface-variant">Estado</th>
+<th class="py-3.5 px-4 font-caption text-caption text-on-surface-variant text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60" id="clientsTableBody">
+<!-- Row 1 (Selected) -->
+<tr class="client-row bg-secondary-container/35 hover:bg-surface-container-high/70 transition-colors cursor-pointer" data-row-id="0" data-status="Activo" data-type="OAuth DCR">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-secondary-fixed flex items-center justify-center font-caption text-caption shrink-0">AL</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[140px]">ana.lopez@gmail.com</span>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-md text-label-md text-on-surface whitespace-nowrap">Muse (WhatsApp)</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-on-surface-variant whitespace-nowrap">c_8f2a…91d</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">OAuth DCR</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant truncate max-w-[130px]">muse.agenticvibes.cloud/cb</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">12 mar</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface whitespace-nowrap">Hace 14 min</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary-fixed font-caption text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                        Activo
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-label="Más acciones" class="p-1 rounded-lg hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="client-row hover:bg-surface-container-high/60 transition-colors cursor-pointer" data-row-id="1" data-status="Sin primera llamada" data-type="OAuth DCR">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-caption text-caption shrink-0">CM</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[140px]">carlos.mendez@outlook.com</span>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-md text-label-md text-on-surface whitespace-nowrap">Claude Desktop</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-on-surface-variant whitespace-nowrap">c_4b91…e02</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">OAuth DCR</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant truncate max-w-[130px]">http://127.0.0.1:5412/cb</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">14 mar</td>
+<td class="py-3.5 px-3 font-caption text-caption text-outline whitespace-nowrap">—</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F5C76B]/15 text-[#F5C76B] font-caption text-caption">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                        Sin primera llamada
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-label="Más acciones" class="p-1 rounded-lg hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="client-row hover:bg-surface-container-high/60 transition-colors cursor-pointer" data-row-id="2" data-status="Activo" data-type="OAuth DCR">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-caption text-caption shrink-0">SR</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[140px]">sofia.ruiz@softvibes.mx</span>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-md text-label-md text-on-surface whitespace-nowrap">Cursor IDE</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-on-surface-variant whitespace-nowrap">c_1d77…44a</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">OAuth DCR</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant truncate max-w-[130px]">cursor://anysphere.cursor/cb</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">09 mar</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface whitespace-nowrap">Hace 2 h</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary-fixed font-caption text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                        Activo
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-label="Más acciones" class="p-1 rounded-lg hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="client-row hover:bg-surface-container-high/60 transition-colors cursor-pointer" data-row-id="3" data-status="Suspendido" data-type="Token personal">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-caption text-caption shrink-0">DG</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[140px]">diego.garza@gmail.com</span>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-md text-label-md text-on-surface whitespace-nowrap">n8n Workflow</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-on-surface-variant whitespace-nowrap">t_9a03…71c</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">Token personal</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant truncate max-w-[130px]">n8n.internal.mx/webhook</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">02 mar</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">Hace 6 d</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-caption text-caption">
+<span class="material-symbols-outlined text-[13px]">pause_circle</span>
+                        Suspendido
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-label="Más acciones" class="p-1 rounded-lg hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="client-row hover:bg-surface-container-high/60 transition-colors cursor-pointer" data-row-id="4" data-status="Revocado" data-type="OAuth DCR">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-caption text-caption shrink-0">LT</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[140px]">lucia.torres@yahoo.com</span>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-md text-label-md text-on-surface whitespace-nowrap">ChatGPT Connector</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-on-surface-variant whitespace-nowrap">c_6e12…08f</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">OAuth DCR</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant truncate max-w-[130px]">chatgpt.com/aip/cb</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">25 feb</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">Hace 11 d</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FF8B8B]/15 text-[#FF8B8B] font-caption text-caption">
+<span class="material-symbols-outlined text-[13px]">cancel</span>
+                        Revocado
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-label="Más acciones" class="p-1 rounded-lg hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="client-row hover:bg-surface-container-high/60 transition-colors cursor-pointer" data-row-id="5" data-status="Activo" data-type="OAuth DCR">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-caption text-caption shrink-0">JV</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate max-w-[140px]">javier.vega@empresa.mx</span>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-md text-label-md text-on-surface whitespace-nowrap">VS Code MCP</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-on-surface-variant whitespace-nowrap">c_2c88…51b</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">OAuth DCR</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant truncate max-w-[130px]">vscode://agenticos.mcp/cb</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface-variant whitespace-nowrap">05 mar</td>
+<td class="py-3.5 px-3 font-caption text-caption text-on-surface whitespace-nowrap">Hace 38 min</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary-fixed font-caption text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                        Activo
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-label="Más acciones" class="p-1 rounded-lg hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right: Detail Panel (4 cols) -->
+<aside aria-label="Detalle del cliente OAuth" class="col-span-4 bg-surface-container border border-outline-variant rounded-[24px] p-6 space-y-5">
+<!-- Selected Header -->
+<div class="flex items-start justify-between gap-3 pb-4 border-b border-outline-variant">
+<div class="min-w-0">
+<p class="font-caption text-caption text-on-surface-variant">Cliente seleccionado</p>
+<h2 class="mt-1 font-tight font-bold text-headline-sm text-on-surface truncate" id="detailTitle">
+                  ana.lopez@gmail.com · Muse (WhatsApp)
+                </h2>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-secondary-fixed font-caption text-caption shrink-0" id="detailStatusBadge">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                Activo
+              </span>
+</div>
+<!-- Technical Metadata Fields -->
+<div class="space-y-3">
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-on-surface-variant">issuer</span>
+<span class="font-mono text-[12px] text-on-surface truncate">https://mcp.agenticvibes.cloud/oauth</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-on-surface-variant">subject</span>
+<span class="font-mono text-[12px] text-on-surface" id="detailSubject">usr_••••••••9a4f</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-on-surface-variant">scopes</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high font-mono text-[12px] text-secondary-fixed">mcp:use</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-on-surface-variant">grant</span>
+<span class="font-mono text-[12px] text-on-surface">authorization_code + PKCE S256</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-on-surface-variant">tokens activos</span>
+<span class="font-label-md text-label-md text-on-surface" id="detailTokens">1</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-caption text-caption text-on-surface-variant">último IP país</span>
+<span class="font-label-md text-label-md text-on-surface">MX</span>
+</div>
+</div>
+<!-- Timeline Audit Events -->
+<div class="pt-4 border-t border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface mb-3">Eventos de auditoría</h3>
+<ol class="space-y-3 relative before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-outline-variant">
+<li class="flex items-start gap-3 relative">
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container-high border border-primary-container mt-0.5 shrink-0"></span>
+<div class="flex-1 flex items-center justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface">Token renovado</span>
+<span class="font-caption text-caption text-on-surface-variant">Hace 14 min</span>
+</div>
+</li>
+<li class="flex items-start gap-3 relative">
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container-high border border-outline mt-0.5 shrink-0"></span>
+<div class="flex-1 flex items-center justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface">Primera llamada mi_contexto</span>
+<span class="font-caption text-caption text-on-surface-variant">12 mar · 18:42</span>
+</div>
+</li>
+<li class="flex items-start gap-3 relative">
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container-high border border-outline mt-0.5 shrink-0"></span>
+<div class="flex-1 flex items-center justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface">Autorizado</span>
+<span class="font-caption text-caption text-on-surface-variant">12 mar · 18:40</span>
+</div>
+</li>
+<li class="flex items-start gap-3 relative">
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container-high border border-outline mt-0.5 shrink-0"></span>
+<div class="flex-1 flex items-center justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface">Registrado vía DCR</span>
+<span class="font-caption text-caption text-on-surface-variant">12 mar · 18:39</span>
+</div>
+</li>
+</ol>
+</div>
+<!-- Action Buttons -->
+<div class="pt-4 border-t border-outline-variant space-y-2.5">
+<div class="grid grid-cols-2 gap-2.5">
+<button class="h-10 px-3 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors cursor-pointer" onclick="showActionFeedback('Cliente suspendido temporalmente.')" type="button">
+                  Suspender
+                </button>
+<button class="h-10 px-3 rounded-xl border border-[#FF8B8B]/60 bg-transparent text-[#FF8B8B] hover:bg-[#FF8B8B]/10 font-label-md text-label-md transition-colors cursor-pointer" onclick="showActionFeedback('Tokens revocados para este cliente.')" type="button">
+                  Revocar tokens
+                </button>
+</div>
+<button class="w-full h-10 px-3 rounded-xl bg-[#FF8B8B]/15 border border-[#FF8B8B]/40 text-[#FF8B8B] hover:bg-[#FF8B8B]/25 font-label-md text-label-md transition-colors cursor-pointer" onclick="showActionFeedback('Solicitud de eliminación requiere confirmación secundaria.')" type="button">
+                Eliminar cliente
+              </button>
+<p class="font-caption text-caption text-on-surface-variant text-center">
+                Eliminar un cliente invalida de inmediato sus credenciales y requiere confirmación.
+              </p>
+</div>
+<!-- Security Note -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0 mt-0.5">lock</span>
+<p class="font-caption text-caption text-on-surface-variant">
+                Los operadores no ven tokens en claro ni el contenido de la bóveda.
+              </p>
+</div>
+</aside>
+</section>
+</main>
+</div>
+</div>
+<!-- Subtle Toast Feedback -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface font-body-sm text-body-sm shadow-lg" id="toast">
+<span class="material-symbols-outlined text-[18px] text-primary-container">check_circle</span>
+<span id="toastMessage">Acción registrada</span>
+</div>
+<script>
+    const rowsData = [
+      { title: "ana.lopez@gmail.com · Muse (WhatsApp)", subject: "usr_••••••••9a4f", tokens: "1", status: "Activo" },
+      { title: "carlos.mendez@outlook.com · Claude Desktop", subject: "usr_••••••••3c12", tokens: "0", status: "Sin primera llamada" },
+      { title: "sofia.ruiz@softvibes.mx · Cursor IDE", subject: "usr_••••••••7b80", tokens: "2", status: "Activo" },
+      { title: "diego.garza@gmail.com · n8n Workflow", subject: "usr_••••••••5e21", tokens: "0", status: "Suspendido" },
+      { title: "lucia.torres@yahoo.com · ChatGPT Connector", subject: "usr_••••••••1f09", tokens: "0", status: "Revocado" },
+      { title: "javier.vega@empresa.mx · VS Code MCP", subject: "usr_••••••••6d34", tokens: "1", status: "Activo" }
+    ];
+
+    const tableRows = document.querySelectorAll('.client-row');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailSubject = document.getElementById('detailSubject');
+    const detailTokens = document.getElementById('detailTokens');
+    const detailStatusBadge = document.getElementById('detailStatusBadge');
+
+    tableRows.forEach(row => {
+      row.addEventListener('click', () => {
+        tableRows.forEach(r => r.classList.remove('bg-secondary-container/35'));
+        row.classList.add('bg-secondary-container/35');
+        const idx = Number(row.dataset.rowId);
+        const data = rowsData[idx];
+        if (!data) return;
+        detailTitle.textContent = data.title;
+        detailSubject.textContent = data.subject;
+        detailTokens.textContent = data.tokens;
+        detailStatusBadge.textContent = data.status;
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const typeFilter = document.getElementById('typeFilter');
+
+    function filterTable() {
+      const q = searchInput.value.toLowerCase().trim();
+      const st = statusFilter.value;
+      const tp = typeFilter.value;
+
+      tableRows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowStatus = row.dataset.status;
+        const rowType = row.dataset.type;
+        const matchQuery = !q || text.includes(q);
+        const matchStatus = st === 'all' || rowStatus === st;
+        const matchType = tp === 'all' || rowType === tp;
+        row.style.display = (matchQuery && matchStatus && matchType) ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterTable);
+    statusFilter.addEventListener('change', filterTable);
+    typeFilter.addEventListener('change', filterTable);
+
+    function showActionFeedback(msg) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      showActionFeedback('Exportando listado de clientes OAuth (CSV)…');
+    });
+  </script>
+</body></html>

@@ -1,0 +1,1583 @@
+{
+  "generado": "2026-12-05",
+  "version_catalogo": "1.0.0",
+  "niveles": {
+    "1": "Curioso",
+    "2": "Con contexto",
+    "3": "Autónomo",
+    "4": "Ecosistema"
+  },
+  "fichas": [
+    {
+      "id": "ac-n1-001",
+      "tipo": "activo",
+      "nombre": "Worksheet — ¿En qué nivel de IA estás?",
+      "nivel": 1,
+      "mundo": "aprendizaje",
+      "problema": "No sabes qué te falta para pasar de \"le pregunto a ChatGPT\" a que la IA trabaje sin ti.",
+      "resultado": "Tu nivel (provisional) en la escalera Curioso → Con contexto → Autónomo → Ecosistema, y la ficha exacta con la que subes.",
+      "tiempo_valor": "7 preguntas, 3 minutos",
+      "apps": [],
+      "requisitos": [],
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-cur-000",
+      "metricas_exito": [
+        "Puntaje 0-7 registrado",
+        "Primera ficha de tu nivel iniciada"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n1-curioso/ac-n1-001-worksheet-nivel-ia.md",
+      "cuerpo_md": "# Worksheet — ¿En qué nivel de IA estás?\n\nAutodiagnóstico **provisional** (rúbrica v2, puntaje 0–7). El nivel verificado lo da la evidencia de flujos reales — ver `niveles/NIVELES.md`.\n\n## Las 7 preguntas (1 punto por cada SÍ)\n\n1. ¿La IA que usas conoce tu negocio sin que se lo expliques cada vez? (ficha de contexto o memoria activa)\n2. ¿Tienes al menos una app conectada a tu IA (correo, calendario, sheets) que ella pueda leer?\n3. ¿Tu IA escribe o modifica algo por ti (borradores, tareas, documentos) al menos 3 veces por semana?\n4. ¿Existe algún flujo tuyo que corra SOLO (con horario o trigger), sin que tú lo dispares?\n5. ¿Ese flujo lleva ≥2 semanas corriendo y confías en su resultado sin revisarlo todo?\n6. ¿Tienes 2 o más agentes/flujos que se pasan trabajo entre sí (uno produce, otro publica/registra)?\n7. ¿Has replicado alguno de tus flujos para otra persona o cliente?\n\n## Tu resultado\n\n| Puntaje | Nivel | Tu siguiente ficha |\n|---|---|---|\n| 0–1 | **Curioso** | pl-n1-001 Resumen diario de correos |\n| 2–3 | **Con contexto** | wf-n2-001 Bandeja unificada |\n| 4–5 | **Autónomo** | wf-n3-001 Digest diario 7am |\n| 6–7 | **Ecosistema** | ec-n4-005 Fábrica white-label |\n\n## Regla de honestidad\n\nSi dudas entre sí y no, es **no**. Este worksheet alimenta tu diagnóstico en la app; inflarlo solo te recomienda fichas que te van a quedar grandes."
+    },
+    {
+      "id": "pl-n1-001",
+      "tipo": "plantilla",
+      "nombre": "Resumen diario de correos",
+      "nivel": 1,
+      "mundo": "comunicacion",
+      "problema": "Abres el correo 20 veces al día y aun así se te escapan cosas importantes.",
+      "resultado": "Un resumen de tu bandeja en 3 bloques — urgente, responde hoy, puede esperar — en menos de 2 minutos.",
+      "tiempo_valor": "10 min de setup → ahorra ~30 min/día",
+      "apps": [
+        "gmail"
+      ],
+      "herramientas": [
+        "GMAIL_FETCH_EMAILS"
+      ],
+      "requisitos": [
+        "Cuenta de Gmail conectada en tu Muse (vía Composio) — o pegar correos a mano"
+      ],
+      "alternativa_sin_conexion": "Copia los remitentes y asuntos de tus últimos 15 correos y pégalos donde dice [CORREOS]; el prompt genera el mismo resumen.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-cur-001",
+      "siguiente": "wf-n2-002",
+      "metricas_exito": [
+        "Recibiste un resumen con los 3 bloques y al menos 1 acción concreta",
+        "Lo usaste 3 días seguidos"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "validado_en_vivo": "2026-12-05",
+      "_archivo": "fichas/n1-curioso/pl-n1-001-resumen-diario-correos.md",
+      "cuerpo_md": "# Resumen diario de correos\n\n**El caso insignia de AgenticOS**: tu primera delegación real. No automatizas nada todavía — le pides a tu asistente que lea por ti.\n\n## Pasos\n\n1. Abre tu Muse (o Claude/ChatGPT si aún no tienes Muse).\n2. Si tienes Gmail conectado vía Composio, pega el Prompt A. Si no, usa el Prompt B y pega tus correos.\n3. Lee solo el bloque **URGENTE** y actúa. El resto espera a tu bloque de correo del día.\n4. Repítelo mañana a la misma hora. Al tercer día ya es hábito.\n\n## Prompt A — con Gmail conectado\n\n```\nLee mis últimos 20 correos de hoy (usa la herramienta de Gmail, solo lectura).\nClasifícalos en 3 bloques:\n🔴 URGENTE — necesita acción hoy (di cuál acción exactamente)\n🟡 RESPONDE HOY — merece respuesta pero no urge (sugiere 1 línea de respuesta)\n⚪ PUEDE ESPERAR — newsletters, notificaciones, FYI (solo cuenta cuántos)\nReglas: no inventes correos; si un correo es ambiguo, ponlo en 🟡 y dime por qué.\nCierra con: \"Tu bandeja en una frase: …\"\n```\n\n## Prompt B — sin conexión (pegar correos)\n\n```\nTe pego la lista de mis correos recientes (remitente — asunto — primera línea):\n[CORREOS]\nClasifícalos en 3 bloques: 🔴 URGENTE / 🟡 RESPONDE HOY / ⚪ PUEDE ESPERAR,\ncon la acción concreta para cada 🔴 y una respuesta de 1 línea para cada 🟡.\nNo inventes nada que no esté en la lista.\n```\n\n## Cómo lo verifica Hermes\n\n- **Declarado**: dices que lo corriste.\n- **Con artefacto**: subes captura del resumen a tu bóveda.\n- **Verificado**: 3 resúmenes en 3 días distintos en tu bóveda.\n\n## Siguiente paso\n\nCuando esto sea hábito → [wf-n2-002 Inbox cero asistido] (la IA además etiqueta y redacta borradores con tu tono)."
+    },
+    {
+      "id": "pl-n1-002",
+      "tipo": "plantilla",
+      "nombre": "Mi agenda explicada",
+      "nivel": 1,
+      "mundo": "operacion",
+      "problema": "Tu agenda vive en tu cabeza; revisas el calendario 20 veces y aun así llegas corriendo.",
+      "resultado": "Un briefing del día — qué tienes, qué preparar y dónde están tus huecos de trabajo profundo.",
+      "tiempo_valor": "5 min de setup → empieza cada día con claridad",
+      "apps": [
+        "googlecalendar"
+      ],
+      "herramientas": [
+        "GOOGLECALENDAR_EVENTS_LIST"
+      ],
+      "requisitos": [
+        "Google Calendar conectado en tu Muse — o pegar tu agenda"
+      ],
+      "alternativa_sin_conexion": "Escribe tu agenda de hoy (hora — evento) donde dice [AGENDA] y el prompt genera el mismo briefing.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-cur-002",
+      "siguiente": "wf-n2-005",
+      "metricas_exito": [
+        "Briefing con huecos de trabajo profundo identificados",
+        "Preparaste una reunión con la info del briefing"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "validado_en_vivo": "2026-12-05",
+      "_archivo": "fichas/n1-curioso/pl-n1-002-agenda-explicada.md",
+      "cuerpo_md": "# Mi agenda explicada\n\n## Pasos\n\n1. En tu Muse, pega el prompt al empezar el día (ideal: antes del primer café de trabajo).\n2. Bloquea en tu calendario el hueco de trabajo profundo que te sugiera.\n3. Úsalo 5 días; nota cuántas veces dejaste de abrir el calendario.\n\n## Prompt\n\n```\nLee mi Google Calendar de hoy (solo lectura).\nDame mi briefing del día:\n1. AGENDA: cada evento con hora, duración y qué necesito preparar (si el título no lo dice, pregúntame).\n2. HUECOS: mis bloques libres de +45 min, marcados como candidatos a trabajo profundo.\n3. ALERTA: traslapes, reuniones sin agenda clara o días sobrecargados.\nCierra con: \"Si solo logras UNA cosa hoy, que sea: …\" (elígela por impacto, no por hora).\nNo inventes eventos; si el calendario está vacío, dilo.\n\n[Si no hay conexión, usa esta agenda: [AGENDA]]\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: briefing guardado en tu bóveda.\n- **Verificado**: 5 briefings en 5 días + 1 bloque de trabajo profundo agendado de verdad.\n\n## Siguiente paso\n\n→ [wf-n2-005 Agenda inteligente]: Calendar + Tasks con matriz de Eisenhower, el insumo de tu futuro podcast personal."
+    },
+    {
+      "id": "pl-n1-003",
+      "tipo": "plantilla",
+      "nombre": "Investiga a tu competencia en 15 minutos",
+      "nivel": 1,
+      "mundo": "ventas",
+      "problema": "Sabes que deberías estudiar a tu competencia, pero se te van 2 horas en tabs y sales sin conclusiones.",
+      "resultado": "Informe con 3 competidores — oferta, precios visibles, diferenciador — y 2 oportunidades para ti, con fuentes.",
+      "tiempo_valor": "15 min → lo que antes era una tarde",
+      "apps": [
+        "tavily",
+        "serpapi"
+      ],
+      "herramientas": [
+        "TAVILY_SEARCH",
+        "SERPAPI_SEARCH"
+      ],
+      "requisitos": [
+        "Tavily o SerpApi conectado en tu Muse — o buscar a mano y pegar"
+      ],
+      "alternativa_sin_conexion": "Busca en Google a 3 competidores, copia sus páginas de inicio/precios y pégalas donde dice [DATOS]; el prompt arma el mismo informe.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-cur-003",
+      "siguiente": "wf-n2-006",
+      "metricas_exito": [
+        "Informe con ≥3 competidores y fuentes citadas",
+        "Identificaste 1 oportunidad que no habías visto"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "validado_en_vivo": "2026-12-05",
+      "_archivo": "fichas/n1-curioso/pl-n1-003-investiga-competencia.md",
+      "cuerpo_md": "# Investiga a tu competencia en 15 minutos\n\n## Pasos\n\n1. Define tu nicho en una frase (ej. \"fotógrafa de bodas en Mérida\").\n2. Pega el prompt con tu nicho. Deja que busque; no interrumpas con más preguntas hasta ver el informe.\n3. Guarda el informe en tu bóveda: es insumo del análisis de presencia digital (nivel 2).\n\n## Prompt\n\n```\nMi negocio: [NICHO EN UNA FRASE].\nBusca en la web (herramienta de búsqueda) y arma un informe de competencia:\n1. Encuentra 3 competidores directos en mi zona/nicho (nombre + web/red principal).\n2. Para cada uno: qué ofrecen, precios visibles (si no hay, di \"no publica precios\"), y su diferenciador aparente.\n3. TABLA comparativa: ellos vs yo (deja mi columna con preguntas si no me conoces aún).\n4. Cierra con 2 OPORTUNIDADES concretas para mí: algo que ninguno hace bien.\nReglas: cita la fuente (URL) de cada dato; si no encuentras algo, dilo — no lo inventes.\n\n[Sin conexión: usa estos datos que pegué → [DATOS]]\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: informe en tu bóveda con ≥3 fuentes.\n- **Verificado**: además marcaste 1 oportunidad como acción en tu lista de tareas.\n\n## Siguiente paso\n\n→ [wf-n2-006 Análisis de presencia digital]: compara TU presencia contra estos competidores y sal con 5 mejoras priorizadas."
+    },
+    {
+      "id": "pl-n1-004",
+      "tipo": "plantilla",
+      "nombre": "De video de YouTube a apuntes accionables",
+      "nivel": 1,
+      "mundo": "aprendizaje",
+      "problema": "Guardas videos \"para después\" que nunca ves, o los ves y a la semana no recuerdas nada.",
+      "resultado": "Apuntes con las 5 ideas clave, 3 acciones aplicables a TU negocio y las citas textuales que valen oro.",
+      "tiempo_valor": "5 min por video de 1 hora",
+      "apps": [
+        "youtube"
+      ],
+      "herramientas": [
+        "YOUTUBE_VIDEO_DETAILS",
+        "YOUTUBE_LIST_CAPTION_TRACK"
+      ],
+      "requisitos": [
+        "YouTube conectado en tu Muse — o pegar la transcripción"
+      ],
+      "alternativa_sin_conexion": "Abre el video → \"Mostrar transcripción\" → cópiala y pégala donde dice [TRANSCRIPCION].",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-cur-004",
+      "siguiente": "wf-n3-010",
+      "metricas_exito": [
+        "Apuntes de 1 video con 3 acciones para tu negocio",
+        "Aplicaste 1 acción esta semana"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n1-curioso/pl-n1-004-youtube-a-apuntes.md",
+      "cuerpo_md": "# De video de YouTube a apuntes accionables\n\n## Pasos\n\n1. Elige UN video que lleves tiempo posponiendo (ese de 1 hora que \"sí o sí\" ibas a ver).\n2. Pega el prompt con la URL. Revisa los apuntes en 5 minutos.\n3. Agenda la primera acción. Un apunte sin acción es coleccionismo.\n\n## Prompt\n\n```\nVideo: [URL DE YOUTUBE]\nMi negocio: [UNA FRASE SOBRE TU NEGOCIO]\nObtén la transcripción (herramienta de YouTube) y dame:\n1. LA TESIS del video en 2 líneas.\n2. LAS 5 IDEAS clave, cada una en 1 línea + minuto aproximado.\n3. 3 ACCIONES concretas aplicables a MI negocio esta semana (adaptadas, no genéricas).\n4. 2 CITAS textuales que valga la pena guardar.\n5. VEREDICTO: ¿valía la hora? ¿a quién de mi equipo se lo comparto?\nNo inventes contenido que no esté en el video.\n\n[Sin conexión: usa esta transcripción → [TRANSCRIPCION]]\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: apuntes en tu bóveda.\n- **Verificado**: 1 acción de los apuntes marcada como hecha.\n\n## Siguiente paso\n\n→ [wf-n3-010 Clipping de video]: cuando crees contenido, el mismo flujo al revés — tu video largo se convierte en 5 guiones de clips."
+    },
+    {
+      "id": "pl-n1-005",
+      "tipo": "plantilla",
+      "nombre": "Tu ficha de contexto (los 8 apartados del pilar)",
+      "nivel": 1,
+      "mundo": "contexto",
+      "problema": "Repites quién eres y qué haces en cada chat nuevo; la IA te da respuestas genéricas porque no te conoce.",
+      "resultado": "El documento maestro que hace que cualquier IA te responda como asistente propio, no como enciclopedia.",
+      "tiempo_valor": "30 min una vez → mejora TODAS tus conversaciones con IA para siempre",
+      "apps": [
+        "googledocs"
+      ],
+      "herramientas": [
+        "GOOGLEDOCS_CREATE_DOCUMENT"
+      ],
+      "requisitos": [
+        "Google Docs conectado — o cualquier documento donde puedas escribir"
+      ],
+      "alternativa_sin_conexion": "Responde las preguntas en cualquier editor (Notas, Word) y guarda el documento; lo importante es el contenido, no dónde vive.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-cur-005",
+      "siguiente": "wf-n2-007",
+      "metricas_exito": [
+        "Documento con los 8 apartados y \"sin dato\" donde no sepas",
+        "Lo usaste al inicio de 3 conversaciones y notaste la diferencia"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n1-curioso/pl-n1-005-ficha-de-contexto.md",
+      "cuerpo_md": "# Tu ficha de contexto — el pilar de los 8 apartados\n\nEs **el mismo esquema para todos los miembros de AgenticOS** (el pilar de contexto); lo que cambia son TUS datos. Esta ficha es la semilla de tu futura bóveda en Hermes.\n\n## Pasos\n\n1. Pega el prompt en tu Muse. Responde sus preguntas con honestidad — \"sin dato\" es mejor que inventar.\n2. Pide que guarde el resultado en un Google Doc llamado \"Mi contexto — [tu nombre]\".\n3. A partir de hoy: pega (o referencia) este documento al inicio de cualquier conversación importante con IA.\n4. Actualízalo cada mes; es un documento vivo.\n\n## Prompt\n\n```\nVas a construir mi FICHA DE CONTEXTO con el esquema de 8 apartados de AgenticOS.\nHazme preguntas de UNA en una, espera mi respuesta, y al final arma el documento:\n1. IDENTIDAD — quién soy, mi rol, mi zona.\n2. PROPÓSITO — qué quiero lograr este año y por qué.\n3. SUPERPODERES Y FRICCIONES — en qué soy bueno, qué me frena, qué me quita tiempo.\n4. OFERTA Y TRABAJO — qué vendo/hago, a qué precio, cómo entrego.\n5. PERSONAS — clientes tipo, socios, equipo, proveedores clave.\n6. PROYECTOS Y TAREAS — en qué estoy ahora y qué se repite cada semana.\n7. PREFERENCIAS — mi tono, mis horarios, qué NO quiero que la IA haga.\n8. APRENDIZAJE — qué estoy aprendiendo y cómo me gusta aprender.\nReglas: si no sé algo, escribe \"sin dato\" — nunca rellenes inventando.\nAl final, crea un Google Doc con el resultado (o dámelo para guardarlo yo).\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: el documento existe con los 8 apartados.\n- **Verificado**: lo subiste a tu bóveda de AgenticOS (cuando esté disponible, será tu primer ingreso al grafo).\n\n## Siguiente paso\n\n→ Cualquier ficha de nivel 2: todas rinden el doble cuando la IA ya te conoce. Recomendada: [wf-n2-007 Banco de contenido con tu voz]."
+    },
+    {
+      "id": "pl-n1-006",
+      "tipo": "plantilla",
+      "nombre": "Vacía tu cabeza — ideas sueltas a Google Tasks",
+      "nivel": 1,
+      "mundo": "operacion",
+      "problema": "Traes 30 pendientes en la cabeza, en notas sueltas y en chats contigo mismo; nada tiene orden ni fecha.",
+      "resultado": "Todo capturado en Google Tasks, clasificado en 4 listas y con lo urgente fechado.",
+      "tiempo_valor": "10 min → la cabeza despejada",
+      "apps": [
+        "googletasks"
+      ],
+      "herramientas": [
+        "GOOGLETASKS_INSERT_TASK",
+        "GOOGLETASKS_LIST_TASK_LISTS"
+      ],
+      "requisitos": [
+        "Google Tasks conectado en tu Muse — o cualquier lista que uses"
+      ],
+      "alternativa_sin_conexion": "El prompt te devuelve la lista clasificada en texto; cópiala a tu app de tareas favorita.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-cur-006",
+      "siguiente": "wf-n2-005",
+      "metricas_exito": [
+        "≥10 pendientes capturados y clasificados",
+        "Las 3 tareas urgentes tienen fecha"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n1-curioso/pl-n1-006-ideas-a-tasks.md",
+      "cuerpo_md": "# Vacía tu cabeza — ideas sueltas a Google Tasks\n\n## Pasos\n\n1. Pon un timer de 5 minutos y escribe TODO lo que traes pendiente, sin orden ni filtro (brain dump).\n2. Pega el prompt con tu lista. Deja que clasifique y cree las tareas.\n3. Revisa solo la lista HOY. Las demás ya están guardadas, no en tu cabeza.\n\n## Prompt\n\n```\nEste es mi brain dump de pendientes (sin orden):\n[TU LISTA]\n1. Clasifica cada punto en: HOY / ESTA SEMANA / ALGÚN DÍA / DELEGAR.\n2. Reescribe cada tarea empezando con un verbo (\"llamar a…\", \"enviar…\").\n3. Detecta duplicados y lo que en realidad son proyectos (más de 3 pasos) — sepáralos.\n4. Crea las tareas en Google Tasks en esas 4 listas, con fecha para las de HOY y ESTA SEMANA.\n5. Dime: ¿qué 3 cosas de ALGÚN DÍA debería borrar sin culpa?\nNo agregues tareas que yo no mencioné.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: captura de tus listas en Tasks.\n- **Verificado**: 3 días después, ≥50% de las tareas de HOY completadas.\n\n## Siguiente paso\n\n→ [wf-n2-005 Agenda inteligente]: cruza estas tareas con tu calendario usando la matriz de Eisenhower."
+    },
+    {
+      "id": "pl-n1-007",
+      "tipo": "plantilla",
+      "nombre": "Banco de respuestas con tu tono",
+      "nivel": 1,
+      "mundo": "comunicacion",
+      "problema": "Respondes las mismas 10 preguntas cada semana (precio, horarios, cómo trabajar contigo) y cada vez las redactas desde cero.",
+      "resultado": "Tus 10 respuestas tipo, escritas con TU voz, listas para copiar o para que tu asistente las use.",
+      "tiempo_valor": "20 min una vez → cada respuesta futura en 10 segundos",
+      "apps": [],
+      "requisitos": [
+        "5–10 ejemplos de mensajes que TÚ hayas escrito (para extraer tu tono)"
+      ],
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-cur-007",
+      "siguiente": "wf-n2-002",
+      "metricas_exito": [
+        "Banco con ≥8 respuestas que suenan a ti",
+        "Usaste 3 esta semana sin editarlas casi nada"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n1-curioso/pl-n1-007-banco-respuestas-tono.md",
+      "cuerpo_md": "# Banco de respuestas con tu tono\n\nLa base de todo lo que viene después: si la IA no suena a ti, no vas a delegarle nada. Este es el músculo de \"tono\" que usan el inbox cero (n2) y el conector de WhatsApp (n3).\n\n## Pasos\n\n1. Copia 5–10 mensajes REALES tuyos (WhatsApp o correo) donde tú suenes a ti.\n2. Lista las 10 preguntas que más te repiten tus clientes.\n3. Pega el prompt. Revisa cada respuesta: si alguna \"no suena a ti\", dilo y pide ajuste.\n4. Guarda el banco en tu ficha de contexto (apartado 7, preferencias).\n\n## Prompt\n\n```\nPASO 1 — Aprende mi tono con estos mensajes reales míos:\n[TUS MENSAJES]\nDescríbeme mi tono en 4 rasgos (ej. directo, cálido, con humor, sin tecnicismos).\n\nPASO 2 — Estas son las 10 preguntas que más me repiten:\n[TUS PREGUNTAS]\nEscribe mi respuesta tipo para cada una, CON MI TONO, de 2–4 líneas,\nlista para WhatsApp. Donde falte un dato (precio, horario), deja [DATO]\npara que yo lo complete — no lo inventes.\n\nPASO 3 — Dame el banco final en una tabla: pregunta → respuesta.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: el banco en tu bóveda.\n- **Verificado**: usaste ≥3 respuestas en conversaciones reales.\n\n## Siguiente paso\n\n→ [wf-n2-002 Inbox cero asistido]: tu asistente redacta borradores de correo con este mismo tono."
+    },
+    {
+      "id": "pl-n2-003",
+      "tipo": "plantilla",
+      "nombre": "Generador de propuestas desde minutas",
+      "nivel": 2,
+      "mundo": "ventas",
+      "problema": "Sales de la reunión con el cliente entusiasmado… y la propuesta te toma 3 días (y a veces el cliente se enfría).",
+      "resultado": "De notas de reunión a propuesta comercial estructurada — alcance, tiempos, entregables, precio — el mismo día.",
+      "tiempo_valor": "10 min por propuesta → antes 2–3 h",
+      "apps": [
+        "googledocs",
+        "googledrive"
+      ],
+      "herramientas": [
+        "GOOGLEDOCS_CREATE_DOCUMENT",
+        "GOOGLEDRIVE_CREATE_FOLDER"
+      ],
+      "requisitos": [
+        "Google Docs y Drive conectados",
+        "Notas de la reunión (grabadas o a mano)",
+        "Tu ficha de contexto con tu oferta (pl-n1-005)"
+      ],
+      "alternativa_sin_conexion": "El prompt te da la propuesta en markdown; cópiala a Word/Docs y dale formato.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-003",
+      "siguiente": "wf-n3-007",
+      "metricas_exito": [
+        "1 propuesta real enviada el mismo día de la reunión",
+        "El cliente respondió a la propuesta"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n2-con-contexto/pl-n2-003-propuestas-desde-minutas.md",
+      "cuerpo_md": "# Generador de propuestas desde minutas\n\n**Template Free·Comunidad del Marketplace.** La regla de oro: la propuesta se envía el mismo día que la reunión, mientras el cliente sigue caliente.\n\n## Pasos\n\n1. Después de la reunión, junta tus notas (o la transcripción si grabaste).\n2. Pega el prompt + notas. Revisa el borrador: ajusta precio y alcance — eso es decisión tuya, no de la IA.\n3. Pide que lo guarde como Google Doc en la carpeta del cliente y envíalo.\n\n## Prompt\n\n```\nEstas son mis notas de la reunión con [CLIENTE]:\n[NOTAS O TRANSCRIPCIÓN]\nMi oferta y forma de trabajar están en mi ficha de contexto (apartado 4).\n\nGenera mi PROPUESTA COMERCIAL:\n1. CONTEXTO — qué entendí de su situación y qué quiere lograr (en sus palabras).\n2. ALCANCE — qué SÍ incluye (viñetas concretas) y qué NO incluye (igual de claro).\n3. ENTREGABLES Y TIEMPOS — tabla: entregable | fecha | depende de.\n4. INVERSIÓN — estructura de precio con [PRECIO] para que yo lo fije; si en las notas\n   mencionamos cifras, úsalas como referencia marcándolas \"mencionado en reunión\".\n5. SIGUIENTE PASO — una sola acción clara con fecha (ej. \"confirmar por WhatsApp antes del viernes\").\nReglas: usa solo lo que está en las notas y mi ficha; lo que falte va como [PENDIENTE: pregunta].\nCrea un Google Doc \"Propuesta — [CLIENTE] — [FECHA]\" en Drive, carpeta del cliente (créala si no existe).\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: el Doc de la propuesta existe.\n- **Verificado**: propuesta enviada el mismo día (fecha del Doc = fecha de la reunión en tu Calendar).\n\n## Siguiente paso\n\n→ [wf-n3-007 Onboarding de cliente]: cuando digan que sí, la carpeta, el contrato y el kickoff se arman solos."
+    },
+    {
+      "id": "wf-n2-001",
+      "tipo": "workflow",
+      "nombre": "Bandeja unificada — correo, WhatsApp e Instagram en un solo lugar",
+      "nivel": 2,
+      "mundo": "comunicacion",
+      "problema": "Te escriben por correo, WhatsApp e Instagram; saltas entre apps todo el día y siempre se te pasa alguien.",
+      "resultado": "Un solo resumen con TODO lo que te escribieron, quién espera respuesta y los borradores listos con tu tono.",
+      "tiempo_valor": "30 min de setup → ~1 h/día recuperada",
+      "apps": [
+        "gmail",
+        "whatsapp",
+        "2chat"
+      ],
+      "herramientas": [
+        "GMAIL_FETCH_EMAILS",
+        "TWOCHAT_GET_MESSAGES",
+        "TWOCHAT_LIST_CONVERSATIONS"
+      ],
+      "requisitos": [
+        "Gmail conectado",
+        "WhatsApp Business o 2Chat conectado",
+        "Banco de tono (pl-n1-007) hecho"
+      ],
+      "alternativa_sin_conexion": "Pega los últimos mensajes de cada canal (puedes exportar el chat de WhatsApp) y el prompt arma la misma bandeja unificada.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-002",
+      "siguiente": "wf-n3-001",
+      "metricas_exito": [
+        "Una bandeja unificada generada con los 3 canales",
+        "Nadie sin responder >24 h durante 1 semana"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n2-con-contexto/wf-n2-001-bandeja-unificada.md",
+      "cuerpo_md": "# Bandeja unificada\n\n**La misión activa del nivel \"Con contexto\" en la app.** Es el salto de \"la IA me responde\" a \"la IA vigila mis canales por mí\" — todavía con tu aprobación en cada envío.\n\n## Pasos\n\n1. Verifica tus conexiones: Gmail ✅ y WhatsApp/2Chat ✅ (Instagram entra vía 2Chat si tienes la bandeja conectada; si no, pega los DMs a mano — cuenta igual para la misión).\n2. Corre el prompt una vez al día (sugerido: 12:00, después de tu bloque de trabajo profundo).\n3. Aprueba o edita los borradores — tú envías, la IA no envía nada sola en este nivel.\n4. Cuando lleves 5 días seguidos, estás listo para automatizarlo (nivel 3).\n\n## Prompt\n\n```\nArma mi BANDEJA UNIFICADA de hoy:\n1. Lee mis últimos 20 correos de Gmail y las conversaciones recientes de WhatsApp (2Chat).\n   [Si me falta algún canal, te pego los mensajes aquí: [MENSAJES]]\n2. Júntalo todo en UNA tabla: canal | quién | qué quiere | urgencia (🔴🟡⚪) | espera respuesta (sí/no).\n3. Para cada 🔴 y 🟡 que espere respuesta: redacta un borrador CON MI TONO\n   (está en mi banco de respuestas / ficha de contexto). Deja [DATO] donde falte información.\n4. ALERTA ESPECIAL: clientes o prospectos sin respuesta desde hace +24 h.\nReglas: solo lectura — NO envíes nada; yo apruebo cada mensaje. No inventes mensajes ni remitentes.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: captura de la bandeja unificada en tu bóveda.\n- **Verificado**: 5 bandejas en 5 días + cero conversaciones de clientes sin respuesta >24 h esa semana.\n\n## Siguiente paso\n\n→ [wf-n3-001 Digest diario 7am]: esta misma bandeja te llega sola cada mañana, sin pedirla.\n→ Si vendes por WhatsApp: [wf-n3-002 Conector WhatsApp + CRM]."
+    },
+    {
+      "id": "wf-n2-002",
+      "tipo": "workflow",
+      "nombre": "Inbox cero asistido",
+      "nivel": 2,
+      "mundo": "comunicacion",
+      "problema": "Tu bandeja tiene 400 correos sin leer y cada respuesta te cuesta 10 minutos de redacción.",
+      "resultado": "Correos etiquetados por prioridad y borradores listos con tu tono — tú solo revisas y envías.",
+      "tiempo_valor": "20 min de setup → ~1 h/día",
+      "apps": [
+        "gmail"
+      ],
+      "herramientas": [
+        "GMAIL_FETCH_EMAILS",
+        "GMAIL_LIST_LABELS",
+        "GMAIL_BATCH_MODIFY_MESSAGES",
+        "GMAIL_CREATE_EMAIL_DRAFT"
+      ],
+      "requisitos": [
+        "Gmail conectado",
+        "Banco de tono (pl-n1-007) hecho",
+        "Haber corrido pl-n1-001 al menos 3 días"
+      ],
+      "alternativa_sin_conexion": "Pega los 10 correos que más te pesan y el prompt te devuelve los borradores; los copias tú a Gmail.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-001",
+      "siguiente": "wf-n3-001",
+      "metricas_exito": [
+        "3 borradores enviados con ≤1 edición tuya",
+        "Bandeja bajo 20 sin leer al final de la semana"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n2-con-contexto/wf-n2-002-inbox-cero-asistido.md",
+      "cuerpo_md": "# Inbox cero asistido\n\nEl paso natural después del resumen diario (pl-n1-001): la IA ya no solo lee — **escribe borradores y organiza**, pero el botón de enviar sigue siendo tuyo.\n\n## Pasos\n\n1. Corre el prompt una vez al día, después de tu bloque de trabajo profundo (no al despertar).\n2. Revisa los borradores en Gmail (quedan en Borradores, nunca se envían solos).\n3. Ajusta el que no suene a ti y dile al Muse qué cambiaste — así aprende tu tono.\n\n## Prompt\n\n```\nProcesa mi bandeja de Gmail (últimas 24 h):\n1. ETIQUETA cada correo: crea/usa las etiquetas AG-Urgente, AG-Hoy, AG-Espera\n   y aplícalas según prioridad real (cliente > prospecto > admin > promo).\n2. Para cada AG-Urgente y AG-Hoy que espere respuesta: crea un BORRADOR\n   en Gmail con mi tono (usa mi banco de respuestas). Deja [DATO] donde\n   falte información que solo yo sé.\n3. Repórtame: cuántos etiquetaste de cada uno, qué borradores creaste\n   y cuáles correos necesitan una decisión mía que no puedes redactar.\nReglas: NUNCA envíes — solo borradores. No archives ni borres nada.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: captura de etiquetas AG-* aplicadas + borradores creados.\n- **Verificado**: 1 semana con bandeja <20 sin leer y ≥3 borradores enviados casi sin editar.\n\n## Siguiente paso\n\n→ [wf-n3-001 Digest diario 7am]: la lectura se vuelve automática; tú solo recibes el reporte."
+    },
+    {
+      "id": "wf-n2-004",
+      "tipo": "workflow",
+      "nombre": "CRM de arranque en Google Sheets",
+      "nivel": 2,
+      "mundo": "ventas",
+      "problema": "Tus prospectos viven en chats, correos y tu memoria; pierdes ventas por no dar seguimiento, no por falta de interés.",
+      "resultado": "Un CRM simple en Sheets que tu asistente llena desde tus correos — cada lead con estado, próxima acción y fecha.",
+      "tiempo_valor": "30 min de setup → nunca más \"se me pasó contestarle\"",
+      "apps": [
+        "googlesheets",
+        "gmail"
+      ],
+      "herramientas": [
+        "GOOGLESHEETS_SPREADSHEETS_VALUES_APPEND",
+        "GOOGLESHEETS_BATCH_GET",
+        "GMAIL_FETCH_EMAILS"
+      ],
+      "requisitos": [
+        "Google Sheets y Gmail conectados",
+        "10 minutos para definir tus etapas de venta"
+      ],
+      "alternativa_sin_conexion": "Crea la hoja a mano con las columnas del paso 1 y pega tus últimos correos de prospectos; el prompt te dice qué filas agregar.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-005",
+      "siguiente": "wf-n3-002",
+      "metricas_exito": [
+        "CRM con ≥10 leads reales y próxima acción fechada",
+        "1 venta o reunión lograda por un seguimiento que antes se te habría pasado"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n2-con-contexto/wf-n2-004-crm-de-arranque-sheets.md",
+      "cuerpo_md": "# CRM de arranque en Google Sheets\n\nNo necesitas HubSpot todavía. Necesitas **no perder leads**. Cuando esta hoja se te quede corta (≈50+ leads activos), ese es el momento del CRM de verdad — no antes.\n\n## Pasos\n\n1. Corre el Prompt A una vez: crea tu hoja \"CRM AgenticOS\" con la estructura.\n2. Corre el Prompt B cada 2–3 días: barre tu correo y actualiza la hoja.\n3. Cada mañana mira solo la columna \"próxima acción\" ordenada por fecha.\n\n## Prompt A — crear el CRM (una vez)\n\n```\nCrea mi CRM en una hoja de Google Sheets llamada \"CRM AgenticOS\" con columnas:\nNombre | Negocio | Canal (correo/WA/IG) | Etapa (nuevo→conversando→propuesta→cierre→ganado/perdido)\n| Última interacción | Próxima acción | Fecha próxima acción | Valor estimado | Notas\nAgrega validación de datos en Etapa y formato condicional: próxima acción vencida en rojo.\n```\n\n## Prompt B — alimentar desde el correo (cada 2–3 días)\n\n```\nLee mis correos de los últimos 3 días y detecta PROSPECTOS\n(alguien preguntando por mis servicios, precios o disponibilidad).\nPara cada uno: ¿ya está en mi hoja \"CRM AgenticOS\"?\n- Si no está: agrégalo con etapa \"nuevo\" y propón su próxima acción con fecha.\n- Si está: actualiza última interacción y propón la siguiente acción.\nRepórtame la tabla de cambios ANTES de escribir; yo confirmo con \"dale\".\nReglas: no inventes datos de contacto; si el correo no deja claro el interés, pregúntame.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: la hoja existe con ≥10 leads.\n- **Verificado**: 2 semanas de uso y cero próximas acciones vencidas >48 h.\n\n## Siguiente paso\n\n→ [wf-n3-002 Conector WhatsApp + CRM]: los leads de WhatsApp entran y se actualizan solos."
+    },
+    {
+      "id": "wf-n2-005",
+      "tipo": "workflow",
+      "nombre": "Agenda inteligente — Calendar + Tasks con Eisenhower",
+      "nivel": 2,
+      "mundo": "operacion",
+      "problema": "Tienes calendario Y lista de tareas, pero viven separados; el día se te va en reuniones y lo importante nunca encuentra hueco.",
+      "resultado": "Un plan del día que cruza tu agenda con tus pendientes usando la matriz de Eisenhower — lo importante con cita, no \"cuando se pueda\".",
+      "tiempo_valor": "10 min/día → tus prioridades dejan de ser decorativas",
+      "apps": [
+        "googlecalendar",
+        "googletasks"
+      ],
+      "herramientas": [
+        "GOOGLECALENDAR_EVENTS_LIST",
+        "GOOGLETASKS_LIST_TASKS",
+        "GOOGLECALENDAR_CREATE_EVENT"
+      ],
+      "requisitos": [
+        "Calendar y Tasks conectados",
+        "Tareas capturadas (pl-n1-006)"
+      ],
+      "alternativa_sin_conexion": "Pega tu agenda y tu lista de pendientes; el prompt arma el mismo plan y tú bloqueas los huecos a mano.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-006",
+      "siguiente": "wf-n3-001",
+      "metricas_exito": [
+        "Plan diario generado 5 días seguidos",
+        "≥3 bloques de trabajo importante agendados y cumplidos"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "validado_en_vivo": "2026-12-05",
+      "_archivo": "fichas/n2-con-contexto/wf-n2-005-agenda-inteligente.md",
+      "cuerpo_md": "# Agenda inteligente\n\n**El insumo directo del podcast personal de la app (SPEC-10)**: mismo cruce de agenda + tareas + prioridades, primero en texto, después en audio.\n\n## Pasos\n\n1. Corre el prompt al inicio del día (o la noche anterior).\n2. Aprueba los bloques que propone ANTES de que los cree en tu calendario.\n3. Al final del día dile qué se cumplió — la propuesta de mañana mejora con eso.\n\n## Prompt\n\n```\nArma mi PLAN DEL DÍA:\n1. Lee mi Calendar de hoy y mis tareas pendientes de Google Tasks.\n2. Clasifica mis tareas con la matriz de Eisenhower:\n   HAZLO (urgente+importante) / AGÉNDALO (importante) / DELÉGALO / BÓRRALO.\n3. Propón bloques concretos en mis huecos libres para los HAZLO y AGÉNDALO\n   (time boxing: bloques de 45-90 min, lo importante en mi mejor horario).\n4. Dime qué tareas sugieres DELEGAR (a persona o a un agente de este catálogo) y cuáles BORRAR.\n5. Muéstrame el plan completo y espera mi OK antes de crear los eventos en Calendar.\nReglas: no muevas ni borres eventos existentes; no crees nada sin mi confirmación.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: captura del plan + bloques creados en Calendar.\n- **Verificado**: 5 días con plan y ≥60% de bloques importantes cumplidos.\n\n## Siguiente paso\n\n→ [wf-n3-001 Digest diario 7am]: este plan te llega solo cada mañana. Y cuando la app lo soporte, en formato podcast."
+    },
+    {
+      "id": "wf-n2-006",
+      "tipo": "workflow",
+      "nombre": "Asistente de análisis de presencia digital",
+      "nivel": 2,
+      "mundo": "ventas",
+      "problema": "No sabes cómo te ve un cliente que te googlea — ni cómo te comparas contra tu competencia.",
+      "resultado": "Auditoría de tu presencia (web, Google, redes) vs 3 competidores + 5 mejoras priorizadas por impacto.",
+      "tiempo_valor": "20 min → una consultoría que te cobrarían $5,000 MXN",
+      "apps": [
+        "firecrawl",
+        "serpapi",
+        "googlemaps"
+      ],
+      "herramientas": [
+        "FIRECRAWL_SCRAPE",
+        "SERPAPI_SEARCH",
+        "GOOGLE_MAPS_TEXT_SEARCH"
+      ],
+      "requisitos": [
+        "Firecrawl + SerpApi + Google Maps conectados",
+        "Informe de competencia (pl-n1-003) como insumo ideal"
+      ],
+      "alternativa_sin_conexion": "Pega el texto de tu web, tu ficha de Google y tus 3 últimos posts, más lo mismo de un competidor; el prompt hace la misma auditoría.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-004",
+      "siguiente": "wf-n3-006",
+      "metricas_exito": [
+        "Auditoría con calificación por canal y fuentes",
+        "1 de las 5 mejoras implementada en 7 días"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n2-con-contexto/wf-n2-006-analisis-presencia-digital.md",
+      "cuerpo_md": "# Asistente de análisis de presencia digital\n\n**Template Free·Comunidad del Marketplace** (el primero de la lista de destacados). Mismo playbook que usa Softvibes con sus prospectos — ahora para que te lo apliques a ti.\n\n## Pasos\n\n1. Ten a la mano: tu web (o red principal), tu nombre de negocio y tu zona.\n2. Corre el prompt. Tarda unos minutos: está scrapeando y buscando de verdad.\n3. De las 5 mejoras, agenda la #1 esta semana. Una auditoría sin acción es solo un susto.\n\n## Prompt\n\n```\nMi negocio: [NOMBRE] — [NICHO] en [CIUDAD]. Mi web/red principal: [URL]\nHazme la AUDITORÍA DE PRESENCIA DIGITAL:\n1. YO: scrapea mi web (Firecrawl), busca mi negocio en Google (SerpApi) y mi ficha\n   en Google Maps. ¿Qué ve un cliente que me busca? ¿Qué falta, qué confunde?\n2. ELLOS: haz lo mismo con mis 3 competidores [si ya tengo el informe pl-n1-003, úsalo].\n3. TABLA comparativa: web clara | aparece en Google | ficha de Maps completa |\n   reseñas | llamado a la acción | propuesta de valor visible — yo vs los 3.\n4. CALIFICACIÓN por canal (0-10) con el porqué.\n5. TOP 5 MEJORAS priorizadas por impacto/esfuerzo, cada una con el primer paso concreto.\nReglas: cada afirmación con su fuente (URL); lo que no encuentres se reporta como\n\"no encontrado\", que ya es un hallazgo — no lo rellenes.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: auditoría en tu bóveda.\n- **Verificado**: mejora #1 implementada (nueva captura que lo demuestre).\n\n## Siguiente paso\n\n→ [wf-n3-006 Monitor de marca]: esta auditoría se repite sola cada semana y te alerta si algo cambia."
+    },
+    {
+      "id": "wf-n2-007",
+      "tipo": "workflow",
+      "nombre": "Banco de contenido en Notion con tu voz",
+      "nivel": 2,
+      "mundo": "contenido",
+      "problema": "\"No sé qué publicar\" — y cuando sí sabes, redactar cada post te toma 40 minutos y suena genérico.",
+      "resultado": "Un banco de ideas en Notion que nunca se vacía + borradores de posts escritos con TU voz, listos para ajustar y publicar.",
+      "tiempo_valor": "40 min → 10 min por post",
+      "apps": [
+        "notion"
+      ],
+      "herramientas": [
+        "NOTION_SEARCH_NOTION_PAGE",
+        "NOTION_CREATE_NOTION_PAGE",
+        "NOTION_QUERY_DATABASE_WITH_FILTER"
+      ],
+      "requisitos": [
+        "Notion conectado",
+        "Ficha de contexto (pl-n1-005) con tu nicho claro",
+        "3-5 posts tuyos que SÍ funcionaron (para la voz)"
+      ],
+      "alternativa_sin_conexion": "El banco vive en un Doc o hasta en una nota; pega tus posts anteriores y el prompt genera ideas + borradores igual.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-007",
+      "siguiente": "wf-n3-004",
+      "metricas_exito": [
+        "Banco con ≥20 ideas clasificadas",
+        "3 posts publicados esta semana desde el banco"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n2-con-contexto/wf-n2-007-banco-contenido-notion.md",
+      "cuerpo_md": "# Banco de contenido en Notion con tu voz\n\n## Pasos\n\n1. Prompt A (una vez): crea la base \"Banco de contenido\" en Notion y la siembra con 20 ideas de tu nicho.\n2. Prompt B (cada vez que vayas a publicar): toma una idea y la convierte en borrador con tu voz.\n3. Regla de oro: el banco se alimenta de TU día a día — cada pregunta de cliente es una idea nueva.\n\n## Prompt A — crear y sembrar el banco (una vez)\n\n```\nCrea en Notion una base \"Banco de contenido AgenticOS\" con propiedades:\nIdea | Pilar (educar/inspirar/vender/conectar) | Formato (post/reel/carrusel/video)\n| Estado (idea/borrador/publicado) | Gancho | Fecha publicado\nLuego siémbrala: con mi ficha de contexto (nicho, clientes, preguntas frecuentes),\ngenera 20 ideas repartidas en los 4 pilares. Cada idea con su gancho de primera línea.\nNada genérico: si una idea podría ser de cualquier negocio, descártala y genera otra.\n```\n\n## Prompt B — de idea a borrador (por post)\n\n```\nToma de mi banco de Notion una idea en estado \"idea\" del pilar [PILAR].\nPrimero aprende mi voz con estos posts míos que funcionaron: [POSTS]\nEscribe el borrador completo para [RED]: gancho, desarrollo en mi tono, cierre con\nllamada a la acción suave. Dame 2 variantes de gancho extra.\nActualiza la idea a estado \"borrador\". No la marques \"publicado\" — eso lo hago yo.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: la base existe con ≥20 ideas.\n- **Verificado**: 3 posts publicados (URL) rastreables a ideas del banco.\n\n## Siguiente paso\n\n→ [wf-n3-004 Publicador de contenido]: el pipeline Notion → Canva → redes corre solo; tú solo apruebas."
+    },
+    {
+      "id": "wf-n2-008",
+      "tipo": "workflow",
+      "nombre": "Minuta automática — cada reunión deja rastro",
+      "nivel": 2,
+      "mundo": "operacion",
+      "problema": "Sales de la reunión con todo claro… y a los 3 días nadie recuerda qué se acordó ni quién hacía qué.",
+      "resultado": "Un Doc ordenado por reunión — acuerdos, responsables, fechas — ligado a tu calendario, en 5 minutos.",
+      "tiempo_valor": "5 min por reunión → cero \"¿en qué quedamos?\"",
+      "apps": [
+        "googledocs",
+        "googlecalendar",
+        "googledrive"
+      ],
+      "herramientas": [
+        "GOOGLEDOCS_CREATE_DOCUMENT",
+        "GOOGLECALENDAR_EVENTS_LIST",
+        "GOOGLEDRIVE_CREATE_FOLDER"
+      ],
+      "requisitos": [
+        "Docs + Calendar conectados",
+        "Notas o transcripción de la reunión (vale audio transcrito o apuntes sucios)"
+      ],
+      "alternativa_sin_conexion": "Pega tus notas y el prompt te devuelve la minuta en markdown; la guardas donde quieras.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-008",
+      "siguiente": "pl-n2-003",
+      "metricas_exito": [
+        "3 reuniones con minuta el mismo día",
+        "1 malentendido evitado por tener el acuerdo por escrito"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n2-con-contexto/wf-n2-008-minuta-automatica.md",
+      "cuerpo_md": "# Minuta automática\n\nLa hermana operativa del generador de propuestas (pl-n2-003): misma entrada (notas de reunión), distinta salida. Interna: acuerdos. Externa: propuesta.\n\n## Pasos\n\n1. Al salir de la reunión, pega tus notas (sucias está bien — para eso es esto).\n2. Revisa la minuta: los responsables y fechas son decisión humana, confírmalos.\n3. Compártela con los asistentes ese mismo día. Minuta de hace una semana = papel mojado.\n\n## Prompt\n\n```\nNotas de mi reunión \"[TÍTULO]\" (está en mi Calendar de hoy):\n[NOTAS O TRANSCRIPCIÓN]\nGenera la MINUTA:\n1. CONTEXTO — quiénes, cuándo, para qué (toma fecha y asistentes del evento del Calendar).\n2. ACUERDOS — lista numerada, redactados como hechos (\"Se aprobó X\"), no como temas.\n3. ACCIONES — tabla: acción | responsable | fecha límite. Si no quedó claro el\n   responsable o la fecha, ponlo en [PENDIENTE DE ASIGNAR] — no lo adivines.\n4. TEMAS ABIERTOS — lo que se tocó pero no se decidió.\nCrea un Google Doc \"Minuta — [TÍTULO] — [FECHA]\" en Drive, carpeta \"Minutas\"\n(créala si no existe). Dame el enlace.\nReglas: solo lo que está en las notas; nada de rellenar con suposiciones.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: el Doc existe, fechado el día de la reunión.\n- **Verificado**: 3 minutas consecutivas + acciones con responsable asignado.\n\n## Siguiente paso\n\n→ [pl-n2-003 Propuestas desde minutas] si la reunión fue con cliente · → [wf-n3-007 Onboarding] si fue un cierre."
+    },
+    {
+      "id": "wf-n2-009",
+      "tipo": "workflow",
+      "nombre": "Investigación de cliente antes de la llamada",
+      "nivel": 2,
+      "mundo": "ventas",
+      "problema": "Entras a llamadas de venta a ciegas; las primeras 15 minutos se van en preguntas que Google ya respondía.",
+      "resultado": "Un dossier de 1 página por prospecto — quién es, qué hace, señales de necesidad y 3 preguntas poderosas — antes de cada llamada.",
+      "tiempo_valor": "10 min por llamada → cierras más porque llegas sabiendo",
+      "apps": [
+        "tavily",
+        "firecrawl",
+        "gmail",
+        "googlecalendar"
+      ],
+      "herramientas": [
+        "TAVILY_SEARCH",
+        "FIRECRAWL_SCRAPE",
+        "GMAIL_FETCH_EMAILS",
+        "GOOGLECALENDAR_EVENTS_LIST"
+      ],
+      "requisitos": [
+        "Tavily o Firecrawl conectado",
+        "La llamada agendada en tu Calendar (con nombre del prospecto)"
+      ],
+      "alternativa_sin_conexion": "Googlea al prospecto 5 min, pega lo que encuentres y el prompt arma el mismo dossier.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-009",
+      "siguiente": "pl-n2-003",
+      "metricas_exito": [
+        "Dossier generado antes de 3 llamadas reales",
+        "1 cierre donde el dossier marcó la diferencia"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n2-con-contexto/wf-n2-009-investigacion-pre-llamada.md",
+      "cuerpo_md": "# Investigación de cliente antes de la llamada\n\n## Pasos\n\n1. La noche anterior (o 30 min antes), corre el prompt con el nombre del prospecto.\n2. Lee el dossier 5 minutos antes de la llamada — no durante.\n3. Abre la llamada con una de las 3 preguntas poderosas. Nota la diferencia.\n\n## Prompt\n\n```\nMañana tengo llamada con [NOMBRE / NEGOCIO] (está en mi Calendar).\nArma su DOSSIER de 1 página:\n1. QUIÉN ES — busca en la web su negocio, web, redes; scrapea su sitio si existe.\n2. HISTORIAL CONMIGO — busca en mi Gmail correos previos con esta persona/dominio;\n   resume qué se ha hablado y qué prometí.\n3. SEÑALES — qué indica que necesita lo que vendo (lanzamiento reciente, vacante,\n   queja pública, web desactualizada). Cita la fuente de cada señal.\n4. 3 PREGUNTAS PODEROSAS — específicas de SU situación, que demuestren que hice la tarea.\n5. RIESGO — qué objeción es más probable y cómo la respondo (usa mi oferta de mi ficha de contexto).\nReglas: fuentes en cada afirmación; sin datos suficientes, dilo — un dossier honesto\ncorto vale más que uno largo inventado.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: dossier en tu bóveda antes de la hora de la llamada.\n- **Verificado**: 3 llamadas con dossier + resultado registrado en tu CRM (wf-n2-004).\n\n## Siguiente paso\n\n→ [pl-n2-003 Propuestas desde minutas]: si la llamada fue bien, la propuesta sale el mismo día."
+    },
+    {
+      "id": "wf-n2-010",
+      "tipo": "workflow",
+      "nombre": "Moodboard exprés para pitch",
+      "nivel": 2,
+      "mundo": "contenido",
+      "problema": "Tienes la idea clara en la cabeza pero enseñarla toma días de diseño — y el cliente decide con los ojos.",
+      "resultado": "Un moodboard/visual de concepto en Canva en 20 minutos, suficiente para vender la idea antes de producirla.",
+      "tiempo_valor": "20 min → lo que antes era \"te lo mando la próxima semana\"",
+      "apps": [
+        "canva",
+        "figma"
+      ],
+      "herramientas": [
+        "CANVA_POST_DESIGNS",
+        "CANVA_CREATE_URL_ASSET_UPLOAD_JOB",
+        "FIGMA_GET_FILE"
+      ],
+      "requisitos": [
+        "Canva conectado (Figma opcional para extraer estilos existentes)",
+        "Brief de 3 líneas de la idea"
+      ],
+      "alternativa_sin_conexion": "El prompt te da la descripción visual detallada (paleta, tipografías, referencias, layout) y la armas tú en Canva en 15 min.",
+      "canal": [
+        "muse",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "mision": "m-con-010",
+      "siguiente": "wf-n3-004",
+      "metricas_exito": [
+        "1 moodboard presentado a un cliente real",
+        "El cliente aprobó la dirección sin pedir \"a ver otras opciones\" infinitas"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n2-con-contexto/wf-n2-010-moodboard-expres.md",
+      "cuerpo_md": "# Moodboard exprés para pitch\n\n## Pasos\n\n1. Escribe tu brief en 3 líneas: qué es, para quién, qué debe sentir quien lo vea.\n2. Corre el prompt. Revisa el concepto ANTES de que toque Canva — corregir texto es gratis, rehacer diseño no.\n3. Presenta el moodboard como \"dirección\", no como diseño final. Eso te protege y acelera el sí.\n\n## Prompt\n\n```\nMi brief: [3 LÍNEAS: qué es / para quién / qué debe sentir]\nSi tengo marca definida, está en mi ficha de contexto; úsala. Si el pitch es para\nun cliente, su marca manda: [DATOS O URL DEL CLIENTE].\n\n1. CONCEPTO — propón la dirección visual en texto: paleta (hex), 2 tipografías,\n   estilo fotográfico, 3 palabras de sensación. Espera mi OK.\n2. MOODBOARD — con mi OK, crea el diseño en Canva: título del concepto,\n   paleta visible, bloques de referencia y 1 frase de posicionamiento.\n3. Dame el enlace editable de Canva.\nReglas: una sola dirección fuerte, no 5 tibias; si pido variantes, máximo 2.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: enlace del diseño en Canva.\n- **Verificado**: moodboard presentado y decisión del cliente registrada.\n\n## Siguiente paso\n\n→ [wf-n3-004 Publicador de contenido]: la misma dupla Canva + contenido, pero en piloto automático semanal."
+    },
+    {
+      "id": "wf-n3-001",
+      "tipo": "workflow",
+      "nombre": "Digest diario 7am",
+      "nivel": 3,
+      "mundo": "operacion",
+      "problema": "Empiezas el día abriendo correo, WhatsApp, calendario y pendientes por separado — 40 minutos de ponerte al día antes de trabajar.",
+      "resultado": "Un solo mensaje cada mañana a las 7:00 con tu día resuelto — correos clave, agenda, pendientes y LA prioridad — sin pedirlo.",
+      "tiempo_valor": "20 min de setup → ~45 min/día, todos los días",
+      "apps": [
+        "gmail",
+        "googlecalendar",
+        "googletasks",
+        "whatsapp"
+      ],
+      "herramientas": [
+        "GMAIL_FETCH_EMAILS",
+        "GOOGLECALENDAR_EVENTS_LIST",
+        "GOOGLETASKS_LIST_TASKS",
+        "TWOCHAT_SEND_MESSAGE"
+      ],
+      "requisitos": [
+        "Gmail + Calendar + Tasks conectados",
+        "Un canal de entrega (WhatsApp vía 2Chat o el propio Muse)",
+        "Haber corrido pl-n1-001 y pl-n1-002 a mano al menos 3 días"
+      ],
+      "alternativa_sin_conexion": "Versión manual: corre pl-n1-001 + pl-n1-002 con un solo prompt combinado cada mañana — mismo resultado, disparado por ti.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-001",
+      "siguiente": "ec-n4-006",
+      "metricas_exito": [
+        "Digest recibido 5 días seguidos sin dispararlo tú",
+        "Reportas que ya no \"revisas todo\" al despertar"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n3-autonomo/wf-n3-001-digest-diario-7am.md",
+      "cuerpo_md": "# Digest diario 7am\n\n**Tu primer agente de verdad**: el salto del nivel 2 al 3 no es el prompt — es el *trigger*. Esto corre mientras duermes. Es también el hermano del \"podcast personal\" de la app (SPEC-10): mismo insumo, formato texto primero, audio después.\n\n## Pasos\n\n1. Prerrequisito honesto: si no corriste el resumen de correos (pl-n1-001) a mano unos días, hazlo primero — así sabrás si el digest automático dice la verdad.\n2. Configura la tarea programada en tu Muse (cron diario 7:00) con el prompt de abajo.\n3. Elige el canal de entrega: mensaje de WhatsApp a ti mismo (2Chat) o nota en tu Muse.\n4. Primera semana: compara el digest contra la realidad 5 minutos al día. Si confías en él, deja de verificar — ese es el momento exacto en que subiste de nivel.\n\n## Prompt del agente (tarea programada, diario 7:00)\n\n```\nEres mi agente de arranque del día. Genera mi DIGEST y envíamelo por [CANAL]:\n1. 📧 CORREO: lee mis correos de las últimas 24 h → solo los 🔴 urgentes\n   (con la acción) y cuántos 🟡 esperan respuesta.\n2. 📅 AGENDA: mis eventos de hoy con hora, y mi mejor hueco de +45 min\n   para trabajo profundo.\n3. ✅ PENDIENTES: mis tareas de Google Tasks con fecha hoy/vencidas (máx. 5).\n4. 🎯 LA PRIORIDAD: cruza todo y dime UNA cosa que, si la hago hoy, el día valió.\nFormato: máximo 20 líneas, directo, cero relleno.\nReglas: solo lectura en todas las fuentes; el único envío permitido es el digest a MÍ.\nSi una fuente falla, repórtalo en el digest (\"⚠️ hoy no pude leer el calendario\") — nunca inventes su contenido.\n```\n\n## Cómo lo verifica Hermes\n\n- **Declarado**: dices que está configurado.\n- **Con artefacto**: captura del digest recibido con timestamp de las 7:00.\n- **Verificado**: 5 digests en 5 días consecutivos sin intervención tuya. Este artefacto es el que promueve tu nivel a **Autónomo verificado**.\n\n## Siguiente paso\n\n→ [ec-n4-006 Torre de control]: cuando tengas 2–3 agentes corriendo, el digest evoluciona a dashboard semanal de todos tus agentes."
+    },
+    {
+      "id": "wf-n3-002",
+      "tipo": "integracion",
+      "nombre": "Conector WhatsApp Business + CRM",
+      "nivel": 3,
+      "mundo": "ventas",
+      "problema": "Vendes por WhatsApp pero cada conversación es un universo aparte — sin registro, sin seguimiento, sin saber cuánto dinero hay en tu bandeja.",
+      "resultado": "Conversaciones sincronizadas, prospectos calificados automáticamente y seguimientos registrados en tu CRM sin que toques nada.",
+      "tiempo_valor": "45 min de setup → cada lead de WhatsApp queda registrado y con seguimiento",
+      "apps": [
+        "2chat",
+        "whatsapp",
+        "googlesheets"
+      ],
+      "herramientas": [
+        "_2CHAT_MCP_GET_WHATSAPP_MESSAGES",
+        "_2CHAT_MCP_GET_WHATSAPP_NUMBERS",
+        "GOOGLESHEETS_SPREADSHEETS_VALUES_APPEND",
+        "GOOGLESHEETS_BATCH_GET"
+      ],
+      "requisitos": [
+        "2Chat conectado con tu número de WhatsApp Business",
+        "CRM de arranque (wf-n2-004) funcionando",
+        "Criterios de calificación definidos (3 preguntas)"
+      ],
+      "alternativa_sin_conexion": "Exporta el chat de WhatsApp (sin medios) y pégalo; el prompt extrae los leads y te da las filas para tu CRM.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-002",
+      "siguiente": "ec-n4-002",
+      "metricas_exito": [
+        "1 semana sin leads de WhatsApp fuera del CRM",
+        "Calificación automática coincide con tu juicio en ≥8 de 10 casos"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n3-autonomo/wf-n3-002-conector-whatsapp-crm.md",
+      "cuerpo_md": "# Conector WhatsApp Business + CRM\n\n**Integración Premium del Marketplace.** El agente corre cada tarde: lee las conversaciones nuevas, califica y registra. Tú vendes; él archiva.\n\n## Pasos\n\n1. Define tus 3 criterios de calificación (ej.: ¿preguntó precio? ¿tiene urgencia? ¿es mi cliente tipo?).\n2. Configura la tarea programada (diaria, 19:00) con el prompt de abajo.\n3. Primera semana: revisa su calificación contra tu olfato. Ajusta los criterios, no el prompt entero.\n4. Cuando confíes: solo mira el resumen diario y el CRM.\n\n## Prompt del agente (tarea programada, diario 19:00)\n\n```\nEres mi registrador de ventas de WhatsApp. Cada día:\n1. Lee las conversaciones de WhatsApp (2Chat) con actividad en las últimas 24 h.\n2. Detecta PROSPECTOS: alguien preguntando por servicios, precios, disponibilidad.\n3. CALIFICA cada uno (A/B/C) con mis criterios: [TUS 3 CRITERIOS].\n4. Actualiza mi hoja \"CRM AgenticOS\": nuevos con etapa \"nuevo\" + calificación;\n   existentes con última interacción y nota de 1 línea de qué se habló.\n5. Envíame el resumen: nuevos leads, calificación, y los 🔴 que necesitan\n   respuesta MÍA hoy (negociación, objeción, cierre).\nReglas: NUNCA respondas a nadie en WhatsApp — solo lees y registras.\nNo registres conversaciones personales (familia, amigos): si dudas, pregúntame una vez\ny recuerda mi respuesta.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: filas nuevas en el CRM con origen \"WhatsApp\".\n- **Verificado**: 7 días corriendo solo + comparación calificación automática vs tuya ≥80%.\n\n## Siguiente paso\n\n→ [ec-n4-002 Máquina de ventas]: este conector se vuelve una pieza del pipeline completo, de prospección a propuesta."
+    },
+    {
+      "id": "wf-n3-003",
+      "tipo": "workflow",
+      "nombre": "Radar de clientes — prospección semanal por zona",
+      "nivel": 3,
+      "mundo": "ventas",
+      "problema": "Prospectas solo cuando no tienes clientes; tu pipeline es una montaña rusa.",
+      "resultado": "Cada lunes amaneces con 20 prospectos calificados de tu zona — con ficha, señal de necesidad y gancho de contacto.",
+      "tiempo_valor": "1 h de setup → 20 prospectos/semana sin mover un dedo",
+      "apps": [
+        "googlemaps",
+        "firecrawl",
+        "googlesheets"
+      ],
+      "herramientas": [
+        "GOOGLE_MAPS_TEXT_SEARCH",
+        "GOOGLE_MAPS_GET_PLACE_DETAILS",
+        "FIRECRAWL_SCRAPE",
+        "GOOGLESHEETS_SPREADSHEETS_VALUES_APPEND"
+      ],
+      "requisitos": [
+        "Google Maps + Firecrawl + Sheets conectados",
+        "Tu cliente ideal definido (giro + zona)",
+        "CRM de arranque (wf-n2-004)"
+      ],
+      "alternativa_sin_conexion": "Busca en Google Maps tu giro+zona, copia 10 negocios con su web y reseñas, pégalos; el prompt arma las mismas fichas.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-003",
+      "siguiente": "ec-n4-002",
+      "metricas_exito": [
+        "20 prospectos nuevos en el CRM cada lunes por 3 semanas",
+        "≥2 conversaciones iniciadas por semana desde el radar"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "validado_en_vivo": "2026-12-05",
+      "_archivo": "fichas/n3-autonomo/wf-n3-003-radar-de-clientes.md",
+      "cuerpo_md": "# Radar de clientes\n\nEl mismo playbook de prospección de Softvibes, empaquetado: Maps encuentra, Firecrawl investiga, Sheets registra. **Herramientas validadas en vivo** (búsqueda real de negocios por zona vía Composio el 5 dic 2026).\n\n## Pasos\n\n1. Define tu búsqueda: giro + zona (ej. \"dentistas en Playa del Carmen\").\n2. Configura la tarea programada (semanal, lunes 6:00) con el prompt de abajo.\n3. Cada lunes: revisa las fichas, elige tus 5 favoritas y contacta ESA semana (el radar sin outreach es un museo).\n\n## Prompt del agente (tarea programada, lunes 6:00)\n\n```\nEres mi radar de prospección. Cada lunes:\n1. Busca en Google Maps: [GIRO] en [ZONA]. Toma 20 negocios con detalles\n   (nombre, dirección, web, teléfono, rating, # reseñas).\n2. FILTRA: descarta los que ya están en mi \"CRM AgenticOS\" (revisa la hoja).\n3. Para los 10 mejores: scrapea su web (si tienen) y detecta SEÑALES de necesidad\n   de mi servicio [TU SERVICIO]: web caída/vieja, sin WhatsApp visible, pocas\n   reseñas, sin redes ligadas — lo que aplique a mi oferta.\n4. Registra en el CRM: etapa \"nuevo\", origen \"radar\", y una FICHA por prospecto:\n   quién es | señal detectada | gancho de contacto sugerido en 1 línea (mi tono).\n5. Envíame el top 5 de la semana con su gancho, ordenado por probabilidad.\nReglas: no contactes a nadie; los datos sin verificar se marcan \"por confirmar\".\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: filas con origen \"radar\" fechadas en lunes.\n- **Verificado**: 3 lunes consecutivos + conversaciones iniciadas registradas.\n\n## Siguiente paso\n\n→ [ec-n4-002 Máquina de ventas]: el radar alimenta el pipeline completo con outreach asistido y agenda."
+    },
+    {
+      "id": "wf-n3-004",
+      "tipo": "workflow",
+      "nombre": "Publicador de contenido — Notion → Canva → redes",
+      "nivel": 3,
+      "mundo": "contenido",
+      "problema": "Publicas \"cuando hay tiempo\"; tu marca aparece y desaparece, y el algoritmo te castiga por intermitente.",
+      "resultado": "Tu parrilla semanal sale sola — ideas del banco, visual en Canva, programación en redes — y tú solo apruebas.",
+      "tiempo_valor": "1 h de setup → 3-5 posts/semana consistentes",
+      "apps": [
+        "notion",
+        "canva",
+        "postiz"
+      ],
+      "herramientas": [
+        "NOTION_QUERY_DATABASE_WITH_FILTER",
+        "CANVA_POST_DESIGNS",
+        "CANVA_POST_EXPORTS"
+      ],
+      "requisitos": [
+        "Banco de contenido (wf-n2-007) con ≥10 ideas",
+        "Canva conectado",
+        "Postiz conectado (o programar a mano el primer mes)"
+      ],
+      "alternativa_sin_conexion": "El flujo te entrega texto + visual listos y tú los programas a mano en cada red — pierdes 10 min, no la consistencia.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-004",
+      "siguiente": "ec-n4-001",
+      "metricas_exito": [
+        "4 semanas publicando ≥3 veces/semana sin fallar",
+        "Tiempo tuyo por post ≤5 min (solo aprobar)"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n3-autonomo/wf-n3-004-publicador-de-contenido.md",
+      "cuerpo_md": "# Publicador de contenido\n\n**Regla innegociable**: el agente NUNCA publica sin tu aprobación. Prepara todo; el \"sí\" es tuyo. (Cuando lleves un mes aprobando sin cambios, decide TÚ si le sueltas la correa.)\n\n## Pasos\n\n1. Prerrequisito: banco de contenido vivo (wf-n2-007). Sin banco, el publicador publica relleno.\n2. Configura la tarea programada (domingo 17:00) con el prompt de abajo.\n3. Domingo en la noche: revisa la parrilla propuesta, aprueba o ajusta en 10 min.\n4. La semana corre sola. Postiz publica lo aprobado en su horario.\n\n## Prompt del agente (tarea programada, domingo 17:00)\n\n```\nEres mi editor de contenido semanal:\n1. Toma de mi base de Notion \"Banco de contenido\" 3-5 ideas en estado \"idea\"\n   (balancea pilares: no me des 4 posts de venta seguidos).\n2. Para cada una: escribe el post final CON MI VOZ (mis ejemplos están en el\n   banco/ficha de contexto) adaptado a [RED PRINCIPAL].\n3. Genera el visual en Canva con mi branding (colores y fuente de mi ficha).\n4. Ármame LA PARRILLA: día/hora sugerida + post + visual, y envíamela para aprobar.\n5. SOLO cuando yo apruebe: programa en Postiz lo aprobado y actualiza Notion\n   a estado \"publicado\" con fecha.\nReglas: nada se programa sin mi OK explícito por pieza; si una idea no da para\npost bueno, dímelo y propón otra — no publiques relleno.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: parrilla aprobada + posts programados.\n- **Verificado**: 4 semanas consecutivas con ≥3 publicaciones rastreables al banco.\n\n## Siguiente paso\n\n→ [ec-n4-001 Departamento de contenido]: se suman investigador de tendencias y analista de resultados — contenido como sistema completo."
+    },
+    {
+      "id": "wf-n3-005",
+      "tipo": "workflow",
+      "nombre": "Cobranza amable — recordatorios que no incomodan",
+      "nivel": 3,
+      "mundo": "operacion",
+      "problema": "Te deben dinero y no cobras por pena; cada recordatorio te cuesta un trago amargo y muchos se te olvidan.",
+      "resultado": "Recordatorios de pago puntuales, con tu tono y escalamiento gradual — la pena la pone el agente, el dinero llega a ti.",
+      "tiempo_valor": "30 min de setup → cobras sin incomodarte (ni olvidarte)",
+      "apps": [
+        "googlesheets",
+        "gmail",
+        "whatsapp"
+      ],
+      "herramientas": [
+        "GOOGLESHEETS_BATCH_GET",
+        "GMAIL_CREATE_EMAIL_DRAFT",
+        "_2CHAT_MCP_SEND_WHATSAPP_MESSAGE"
+      ],
+      "requisitos": [
+        "Hoja de pagos pendientes en Sheets (cliente | monto | vencimiento | estado)",
+        "Gmail y/o 2Chat conectados",
+        "Banco de tono (pl-n1-007)"
+      ],
+      "alternativa_sin_conexion": "El prompt genera los 3 mensajes de la escalera para cada deudor; tú los envías con copiar y pegar.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-005",
+      "siguiente": "ec-n4-004",
+      "metricas_exito": [
+        "Cero pagos vencidos sin recordatorio >3 días",
+        "1 pago recuperado que ya dabas por perdido"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n3-autonomo/wf-n3-005-cobranza-amable.md",
+      "cuerpo_md": "# Cobranza amable\n\nLa escalera de 3 toques: recordatorio suave (día 1 de vencido) → seguimiento claro (día 7) → mensaje directo con fecha límite (día 15). Siempre con tu tono, nunca con amenazas.\n\n## Pasos\n\n1. Crea tu hoja \"Pagos pendientes\": cliente | concepto | monto | vencimiento | estado | último toque.\n2. Configura la tarea programada (diaria, 10:00) con el prompt de abajo.\n3. **Modo borrador el primer mes**: el agente redacta, tú envías. Cuando los mensajes salgan bien 10 veces seguidas, decide si pasas WhatsApp a envío directo.\n\n## Prompt del agente (tarea programada, diario 10:00)\n\n```\nEres mi asistente de cobranza amable:\n1. Lee mi hoja \"Pagos pendientes\" y detecta facturas vencidas sin toque reciente.\n2. Según los días de vencido, elige el nivel:\n   - Día 1-6: recordatorio suave (\"seguro se te pasó, te reenvío los datos\").\n   - Día 7-14: seguimiento claro (monto, concepto, método de pago, pregunta directa).\n   - Día 15+: mensaje directo con fecha límite y consecuencia acordada en el contrato.\n3. Redacta cada mensaje CON MI TONO (banco de respuestas) y créalo como BORRADOR:\n   correo en Gmail o texto listo para WhatsApp según el canal del cliente.\n4. Actualiza \"último toque\" en la hoja y envíame el resumen: a quién, qué nivel, cuánto suma lo vencido.\nReglas: solo borradores — yo envío. Nunca tono de amenaza. Si un cliente respondió\ncon un compromiso de pago, respeta su fecha antes del siguiente toque.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: hoja con \"último toque\" al día + borradores creados.\n- **Verificado**: 2 semanas sin vencidos desatendidos + monto recuperado registrado.\n\n## Siguiente paso\n\n→ [ec-n4-004 Back-office automático]: cobranza, facturación y reportes en un solo sistema."
+    },
+    {
+      "id": "wf-n3-006",
+      "tipo": "workflow",
+      "nombre": "Monitor de marca y competencia con alertas",
+      "nivel": 3,
+      "mundo": "ventas",
+      "problema": "Te enteras tarde de todo — que un competidor bajó precios, que hablan de ti, que salió una tendencia en tu nicho.",
+      "resultado": "Un vigía que barre la web cada semana y te alerta por WhatsApp solo cuando hay algo que amerita tu atención.",
+      "tiempo_valor": "30 min de setup → te enteras antes que nadie, sin doomscrolling",
+      "apps": [
+        "tavily",
+        "whatsapp"
+      ],
+      "herramientas": [
+        "TAVILY_SEARCH",
+        "TAVILY_EXTRACT",
+        "_2CHAT_MCP_SEND_WHATSAPP_MESSAGE"
+      ],
+      "requisitos": [
+        "Tavily conectado",
+        "Auditoría de presencia (wf-n2-006) hecha — define a quién vigilar",
+        "Canal de alerta (WhatsApp vía 2Chat o el Muse)"
+      ],
+      "alternativa_sin_conexion": "Versión manual quincenal: corre el prompt a mano con búsqueda web y revisa el reporte — mismo radar, disparado por ti.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-006",
+      "siguiente": "ec-n4-001",
+      "metricas_exito": [
+        "4 semanas de reportes sin falsos ruidos (solo alertas que valieron la pena)",
+        "1 reacción tuya a tiempo gracias a una alerta"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "validado_en_vivo": "2026-12-05",
+      "_archivo": "fichas/n3-autonomo/wf-n3-006-monitor-de-marca.md",
+      "cuerpo_md": "# Monitor de marca y competencia\n\nLa búsqueda está **validada en vivo** (Tavily vía Composio, 5 dic 2026). La regla de oro de un monitor: si todo es alerta, nada es alerta — el agente solo te escribe cuando hay señal real.\n\n## Pasos\n\n1. Define tu lista de vigilancia: tu marca, 3 competidores (de wf-n2-006) y 2 temas de tu nicho.\n2. Configura la tarea programada (viernes 8:00) con el prompt de abajo.\n3. Mensual: depura la lista. Un competidor que nunca da señal sale; uno nuevo entra.\n\n## Prompt del agente (tarea programada, viernes 8:00)\n\n```\nEres mi vigía de mercado. Cada viernes:\n1. Busca en la web novedades de la semana sobre:\n   - Mi marca: [TU MARCA] (menciones, reseñas nuevas)\n   - Competidores: [LISTA] (precios, lanzamientos, promociones, cambios de web)\n   - Temas: [2 TEMAS DE TU NICHO] (tendencias, noticias relevantes)\n2. FILTRA con dureza: solo lo accionable o lo que cambia el tablero.\n   Lo repetido, viejo o irrelevante no entra al reporte.\n3. Si hay algo 🔴 (me mencionan mal, competidor ataca mi segmento, oportunidad\n   con fecha límite): envíame alerta por WhatsApp HOY con fuente y sugerencia de reacción.\n4. Lo demás va al reporte semanal: 5 puntos máximo, cada uno con fuente y\n   \"¿y esto qué significa para mí?\" en una línea.\nReglas: toda afirmación con URL; semana sin señal = reporte de una línea\n(\"semana tranquila, nada accionable\") — eso también es información.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: reportes semanales en tu bóveda.\n- **Verificado**: 4 viernes consecutivos + al menos 1 alerta que generó acción tuya.\n\n## Siguiente paso\n\n→ [ec-n4-001 Departamento de contenido]: las tendencias que detecta el vigía alimentan directamente tu banco de ideas."
+    },
+    {
+      "id": "wf-n3-007",
+      "tipo": "workflow",
+      "nombre": "Onboarding de cliente nuevo en 5 minutos",
+      "nivel": 3,
+      "mundo": "operacion",
+      "problema": "Cada \"¡sí, trabajemos juntos!\" te cuesta 3 horas de papeleo — carpeta, contrato, kickoff, bienvenida — y a veces el arranque se enfría ahí.",
+      "resultado": "Del \"sí\" al proyecto andando en 5 minutos — carpeta creada, contrato en borrador, kickoff agendado, bienvenida enviada.",
+      "tiempo_valor": "1 h de setup → 3 h ahorradas por cliente + arranque profesional",
+      "apps": [
+        "googledrive",
+        "googledocs",
+        "googlecalendar",
+        "gmail"
+      ],
+      "herramientas": [
+        "GOOGLEDRIVE_CREATE_FOLDER",
+        "GOOGLEDOCS_CREATE_DOCUMENT",
+        "GOOGLECALENDAR_CREATE_EVENT",
+        "GMAIL_CREATE_EMAIL_DRAFT"
+      ],
+      "requisitos": [
+        "Google Workspace conectado (Drive/Docs/Calendar/Gmail)",
+        "Tu plantilla de contrato o alcance base",
+        "Propuesta aceptada (idealmente de pl-n2-003)"
+      ],
+      "alternativa_sin_conexion": "El prompt te da el checklist + textos listos (contrato base, correo de bienvenida); tú creas carpeta y evento a mano en 20 min.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-007",
+      "siguiente": "ec-n4-004",
+      "metricas_exito": [
+        "1 cliente real onboardeado en <10 min",
+        "El cliente comentó lo profesional del arranque"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n3-autonomo/wf-n3-007-onboarding-cliente.md",
+      "cuerpo_md": "# Onboarding de cliente nuevo\n\nLa primera impresión post-venta define la relación. Este flujo convierte tu momento más caótico (¡dijo que sí! ¿ahora qué?) en tu momento más profesional.\n\n## Pasos\n\n1. Prepara una vez: tu plantilla de contrato/alcance y tu correo de bienvenida tipo (con tu tono).\n2. Cuando un cliente acepte, dispara el prompt con sus datos.\n3. Revisa el contrato borrador (SIEMPRE — es documento legal) y el correo antes de enviar.\n\n## Prompt (se dispara cuando dices \"cliente nuevo: …\")\n\n```\nCLIENTE NUEVO: [NOMBRE] — [PROYECTO] — arranca [FECHA].\nSu propuesta aceptada: [ENLACE AL DOC de pl-n2-003, si existe]\nEjecuta mi onboarding:\n1. DRIVE: crea la carpeta \"Clientes/[AÑO] [NOMBRE]\" con subcarpetas:\n   01-Contrato, 02-Entregables, 03-Minutas, 04-Material del cliente.\n2. CONTRATO: crea un Doc desde mi plantilla, rellena nombre, alcance (de la\n   propuesta), fechas y monto. Lo que no sepas queda [POR CONFIRMAR]. Guárdalo en 01.\n3. KICKOFF: crea el evento en Calendar ([FECHA+3 días], 45 min) con agenda\n   en la descripción: expectativas, accesos, calendario de entregas, canal de comunicación.\n4. BIENVENIDA: borrador de correo con mi tono: qué sigue, fecha de kickoff,\n   qué necesito de él (lista de accesos/material), y el tono de \"estás en buenas manos\".\n5. CRM: actualiza su etapa a \"ganado\" en mi hoja.\nRepórtame todo con enlaces. Reglas: el contrato y el correo son BORRADORES — yo reviso y envío.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: carpeta + contrato + evento + borrador existen con timestamps del mismo momento.\n- **Verificado**: cliente real onboardeado y kickoff realizado.\n\n## Siguiente paso\n\n→ [ec-n4-004 Back-office automático]: el ciclo completo — onboarding, facturación, cobranza y reporte."
+    },
+    {
+      "id": "wf-n3-008",
+      "tipo": "integracion",
+      "nombre": "Sincronización automática Google Workspace",
+      "nivel": 3,
+      "mundo": "operacion",
+      "problema": "Tu Drive es un cajón de sastre, tus adjuntos viven en el correo y agendar algo requiere 4 mensajes de ida y vuelta.",
+      "resultado": "Drive, Calendar y Gmail conectados a tus agentes — archivos organizados y citas agendadas sin intervención manual.",
+      "tiempo_valor": "30 min de setup → el orden deja de depender de tu disciplina",
+      "apps": [
+        "googledrive",
+        "googlecalendar",
+        "gmail"
+      ],
+      "herramientas": [
+        "GOOGLEDRIVE_FIND_FILE",
+        "GOOGLEDRIVE_CREATE_FOLDER",
+        "GOOGLECALENDAR_CREATE_EVENT",
+        "GMAIL_FETCH_EMAILS"
+      ],
+      "requisitos": [
+        "Google Workspace conectado vía Composio (OAuth propio",
+        "nunca compartir claves)",
+        "Estructura de carpetas acordada (el agente propone",
+        "tú ratificas)"
+      ],
+      "alternativa_sin_conexion": "Rutina manual asistida: 1 vez/semana el prompt te dice exactamente qué archivar dónde y qué citas crear; tú ejecutas en 15 min.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-008",
+      "siguiente": "ec-n4-006",
+      "metricas_exito": [
+        "2 semanas sin archivos huérfanos en la raíz del Drive",
+        "Cero citas perdidas por falta de registro"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n3-autonomo/wf-n3-008-sync-google-workspace.md",
+      "cuerpo_md": "# Sincronización automática Google Workspace\n\n**Integración Premium del Marketplace.** Es el pegamento de tu operación: los demás agentes (onboarding, minutas, propuestas) asumen un Drive ordenado — este agente lo mantiene así.\n\n## Pasos\n\n1. Sesión única de orden: el agente propone tu árbol de carpetas (Clientes / Proyectos / Admin / Archivo); ajústalo y ratifícalo.\n2. Configura la tarea programada (diaria, 20:00) con el prompt de abajo.\n3. Primera semana en modo reporte (no mueve, solo propone). Después, suéltale el archivado — las citas siempre pasan por tu OK.\n\n## Prompt del agente (tarea programada, diario 20:00)\n\n```\nEres mi ordenador nocturno de Workspace:\n1. ADJUNTOS: revisa mis correos del día con adjuntos de clientes/proyectos;\n   guárdalos en su carpeta correcta de Drive (\"Clientes/[cliente]/04-Material\").\n   Si no identificas el destino, déjalo en \"_Por clasificar\" y repórtalo.\n2. HUÉRFANOS: archivos sueltos en la raíz de Drive → propón su destino.\n3. CITAS: correos del día pidiendo reunión sin evento creado → proponme el\n   evento (quién, cuándo según mis huecos, dónde) y créalo SOLO con mi OK.\n4. Resumen nocturno: qué archivaste, qué propones mover, qué citas detectaste.\nReglas: nunca borres nada; nunca compartas archivos con externos; las citas\nsiempre requieren mi confirmación.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: resúmenes nocturnos + raíz de Drive limpia.\n- **Verificado**: 2 semanas de orden sostenido sin intervención tuya.\n\n## Siguiente paso\n\n→ [ec-n4-006 Torre de control]: todos tus agentes reportan a un solo dashboard semanal."
+    },
+    {
+      "id": "wf-n3-009",
+      "tipo": "workflow",
+      "nombre": "Reporte semanal del negocio",
+      "nivel": 3,
+      "mundo": "operacion",
+      "problema": "Diriges a ciegas — sabes que \"hay movimiento\" pero no cuánto vendiste, cuánto te deben ni cómo va el pipeline, hasta que duele.",
+      "resultado": "Cada viernes a las 5pm, tus números claros en un Doc de 1 página — ventas, cobranza, pipeline y la tendencia — en tu correo.",
+      "tiempo_valor": "45 min de setup → decisiones con números, no con sensaciones",
+      "apps": [
+        "googlesheets",
+        "googledocs",
+        "gmail"
+      ],
+      "herramientas": [
+        "GOOGLESHEETS_BATCH_GET",
+        "GOOGLEDOCS_CREATE_DOCUMENT",
+        "GMAIL_CREATE_EMAIL_DRAFT"
+      ],
+      "requisitos": [
+        "CRM (wf-n2-004) y hoja de pagos (wf-n3-005) al día — el reporte es tan bueno como tus datos",
+        "Gmail conectado"
+      ],
+      "alternativa_sin_conexion": "Corre el prompt a mano el viernes pegando tus números; mismo reporte, disparado por ti.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-009",
+      "siguiente": "ec-n4-006",
+      "metricas_exito": [
+        "4 reportes consecutivos recibidos sin pedirlos",
+        "1 decisión tomada por ver una tendencia a tiempo"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n3-autonomo/wf-n3-009-reporte-semanal-negocio.md",
+      "cuerpo_md": "# Reporte semanal del negocio\n\nEl hábito que separa a un negocio de un autoempleo con sustos: números cada semana, en el mismo formato, comparados contra la semana anterior.\n\n## Pasos\n\n1. Prerrequisito honesto: CRM y hoja de pagos con datos reales. Basura entra, basura sale.\n2. Configura la tarea programada (viernes 17:00) con el prompt de abajo.\n3. Léelo el viernes (5 min). Una decisión por semana basada en el reporte — esa es la meta.\n\n## Prompt del agente (tarea programada, viernes 17:00)\n\n```\nEres mi analista de negocio. Cada viernes genera MI REPORTE SEMANAL:\n1. Lee mi \"CRM AgenticOS\" y mi hoja \"Pagos pendientes\".\n2. Calcula la semana: leads nuevos | conversaciones activas | propuestas enviadas |\n   cierres (ganados/perdidos) | $ cobrado | $ vencido | valor del pipeline por etapa.\n3. COMPARA contra la semana pasada (toma el reporte anterior): flechas ↑↓→ por métrica.\n4. SEMÁFORO: 🟢 lo que va bien / 🟡 lo que se está enfriando / 🔴 lo que necesita\n   acción mía la próxima semana (máx. 2 rojos, los de verdad).\n5. Crea el Doc \"Reporte semanal — [FECHA]\" en Drive/Reportes y mándamelo\n   (borrador de correo con el resumen de 5 líneas + enlace).\nReglas: números solo de las hojas — nada estimado \"al ojo\"; si un dato falta,\nel reporte dice \"sin dato\", no lo rellena. Formato idéntico cada semana.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: Docs de reporte fechados en viernes.\n- **Verificado**: 4 semanas consecutivas + comparativas correctas contra la semana previa.\n\n## Siguiente paso\n\n→ [ec-n4-006 Torre de control]: el reporte del negocio + el estado de todos tus agentes en un solo lugar."
+    },
+    {
+      "id": "wf-n3-010",
+      "tipo": "workflow",
+      "nombre": "Clipping de video — un video largo, cinco piezas",
+      "nivel": 3,
+      "mundo": "contenido",
+      "problema": "Grabas un video o clase de 1 hora, lo publicas una vez… y ahí muere. Todo ese contenido rinde el 10% de lo que podría.",
+      "resultado": "De cada video largo salen 5 guiones de clips + 2 posts + 1 idea de carrusel, directo a tu banco de contenido.",
+      "tiempo_valor": "15 min por video → 1 semana de contenido por cada video grabado",
+      "apps": [
+        "youtube",
+        "notion"
+      ],
+      "herramientas": [
+        "YOUTUBE_VIDEO_DETAILS",
+        "YOUTUBE_LIST_CAPTION_TRACK",
+        "NOTION_CREATE_NOTION_PAGE"
+      ],
+      "requisitos": [
+        "YouTube conectado (para tus propios videos)",
+        "Banco de contenido (wf-n2-007)"
+      ],
+      "alternativa_sin_conexion": "Pega la transcripción del video (YouTube te la da en \"Mostrar transcripción\") y el flujo es idéntico.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-aut-010",
+      "siguiente": "ec-n4-001",
+      "metricas_exito": [
+        "1 video procesado → 5 clips guionizados en el banco",
+        "2 clips publicados y comparados contra tus posts normales"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n3-autonomo/wf-n3-010-clipping-de-video.md",
+      "cuerpo_md": "# Clipping de video\n\nEl multiplicador de contenido: tú ya hiciste lo difícil (grabar con sustancia); el agente hace lo tedioso (minar los momentos).\n\n## Pasos\n\n1. Publica tu video largo (o súbelo oculto a YouTube).\n2. Corre el prompt con la URL (o configúralo como tarea: cada video nuevo de tu canal se procesa solo).\n3. Los guiones caen al banco de contenido; de ahí los toma tu publicador (wf-n3-004).\n\n## Prompt\n\n```\nVideo mío: [URL]\nLee la transcripción completa y extrae el oro:\n1. 5 CLIPS (30-60 seg cada uno): para cada uno dame — minuto inicio/fin,\n   gancho de primera línea para el reel, y el guion del texto en pantalla.\n   Criterio: momentos con emoción, dato sorprendente o consejo accionable.\n   NO los primeros 5 minutos de saludo.\n2. 2 POSTS de texto con la idea más fuerte, escritos con mi voz.\n3. 1 CARRUSEL: título + 7 láminas en bullets.\n4. Guarda todo en mi base de Notion \"Banco de contenido\" como ideas en\n   estado \"borrador\", pilar correspondiente, con referencia al video origen.\nReglas: solo contenido que está en el video — no agregues ideas externas;\nsi el video no da para 5 clips buenos, dame menos y dímelo.\n```\n\n## Cómo lo verifica Hermes\n\n- **Con artefacto**: entradas en Notion ligadas al video.\n- **Verificado**: 2 clips publicados con métricas comparadas.\n\n## Siguiente paso\n\n→ [ec-n4-001 Departamento de contenido]: grabar se convierte en tu único trabajo creativo; el sistema hace el resto."
+    },
+    {
+      "id": "ec-n4-001",
+      "tipo": "workflow",
+      "nombre": "Departamento de contenido — 5 agentes, un sistema",
+      "nivel": 4,
+      "mundo": "contenido",
+      "problema": "Ya tienes agentes sueltos de contenido, pero siguen dependiendo de ti como pegamento: tú decides, tú conectas, tú supervisas cada paso.",
+      "resultado": "Un departamento completo — investigador, redactor, diseñador, publicador y analista — coordinados entre sí; tú solo das dirección editorial semanal.",
+      "tiempo_valor": "1 tarde de setup → contenido como sistema que mejora solo",
+      "apps": [
+        "tavily",
+        "notion",
+        "canva",
+        "postiz",
+        "googlesheets"
+      ],
+      "herramientas": [
+        "TAVILY_SEARCH",
+        "NOTION_QUERY_DATABASE_WITH_FILTER",
+        "CANVA_POST_DESIGNS",
+        "GOOGLESHEETS_SPREADSHEETS_VALUES_APPEND"
+      ],
+      "requisitos": [
+        "wf-n2-007 + wf-n3-004 funcionando y verificados",
+        "wf-n3-006 (monitor) como fuente de tendencias",
+        "1 mes de datos de publicación para calibrar al analista"
+      ],
+      "alternativa_sin_conexion": "No aplica a este nivel — el ecosistema ES la coordinación de conexiones. Sin ellas, quédate en wf-n3-004, que funciona semi-manual.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-eco-001",
+      "siguiente": "ec-n4-005",
+      "metricas_exito": [
+        "4 semanas donde tu única intervención fue la reunión editorial de 20 min",
+        "El analista detectó un patrón que cambió la estrategia"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n4-ecosistema/ec-n4-001-departamento-de-contenido.md",
+      "cuerpo_md": "# Departamento de contenido\n\n**El salto de nivel 3 a 4 no es más agentes — es que se coordinen sin ti.** Aquí los flujos que ya tienes se vuelven cadena: la salida de uno es la entrada del otro.\n\n## La cadena (quién le pasa qué a quién)\n\n```\nINVESTIGADOR (lunes) ──tendencias──▶ banco de Notion\n     (usa el monitor wf-n3-006 + búsqueda del nicho)\nREDACTOR (martes) ──borradores con tu voz──▶ banco (estado: borrador)\nDISEÑADOR (martes) ──visuales en Canva──▶ ligados a cada borrador\nTÚ (miércoles, 20 min) ──apruebas la parrilla──▶ cola de publicación\nPUBLICADOR (resto de semana) ──programa en Postiz──▶ publicado\nANALISTA (domingo) ──métricas a Sheets──▶ informe: qué funcionó y POR QUÉ\n     └──recomendaciones──▶ INVESTIGADOR del lunes siguiente (el ciclo aprende)\n```\n\n## Pasos de implementación\n\n1. Verifica los prerrequisitos: este ecosistema se construye SOBRE wf-n2-007, wf-n3-004 y wf-n3-006 verificados. Sin esa base, vuelve ahí.\n2. Monta los 5 agentes como tareas programadas (cada uno tiene su prompt — pide el paquete completo \"departamento de contenido\" a tu Muse con esta ficha).\n3. Define tu reunión editorial: miércoles, 20 min, decides parrilla y línea. Es tu ÚNICO rol operativo.\n4. Mes 1: revisa el informe del analista con lupa; es el agente que más tarda en calibrar.\n\n## Reglas del departamento\n\n- Nada se publica sin tu aprobación de parrilla (la aprobación es por lote semanal, no por pieza — esa es la diferencia con el nivel 3).\n- El analista reporta métricas reales de las plataformas; si no puede leerlas, lo dice — no estima.\n- Una pieza que falle 2 ciclos (gancho débil, pilar quemado) se retira sola del patrón.\n\n## Cómo lo verifica Hermes\n\n- **Verificado**: 4 semanas de ciclo completo con intervención tuya ≤30 min/semana, con artefactos de cada eslabón (tendencias → borradores → parrilla → publicaciones → informe).\n\n## Siguiente paso\n\n→ [ec-n4-005 Fábrica white-label]: este departamento, replicado para un cliente, es un producto de $10-30k MXN/mes."
+    },
+    {
+      "id": "ec-n4-002",
+      "tipo": "workflow",
+      "nombre": "Máquina de ventas — de prospección a propuesta, punta a punta",
+      "nivel": 4,
+      "mundo": "ventas",
+      "problema": "Tienes piezas sueltas (radar, CRM, propuestas) pero el pipeline sigue goteando entre pieza y pieza — y el goteo eres tú.",
+      "resultado": "Un pipeline continuo donde cada lead fluye solo de etapa en etapa: prospección → enriquecimiento → outreach → conversación → agenda → propuesta. Tú solo cierras.",
+      "tiempo_valor": "1 día de setup → pipeline constante; tu rol queda en lo que solo tú puedes hacer, vender cara a cara",
+      "apps": [
+        "googlemaps",
+        "firecrawl",
+        "gmail",
+        "whatsapp",
+        "googlesheets",
+        "googlecalendar"
+      ],
+      "herramientas": [
+        "GOOGLE_MAPS_TEXT_SEARCH",
+        "FIRECRAWL_SCRAPE",
+        "GMAIL_CREATE_EMAIL_DRAFT",
+        "_2CHAT_MCP_GET_WHATSAPP_MESSAGES",
+        "GOOGLESHEETS_BATCH_GET",
+        "GOOGLECALENDAR_CREATE_EVENT"
+      ],
+      "requisitos": [
+        "wf-n3-003 (radar) + wf-n3-002 (WhatsApp+CRM) + wf-n2-004 (CRM) verificados",
+        "pl-n2-003 (propuestas) y wf-n2-009 (dossier) en uso",
+        "Tu oferta y precios claros en la ficha de contexto"
+      ],
+      "alternativa_sin_conexion": "No aplica — este es el nivel donde las conexiones son el sistema. La versión manual es simplemente el nivel 2-3 de cada pieza.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-eco-002",
+      "siguiente": "ec-n4-005",
+      "metricas_exito": [
+        "2 semanas con pipeline fluyendo sin intervención tuya entre etapas",
+        "1 venta cerrada 100% originada por la máquina"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n4-ecosistema/ec-n4-002-maquina-de-ventas.md",
+      "cuerpo_md": "# Máquina de ventas\n\n## El pipeline (cada flecha es un agente, no tú)\n\n```\nRADAR (lunes) ──20 prospectos──▶ CRM etapa \"nuevo\"\nENRIQUECEDOR ──dossier por prospecto A/B──▶ CRM + señal de necesidad\nOUTREACH ──borradores personalizados (correo/WA)──▶ TÚ apruebas y envías por lote\nREGISTRADOR (diario) ──respuestas de WhatsApp/correo──▶ CRM etapa \"conversando\"\nAGENDADOR ──interesado detectado──▶ propone huecos, crea cita con tu OK\nDOSSIER ──noche antes de cada cita──▶ tu preparación lista\nTÚ ──la llamada (lo único humano)──▶ cierre o no\nPROPUESTAS ──mismo día de la llamada──▶ Doc listo para tu revisión\nCOBRANZA (si gana) ──▶ onboarding wf-n3-007 + back-office ec-n4-004\n```\n\n## Pasos de implementación\n\n1. Audita tus piezas: radar, CRM, registrador de WhatsApp, dossier y propuestas deben estar **verificados** individualmente. La máquina no arregla piezas rotas — las encadena.\n2. Define los umbrales de handoff: ¿qué convierte un \"nuevo\" en \"contactar\"? (calificación A/B del radar) ¿qué dispara la agenda? (respuesta con interés explícito).\n3. Activa la cadena etapa por etapa, una por semana. Semana 1: radar→enriquecedor. Semana 2: + outreach. Así localizas fugas.\n4. Tu ritual diario queda en 2 momentos: aprobar outreach (10 min) y tus llamadas.\n\n## Reglas de la máquina\n\n- **Ningún mensaje a un prospecto sale sin tu aprobación** — el outreach masivo automático quema mercados y números de WhatsApp. Lote aprobado ≠ spam automático.\n- Cada etapa escribe en el CRM; si una pieza falla, el lead queda marcado \"atorado en [etapa]\", nunca desaparece en silencio.\n- El pipeline se mide en el reporte semanal (wf-n3-009): conversión por etapa, no solo total.\n\n## Cómo lo verifica Hermes\n\n- **Verificado**: trazabilidad completa de ≥5 leads desde \"radar\" hasta \"propuesta/cierre\" en el CRM, con artefacto en cada etapa, durante 2 semanas.\n\n## Siguiente paso\n\n→ [ec-n4-005 Fábrica white-label]: una máquina de ventas instalada a un cliente es el servicio más caro de tu catálogo."
+    },
+    {
+      "id": "ec-n4-003",
+      "tipo": "workflow",
+      "nombre": "Soporte 24/7 con tu conocimiento y escalamiento humano",
+      "nivel": 4,
+      "mundo": "comunicacion",
+      "problema": "Tus clientes preguntan a las 11pm y en domingo; o contestas tú a deshoras, o pierdes la venta/confianza.",
+      "resultado": "Un agente que responde por WhatsApp con TU conocimiento (tu bóveda, no genérico), resuelve lo frecuente y te escala solo lo que de verdad te necesita.",
+      "tiempo_valor": "1 día de setup → disponibilidad 24/7 sin quemarte",
+      "apps": [
+        "2chat",
+        "whatsapp"
+      ],
+      "herramientas": [
+        "_2CHAT_MCP_GET_WHATSAPP_MESSAGES",
+        "_2CHAT_MCP_SEND_WHATSAPP_MESSAGE"
+      ],
+      "requisitos": [
+        "2Chat con número de WhatsApp Business DEDICADO al soporte (no tu número personal)",
+        "Bóveda de conocimiento en Hermes con tus FAQs/procesos/políticas",
+        "Banco de respuestas (pl-n1-007) como semilla",
+        "2 semanas de modo supervisado ANTES de soltar"
+      ],
+      "alternativa_sin_conexion": "Autorespuesta de WhatsApp Business con tus 10 FAQs del banco de respuestas — cubre el 60% a costo cero.",
+      "canal": [
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-eco-003",
+      "siguiente": "ec-n4-005",
+      "metricas_exito": [
+        "≥70% de consultas resueltas sin escalarte tras calibración",
+        "Cero respuestas inventadas detectadas en auditoría semanal"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n4-ecosistema/ec-n4-003-soporte-24-7.md",
+      "cuerpo_md": "# Soporte 24/7 con escalamiento humano\n\n**El único flujo del catálogo donde un agente responde directo a terceros** — por eso sus reglas son las más estrictas y el periodo supervisado es obligatorio, no sugerido.\n\n## Arquitectura\n\n```\nCliente escribe (cualquier hora) ──▶ AGENTE lee\n  ├─ ¿Está en mi bóveda? (FAQ, política, proceso, precio público)\n  │     SÍ ──▶ responde con MI conocimiento + registra en bitácora\n  │     NO ──▶ \"Déjame confirmarlo con [TU NOMBRE], te respondo mañana a primera hora\"\n  │              + te ESCALA con contexto y borrador de respuesta\n  └─ ¿Es sensible? (queja, cancelación, negociación, urgencia médica/legal)\n        ──▶ escala SIEMPRE, sin intentar resolver\n```\n\n## Pasos de implementación\n\n1. Alimenta la bóveda: FAQs, políticas, precios públicos, procesos de entrega. **El agente solo puede decir lo que está ahí.**\n2. **Modo supervisado (2 semanas)**: el agente redacta, tú apruebas cada envío. Audita: ¿qué inventó? ¿qué escaló de más/de menos?\n3. Suelta por categorías: primero horarios y FAQs; precios después; nunca negociaciones.\n4. Auditoría semanal permanente: lee 10 conversaciones al azar. El día que detectes una respuesta inventada, el agente vuelve a supervisado.\n\n## Reglas duras\n\n- Si no está en la bóveda, **no se responde** — se escala. \"No sé, lo confirmo\" es una respuesta profesional; inventar precios no.\n- El agente se presenta como asistente, nunca se hace pasar por ti.\n- Quejas y cancelaciones son SIEMPRE humanas.\n- Bitácora completa de cada conversación en tu bóveda (es tu material de mejora y tu respaldo).\n\n## Cómo lo verifica Hermes\n\n- **Verificado**: 2 semanas post-supervisión con ≥70% resolución, bitácora completa y auditoría sin invenciones.\n\n## Siguiente paso\n\n→ [ec-n4-005 Fábrica white-label]: el soporte 24/7 instalado con la bóveda DEL CLIENTE es tu producto recurrente más defendible."
+    },
+    {
+      "id": "ec-n4-004",
+      "tipo": "workflow",
+      "nombre": "Back-office automático — facturación, cobranza y reportes",
+      "nivel": 4,
+      "mundo": "operacion",
+      "problema": "La administración te come las noches: facturar, perseguir pagos, ordenar papeles, armar números. Es lo que menos te gusta y lo que más pospones.",
+      "resultado": "El ciclo administrativo completo corre solo — del \"cliente ganado\" a la factura, la cobranza, el archivo y el reporte — y tú solo apruebas y firmas.",
+      "tiempo_valor": "1 día de setup → tus noches de \"ponerme al corriente\" desaparecen",
+      "apps": [
+        "googlesheets",
+        "googledocs",
+        "gmail",
+        "whatsapp",
+        "googledrive"
+      ],
+      "herramientas": [
+        "GOOGLESHEETS_BATCH_GET",
+        "GOOGLEDOCS_CREATE_DOCUMENT",
+        "GMAIL_CREATE_EMAIL_DRAFT",
+        "_2CHAT_MCP_SEND_WHATSAPP_MESSAGE",
+        "GOOGLEDRIVE_CREATE_FOLDER"
+      ],
+      "requisitos": [
+        "wf-n3-005 (cobranza) + wf-n3-007 (onboarding) + wf-n3-009 (reporte) verificados",
+        "wf-n3-008 (sync Workspace) manteniendo el orden",
+        "Tus datos fiscales y plantilla de factura/recibo definidos"
+      ],
+      "alternativa_sin_conexion": "No aplica — es la coordinación de los flujos n3. Sin conexiones, opera cada pieza por separado en su versión manual.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-eco-004",
+      "siguiente": "ec-n4-006",
+      "metricas_exito": [
+        "1 mes de ciclo completo sin noches de administración",
+        "Cierre de mes en 1 hora en vez de 1 fin de semana"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n4-ecosistema/ec-n4-004-back-office-automatico.md",
+      "cuerpo_md": "# Back-office automático\n\n## El ciclo (disparado por eventos, no por horarios)\n\n```\n\"Cliente ganado\" (CRM) ──▶ ONBOARDING (wf-n3-007): carpeta + contrato + kickoff\nContrato firmado ──▶ FACTURADOR: recibo/solicitud de factura desde plantilla,\n                      registro en \"Pagos pendientes\" con fechas del contrato\nVencimiento llega ──▶ COBRANZA (wf-n3-005): escalera de 3 toques con tu tono\nPago confirmado ──▶ ARCHIVERO: comprobante a Drive/cliente, hoja actualizada,\n                      agradecimiento con tu tono\nViernes 17:00 ──▶ REPORTE (wf-n3-009): ahora incluye flujo de caja del mes\nFin de mes ──▶ CIERRE: resumen fiscal del mes (facturado, cobrado, pendiente,\n                      gastos registrados) listo para tu contador\n```\n\n## Pasos de implementación\n\n1. Verifica las piezas n3 (cobranza, onboarding, reporte, sync) — cada una verificada por separado.\n2. Define los eventos disparadores en tu CRM (cambio de etapa = disparo). La diferencia con el nivel 3: ya no hay horarios, hay **reacciones en cadena**.\n3. Lo fiscal es sagrado: el agente PREPARA facturas/recibos, pero nada con valor fiscal se emite sin tu revisión. Tu contador sigue siendo tu contador.\n4. Mes 1: corre el cierre de mes en paralelo con tu método viejo. Si cuadran, jubila el método viejo.\n\n## Cómo lo verifica Hermes\n\n- **Verificado**: 1 ciclo completo real (ganado → facturado → cobrado → archivado → reportado) con artefacto en cada eslabón, + 1 cierre de mes que cuadró contra revisión manual.\n\n## Siguiente paso\n\n→ [ec-n4-006 Torre de control]: todos los ciclos visibles en un solo tablero."
+    },
+    {
+      "id": "ec-n4-005",
+      "tipo": "workflow",
+      "nombre": "Fábrica white-label — replica tus flujos para TUS clientes",
+      "nivel": 4,
+      "mundo": "ventas",
+      "problema": "Ya dominas tus agentes… y tus clientes te preguntan \"¿y esto me lo puedes armar a mí?\". Hoy cada instalación sería artesanal e irrepetible.",
+      "resultado": "Un método de instalación replicable — diagnóstico, tropicalización, despliegue y entrega — que convierte cualquier flujo de este catálogo en un servicio que vendes (DIY/DWY/DFY).",
+      "tiempo_valor": "La graduación del curso — dejas de ser usuario de IA y te vuelves proveedor del \"departamento IA\"",
+      "apps": [],
+      "requisitos": [
+        "≥2 ecosistemas n4 verificados EN TU PROPIO negocio (nadie vende lo que no vive)",
+        "Niveles y diagnóstico de AgenticOS dominados (para diagnosticar al cliente)",
+        "Tu escalera de precios definida (DIY / DWY / DFY)"
+      ],
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-eco-005",
+      "siguiente": "ec-n4-006",
+      "metricas_exito": [
+        "1 cliente real con un flujo instalado y corriendo 1 mes",
+        "Contrato recurrente firmado (mantenimiento/mejora mensual)"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n4-ecosistema/ec-n4-005-fabrica-white-label.md",
+      "cuerpo_md": "# Fábrica white-label\n\n**El nivel \"departamento IA\" del nicho AgenticOS.** Todo el catálogo que aplicaste a tu negocio se convierte en tu inventario de productos. La fábrica no es tecnología nueva — es un MÉTODO de instalación repetible.\n\n## El método de instalación (por cliente)\n\n1. **DIAGNÓSTICO** — aplica al cliente el worksheet de nivel (ac-n1-001) y el análisis de presencia (wf-n2-006). Su nivel define qué venderle: a un Curioso no le vendas ecosistemas.\n2. **RECETA** — elige del catálogo 1 gap doloroso + la escalera de fichas que lo cierra. Empieza SIEMPRE por una victoria rápida (su \"resumen diario de correos\").\n3. **TROPICALIZACIÓN** — adapta prompts, tono y criterios a SU nicho con SU ficha de contexto. El pilar de 8 apartados no cambia; sus datos sí. (Regla SPEC-07: la skill entregada es un documento de instrucciones, nunca código que se autoejecuta.)\n4. **DESPLIEGUE** — sus propias cuentas, su propio OAuth de Composio, su propia bóveda. **Nunca tus credenciales en el negocio del cliente, nunca sus datos en tu bóveda.**\n5. **ENTREGA Y PRUEBA** — el flujo corre con el criterio de verificación de su ficha (ej. 5 digests en 5 días). Entregas con evidencia, no con promesas.\n6. **RECURRENCIA** — contrato de mantenimiento: auditoría mensual, ajustes, el siguiente flujo de su escalera. El cliente sube de nivel → tú vendes el siguiente nivel.\n\n## La escalera de oferta (modelo AgenticOS)\n\n| Modalidad | Qué haces | Precio relativo |\n|---|---|---|\n| **DIY** | Le vendes el acceso al método y lo acompañas en comunidad | $ |\n| **DWY** | Lo instalas CON él (él opera, tú guías) | $$ |\n| **DFY** | Lo instalas, operas y mantienes — su departamento IA externo | $$$ recurrente |\n\n## Reglas de la fábrica\n\n- No instales lo que no tengas verificado en tu propio negocio ≥1 mes.\n- Cada cliente firma su consentimiento de datos; su bóveda es suya y aislada.\n- Documenta cada instalación como caso de éxito (tipo `caso_exito` de este catálogo) — con su permiso: es tu mejor material de venta.\n\n## Cómo lo verifica Hermes\n\n- **Verificado**: 1 instalación real con el flujo corriendo 1 mes en cuentas del cliente + testimonio/caso documentado.\n\n## Siguiente paso\n\n→ [ec-n4-006 Torre de control]: con 2+ clientes instalados necesitas supervisar flotas, no flujos."
+    },
+    {
+      "id": "ec-n4-006",
+      "tipo": "workflow",
+      "nombre": "Torre de control — supervisas, no operas",
+      "nivel": 4,
+      "mundo": "operacion",
+      "problema": "Con 5+ agentes corriendo ya no sabes qué corrió, qué falló ni cuánto te está ahorrando cada uno — el dueño de agentes se volvió su empleado.",
+      "resultado": "Un tablero semanal del estado de TODOS tus agentes — corrió/falló, valor generado, qué necesita tu decisión — y una bitácora que no depende de tu memoria.",
+      "tiempo_valor": "2 h de setup → 15 min/semana para gobernar todo tu ecosistema",
+      "apps": [
+        "googlesheets",
+        "gmail"
+      ],
+      "herramientas": [
+        "GOOGLESHEETS_SPREADSHEETS_VALUES_APPEND",
+        "GOOGLESHEETS_BATCH_GET",
+        "GMAIL_CREATE_EMAIL_DRAFT"
+      ],
+      "requisitos": [
+        "≥3 agentes n3/n4 corriendo",
+        "Cada agente ya reporta su resumen (está en el diseño de todas las fichas n3)"
+      ],
+      "alternativa_sin_conexion": "Una hoja a mano con una fila por agente que actualizas cada viernes con sus resúmenes — humilde pero suficiente hasta 5 agentes.",
+      "canal": [
+        "muse",
+        "hermes",
+        "app"
+      ],
+      "plan": "premium",
+      "mision": "m-eco-006",
+      "metricas_exito": [
+        "4 lunes con tablero puntual",
+        "1 agente pausado o ajustado por decisión informada del tablero"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "fichas/n4-ecosistema/ec-n4-006-torre-de-control.md",
+      "cuerpo_md": "# Torre de control\n\nEl cierre del arco AgenticOS: **Curioso pregunta → Con contexto delega tareas → Autónomo delega flujos → Ecosistema gobierna.** Tu trabajo ya no es operar agentes; es decidir cuáles viven, cuáles mueren y qué sigue.\n\n## Arquitectura\n\n```\nCada agente (digest, radar, publicador, cobranza…) ──resumen de ejecución──▶\nBITÁCORA central (hoja \"Flota AgenticOS\"):\n  agente | última corrida | estado (✅/⚠️/❌) | piezas producidas | tiempo ahorrado est. | pendiente de mí\n                                    │\nSUPERVISOR (domingo 20:00) ──▶ TABLERO SEMANAL:\n  1. SALUD: qué corrió, qué falló y por qué (sin tecnicismos)\n  2. VALOR: horas ahorradas y resultados por agente (del mes, acumulado)\n  3. DECISIONES: qué espera tu OK (máx. 3, priorizadas)\n  4. PROPUESTA: qué agente ajustar, pausar o cuál ficha del catálogo instalar después\n```\n\n## Pasos de implementación\n\n1. Crea la hoja \"Flota AgenticOS\" (una fila por agente, columnas de arriba).\n2. Ajusta cada agente para que al final de su corrida escriba su fila (añade a su prompt: \"registra tu resumen en la hoja Flota AgenticOS\").\n3. Monta el agente SUPERVISOR (domingo 20:00) que lee la bitácora y arma el tablero.\n4. Tu ritual de lunes: 15 min con el tablero. Toma las decisiones pendientes. Punto.\n\n## Reglas\n\n- Un agente que falla 2 semanas seguidas se pausa solo y lo reporta — los agentes zombi son deuda.\n- El \"tiempo ahorrado\" se calcula con la fórmula de la ficha de cada agente (tiempo_valor), no con optimismo.\n- El supervisor nunca modifica otros agentes — solo propone; la decisión es tuya.\n\n## Cómo lo verifica Hermes\n\n- **Verificado**: 4 tableros semanales consecutivos + 1 decisión ejecutada (pausa/ajuste/alta de agente) documentada.\n\n## Siguiente paso\n\nEste es el último eslabón del catálogo semilla. Desde aquí: profundizar por nicho (tropicalización), o escalar la fábrica white-label con flota multi-cliente."
+    },
+    {
+      "id": "gap-001",
+      "tipo": "gap",
+      "nombre": "Respondes WhatsApp a mano más de 1 hora al día",
+      "nivel": 2,
+      "mundo": "comunicacion",
+      "problema": "Tu canal de ventas más caliente es también tu mayor fuga de tiempo y foco.",
+      "resultado": "Al cerrar el gap — bandeja vigilada, leads registrados y borradores listos; tu hora diaria baja a 15 minutos.",
+      "tiempo_valor": "~5 h/semana recuperables",
+      "apps": [],
+      "requisitos": [],
+      "canal": [
+        "hermes",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "regla_deteccion": "Señales del grafo/entrevista: menciona WhatsApp como canal principal de clientes (apartado 5 del pilar) + reporta \">1 h/día respondiendo\" o \"se me pasan mensajes\" en fricciones (apartado 3) + sin flujo de mensajería activo (diagnóstico pregunta 4 = no).",
+      "cierra_con": [
+        "wf-n2-001",
+        "wf-n3-002",
+        "ec-n4-003"
+      ],
+      "metricas_exito": [
+        "Tiempo diario en WhatsApp medido antes/después",
+        "Cero chats de clientes sin respuesta >24 h"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "gaps/gap-001-whatsapp-manual.md",
+      "cuerpo_md": "# Gap: WhatsApp manual >1 h/día\n\n## Por qué duele\n\nEs trabajo reactivo que fragmenta tu día entero: cada notificación rompe 20 minutos de foco. Y lo irónico: por estar respondiendo, pierdes los mensajes que sí eran dinero.\n\n## La escalera que lo cierra\n\n1. **[wf-n2-001 Bandeja unificada]** — primero visibilidad: todo lo que te escriben, en un resumen con borradores (tú envías).\n2. **[wf-n3-002 Conector WhatsApp + CRM]** — luego registro automático: ningún lead se pierde aunque tú no estés.\n3. **[ec-n4-003 Soporte 24/7]** — al final, respuesta autónoma de FAQs con tu bóveda (solo tras periodo supervisado).\n\n**Primera victoria sugerida**: wf-n2-001 hoy mismo — 30 minutos de setup, resultado a la primera corrida."
+    },
+    {
+      "id": "gap-002",
+      "tipo": "gap",
+      "nombre": "Tu agenda y pendientes viven en tu cabeza",
+      "nivel": 1,
+      "mundo": "operacion",
+      "problema": "Lo urgente maneja tu día; lo importante no tiene cita. El estrés no es por carga — es por tener el plan en RAM mental.",
+      "resultado": "Al cerrar el gap — agenda explicada cada mañana, pendientes capturados y lo importante con bloque en el calendario.",
+      "tiempo_valor": "~45 min/día de fricción mental",
+      "apps": [],
+      "requisitos": [],
+      "canal": [
+        "hermes",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "regla_deteccion": "Señales: fricciones mencionan \"se me olvidan cosas\", \"no me alcanza el día\" o \"vivo apagando fuegos\" (apartado 3) + sin sistema de tareas externo detectado (apartado 6 vacío o \"en mi cabeza\") + diagnóstico preguntas 2-3 = no.",
+      "cierra_con": [
+        "pl-n1-002",
+        "pl-n1-006",
+        "wf-n2-005",
+        "wf-n3-001"
+      ],
+      "metricas_exito": [
+        "Pendientes capturados fuera de la cabeza (≥10)",
+        "5 días seguidos con plan del día"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "gaps/gap-002-agenda-en-la-cabeza.md",
+      "cuerpo_md": "# Gap: la agenda vive en tu cabeza\n\n## Por qué duele\n\nLa cabeza es pésimo disco duro y peor calendario: te cobra renta en estrés por cada pendiente que guarda, y aun así se le caen.\n\n## La escalera que lo cierra\n\n1. **[pl-n1-006 Vacía tu cabeza]** — brain dump a Google Tasks, 10 minutos, hoy.\n2. **[pl-n1-002 Mi agenda explicada]** — briefing matutino del calendario.\n3. **[wf-n2-005 Agenda inteligente]** — tareas × calendario con Eisenhower; lo importante consigue cita.\n4. **[wf-n3-001 Digest diario 7am]** — todo lo anterior te llega solo, cada mañana.\n\n**Primera victoria sugerida**: pl-n1-006 ahora mismo — es el más barato de todo el catálogo y el alivio se siente el mismo día."
+    },
+    {
+      "id": "gap-003",
+      "tipo": "gap",
+      "nombre": "Prospectas solo cuando no tienes clientes (montaña rusa)",
+      "nivel": 3,
+      "mundo": "ventas",
+      "problema": "Meses llenos y meses vacíos. Cuando hay trabajo no prospectas; cuando se acaba, prospectas desesperado (y se nota).",
+      "resultado": "Al cerrar el gap — pipeline constante alimentado cada semana, sin depender de tu tiempo libre ni de tu ánimo.",
+      "tiempo_valor": "La diferencia entre facturación estable y sustos trimestrales",
+      "apps": [],
+      "requisitos": [],
+      "canal": [
+        "hermes",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "regla_deteccion": "Señales: ingresos descritos como irregulares (\"hay meses buenos y malos\", apartado 4) + sin actividad de prospección recurrente en proyectos (apartado 6) + CRM inexistente o desactualizado + fricciones mencionan \"conseguir clientes\" como dolor.",
+      "cierra_con": [
+        "pl-n1-003",
+        "wf-n2-004",
+        "wf-n3-003",
+        "ec-n4-002"
+      ],
+      "metricas_exito": [
+        "Prospectos nuevos/semana ≥10 durante 1 mes",
+        "Pipeline con valor estimado visible"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "gaps/gap-003-prospeccion-montana-rusa.md",
+      "cuerpo_md": "# Gap: prospección en montaña rusa\n\n## Por qué duele\n\nLa prospección manual compite contra el trabajo facturado — y siempre pierde. Resultado: siembras solo cuando el granero está vacío, que es exactamente el peor momento.\n\n## La escalera que lo cierra\n\n1. **[pl-n1-003 Investiga a tu competencia]** — afina tu posicionamiento antes de salir a buscar.\n2. **[wf-n2-004 CRM de arranque]** — ningún lead sin registro ni seguimiento.\n3. **[wf-n3-003 Radar de clientes]** — 20 prospectos calificados cada lunes, llueva o truene.\n4. **[ec-n4-002 Máquina de ventas]** — el pipeline completo fluye solo; tú solo cierras.\n\n**Primera victoria sugerida**: wf-n2-004 esta semana — sin CRM, el radar llenaría una cubeta agujerada."
+    },
+    {
+      "id": "gap-004",
+      "tipo": "gap",
+      "nombre": "Publicas contenido \"cuando hay tiempo\"",
+      "nivel": 2,
+      "mundo": "contenido",
+      "problema": "Tu marca aparece y desaparece; cada post es un parto desde cero y el algoritmo castiga la intermitencia.",
+      "resultado": "Al cerrar el gap — banco de ideas que no se vacía, parrilla semanal constante y cada video rindiendo por cinco.",
+      "tiempo_valor": "De 40 min/post esporádico a 3-5 posts/semana sostenidos",
+      "apps": [],
+      "requisitos": [],
+      "canal": [
+        "hermes",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "regla_deteccion": "Señales: contenido/redes aparece en oferta o proyectos (apartados 4/6) + frecuencia real irregular (última publicación >7 días en el análisis de redes de MVP-02) + fricciones mencionan \"no sé qué publicar\" o \"no me da la vida para redes\".",
+      "cierra_con": [
+        "pl-n1-007",
+        "wf-n2-007",
+        "wf-n3-004",
+        "wf-n3-010",
+        "ec-n4-001"
+      ],
+      "metricas_exito": [
+        "4 semanas consecutivas con ≥3 publicaciones",
+        "Tiempo por post ≤10 min"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "gaps/gap-004-contenido-cuando-hay-tiempo.md",
+      "cuerpo_md": "# Gap: contenido intermitente\n\n## Por qué duele\n\nEn contenido, la consistencia mediocre le gana a la brillantez esporádica. Cada pausa larga reinicia tu alcance casi a cero — pagas el costo de empezar una y otra vez.\n\n## La escalera que lo cierra\n\n1. **[pl-n1-007 Banco de respuestas]** — captura tu voz (sin ella todo sonará a bot).\n2. **[wf-n2-007 Banco de contenido en Notion]** — ideas clasificadas que no se acaban.\n3. **[wf-n3-004 Publicador]** + **[wf-n3-010 Clipping]** — la parrilla sale sola y cada video se multiplica.\n4. **[ec-n4-001 Departamento de contenido]** — el sistema completo con analista que aprende.\n\n**Primera victoria sugerida**: wf-n2-007 este fin de semana — 20 ideas sembradas matan para siempre el \"no sé qué publicar\"."
+    },
+    {
+      "id": "gap-005",
+      "tipo": "gap",
+      "nombre": "No sabes qué dicen de ti ni qué hace tu competencia",
+      "nivel": 2,
+      "mundo": "ventas",
+      "problema": "Compites a ciegas — precios, ofertas y reputación se mueven cada semana y tú te enteras cuando un cliente te lo cuenta.",
+      "resultado": "Al cerrar el gap — auditoría clara de cómo te ven, y un vigía que te avisa cuando algo cambia en tu tablero.",
+      "tiempo_valor": "Reaccionar en días, no en meses",
+      "apps": [],
+      "requisitos": [],
+      "canal": [
+        "hermes",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "regla_deteccion": "Señales: no nombra competidores concretos en la entrevista (apartado 5 sin competencia) + sin auditoría de presencia previa + perfil con reseñas sin responder o web desactualizada detectada en el análisis de redes (MVP-02).",
+      "cierra_con": [
+        "pl-n1-003",
+        "wf-n2-006",
+        "wf-n3-006"
+      ],
+      "metricas_exito": [
+        "Auditoría con calificación por canal hecha",
+        "4 semanas de monitor sin sorpresas de mercado"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "gaps/gap-005-no-sabes-que-dicen.md",
+      "cuerpo_md": "# Gap: ceguera competitiva\n\n## Por qué duele\n\nNo es solo perder clientes frente a competidores más visibles — es fijar precios, promesas y posicionamiento con datos de hace un año.\n\n## La escalera que lo cierra\n\n1. **[pl-n1-003 Investiga a tu competencia]** — la foto inicial en 15 minutos.\n2. **[wf-n2-006 Análisis de presencia digital]** — tú vs ellos, con calificación y 5 mejoras.\n3. **[wf-n3-006 Monitor de marca]** — la foto se vuelve película: vigilancia semanal con alertas.\n\n**Primera victoria sugerida**: pl-n1-003 hoy — 15 minutos y sales sabiendo más de tu mercado que en el último año."
+    },
+    {
+      "id": "gap-006",
+      "tipo": "gap",
+      "nombre": "Cada cliente nuevo te cuesta 3 horas de papeleo",
+      "nivel": 3,
+      "mundo": "operacion",
+      "problema": "Propuesta, contrato, carpeta, cobro, facturas — el \"sí\" del cliente dispara tu peor semana en vez de tu mejor momento.",
+      "resultado": "Al cerrar el gap — del \"sí\" al kickoff en minutos, y el ciclo administrativo corriendo solo hasta el cobro.",
+      "tiempo_valor": "~3 h por cliente + arranques que ya no se enfrían",
+      "apps": [],
+      "requisitos": [],
+      "canal": [
+        "hermes",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "regla_deteccion": "Señales: fricciones mencionan \"administración\", \"papeleo\" o \"me atraso en facturar\" (apartado 3) + trabaja por proyectos/clientes (apartado 4) + sin flujos de operación activos (diagnóstico pregunta 4 = no, o solo flujos de contenido).",
+      "cierra_con": [
+        "wf-n2-008",
+        "pl-n2-003",
+        "wf-n3-007",
+        "wf-n3-005",
+        "ec-n4-004"
+      ],
+      "metricas_exito": [
+        "Onboarding real en <10 min",
+        "Cero facturas olvidadas en el mes"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "gaps/gap-006-papeleo-por-cliente.md",
+      "cuerpo_md": "# Gap: papeleo por cliente\n\n## Por qué duele\n\nEs trabajo no facturable que retrasa el facturable — y la primera impresión del cliente nuevo es tu parte más desorganizada.\n\n## La escalera que lo cierra\n\n1. **[wf-n2-008 Minuta automática]** + **[pl-n2-003 Propuestas desde minutas]** — de reunión a propuesta el mismo día.\n2. **[wf-n3-007 Onboarding en 5 minutos]** — carpeta, contrato, kickoff y bienvenida de un disparo.\n3. **[wf-n3-005 Cobranza amable]** — los pagos se persiguen solos.\n4. **[ec-n4-004 Back-office automático]** — el ciclo completo encadenado por eventos.\n\n**Primera victoria sugerida**: pl-n2-003 en tu próxima reunión de venta — propuesta el mismo día se nota (y cierra) distinto."
+    },
+    {
+      "id": "gap-007",
+      "tipo": "gap",
+      "nombre": "La IA no te conoce — repites tu contexto en cada chat",
+      "nivel": 1,
+      "mundo": "contexto",
+      "problema": "Cada conversación con la IA empieza de cero; recibes respuestas de enciclopedia porque eres un extraño para tu propio asistente.",
+      "resultado": "Al cerrar el gap — la IA responde como asistente que te conoce: tu negocio, tu tono, tus prioridades. Es EL gap raíz; cerrado, todas las demás fichas rinden el doble.",
+      "tiempo_valor": "El multiplicador de todo lo demás",
+      "apps": [],
+      "requisitos": [],
+      "canal": [
+        "hermes",
+        "app"
+      ],
+      "plan": "free_comunidad",
+      "regla_deteccion": "Señales: diagnóstico pregunta 1 = no (la IA no conoce su contexto) — es el gap por defecto de todo Curioso. También aplica en niveles superiores si la ficha de contexto tiene >3 apartados \"sin dato\" o lleva >3 meses sin actualizar.",
+      "cierra_con": [
+        "pl-n1-005",
+        "pl-n1-007"
+      ],
+      "metricas_exito": [
+        "Ficha de contexto con los 8 apartados",
+        "Diferencia notada en 3 conversaciones con contexto vs sin"
+      ],
+      "version": "1.0.0",
+      "estado": "publicado",
+      "_archivo": "gaps/gap-007-ia-no-te-conoce.md",
+      "cuerpo_md": "# Gap: la IA no te conoce\n\n## Por qué duele\n\nEl 90% se queda en el nivel 1 exactamente por esto (la base de la pirámide): usan IA genérica para problemas específicos. La brecha no se cierra con mejores prompts — se cierra con contexto.\n\n## La escalera que lo cierra\n\n1. **[pl-n1-005 Tu ficha de contexto]** — los 8 apartados del pilar, 30 minutos, una vez.\n2. **[pl-n1-007 Banco de respuestas con tu tono]** — que además de conocerte, suene a ti.\n3. Después: tu bóveda en Hermes (cuando actives la app) convierte la ficha en grafo vivo.\n\n**Primera victoria sugerida**: pl-n1-005 hoy. Es el prerrequisito silencioso de medio catálogo — por eso el diagnóstico de la app lo recomienda primero a casi todos."
+    }
+  ]
+}

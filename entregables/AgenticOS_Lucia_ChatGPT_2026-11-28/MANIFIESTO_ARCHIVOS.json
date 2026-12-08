@@ -1,0 +1,297 @@
+{
+  "note": "Hashes cover all other package files; this manifest does not hash itself.",
+  "files": [
+    {
+      "path": "00_LEEME_PRIMERO.md",
+      "bytes": 3729,
+      "sha256": "d487402fc2ed38debf3a6824ce27a0aa8b903fe8aaf31c1ceb15b6bf4ff6fba0"
+    },
+    {
+      "path": "01_PROMPT_PARA_CHATGPT.md",
+      "bytes": 3734,
+      "sha256": "c5962974376b2146a7135fc73184937cd977beaa6368e8f1192a3a83a4b8ecdf"
+    },
+    {
+      "path": "02_BASE_DE_CONOCIMIENTOS.md",
+      "bytes": 11203,
+      "sha256": "61cef24753a849c0b2f30d4942326a5cf8b0fe7385950901389a2bbeb8c5fd8c"
+    },
+    {
+      "path": "03_PROMPTS_CONTINUIDAD.md",
+      "bytes": 7131,
+      "sha256": "4753ad285a900ce22ff3fc320f020eb7983d123b6b244630673738a7b0599166"
+    },
+    {
+      "path": "04_ESTADO_Y_DECISIONES.json",
+      "bytes": 1535,
+      "sha256": "d4884c0727445d050855ea84758f16f6973bb7f94186fe6528305972090e5a45"
+    },
+    {
+      "path": "05_INDICE_IMAGENES.md",
+      "bytes": 4435,
+      "sha256": "b5dfc21a3fbc7b934fd2ebae30066d8e0a77ac53cdd74cf0c610d6d55f63c797"
+    },
+    {
+      "path": "contexto_agenticos/BUYER_PERSONAS.json",
+      "bytes": 4689,
+      "sha256": "00b27b950a83cd44407274c47ebff79370238ada532c25c041330d1aa9b2c596"
+    },
+    {
+      "path": "contexto_agenticos/LEEME.md",
+      "bytes": 891,
+      "sha256": "366055a737795f69aea5b250c14d286096951ed3f7c13d6eb6e82f3fd872d8b3"
+    },
+    {
+      "path": "contexto_agenticos/PARRILLA_A_2026-11-30.json",
+      "bytes": 9714,
+      "sha256": "d9a54591cf70ced3ace73421b3a9af6feb97a0dc1acf52ad563fc5b79c8b9f1f"
+    },
+    {
+      "path": "contexto_agenticos/parrilla_A_2026-11-30/CEREBRO_ficha_de_contexto.txt",
+      "bytes": 1415,
+      "sha256": "349642dc101503e183216f6eac6afbb5ca3b20bcccb5d90abc1659b391f44c9e"
+    },
+    {
+      "path": "contexto_agenticos/parrilla_A_2026-11-30/CONTENIDO.md",
+      "bytes": 9992,
+      "sha256": "0c423e73b0f81028a32c8fc8995f815412734023e5c2414b69206198ac3fa614"
+    },
+    {
+      "path": "contexto_agenticos/parrilla_A_2026-11-30/SISTEMA_plantilla_de_instrucciones.txt",
+      "bytes": 1872,
+      "sha256": "55ea87b7c1fb5e34b5950a1f4287004570e0da87f32337fce0ec0597b5421905"
+    },
+    {
+      "path": "guiones-video/PITCH_12x5_AGENTICOS.md",
+      "bytes": 11676,
+      "sha256": "d990a3a8b44a754f0d500f215913f447348cfd515eee7c43caacf9f002129dbd"
+    },
+    {
+      "path": "guiones-video/assets/lucia/SELECCION.md",
+      "bytes": 2911,
+      "sha256": "1805bc1225cc518a1fee193a4d2ae57d2ddb90cb21ba6ce1f615670137618c8d"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/LEEME_TANDAS.md",
+      "bytes": 744,
+      "sha256": "349775c18b504f4c61df70d0db19f2baadb1dde2e62032bfe6b407b679342d15"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/PROMPT_ORIGINAL_TANDAS_01_Y_02.txt",
+      "bytes": 658,
+      "sha256": "82fd7df619575077815eaa3b0eb6f11b7e53676937ec7e8e88f6a9fbdd4df878"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/lucia_A.png",
+      "bytes": 2646373,
+      "sha256": "0f4144ad269376702430246bd25b959e5d26a5d32874d0545f09c9046e222eae",
+      "width": 1080,
+      "height": 1920,
+      "role": "Tanda 3 · candidata no seleccionada"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/lucia_B.png",
+      "bytes": 2529678,
+      "sha256": "6b1b6866092be786166663765f9bd8c512481093dbfa055eadefbf09e77aa43d",
+      "width": 1080,
+      "height": 1920,
+      "role": "Tanda 3 · candidata no seleccionada"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/lucia_C.png",
+      "bytes": 2589907,
+      "sha256": "5d992d67f1a459b06a771cff95724449ec4c4fff59251fa8a749a850271e7dd8",
+      "width": 1080,
+      "height": 1920,
+      "role": "Tanda 3 · candidata no seleccionada"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/lucia_D.png",
+      "bytes": 2675987,
+      "sha256": "e5a8c8c29128afc84de2f59161b2effb6755c8d9cd17a71f2f2902a4b669895a",
+      "width": 1080,
+      "height": 1920,
+      "role": "Tanda 3 · candidata D elegida · misma imagen que referencia principal"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/lucia_candidatas.png",
+      "bytes": 2999727,
+      "sha256": "b8b6c30d756799111db22d9f5aa14b41aff0209515b9127b2639d6e9daa0cf67",
+      "width": 1089,
+      "height": 1929,
+      "role": "Tanda 3 · hoja de contacto actual"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/lucia_casting_v3_prompts.json",
+      "bytes": 8355,
+      "sha256": "9e2699a7ae5c1b71327d7c6529951c5a48e388c57da60b8495e98555d00d9eb3"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_224236/lucia_A.png",
+      "bytes": 2385255,
+      "sha256": "7fcaceb7ef838496b4aeef0b418401a6d4dec63bbc6f050cb7331028b40c2731",
+      "width": 1024,
+      "height": 1536,
+      "role": "Tanda 1 · candidata histórica, no usar como referencia"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_224236/lucia_B.png",
+      "bytes": 2303010,
+      "sha256": "8ca7442730e42af7c048ddf7835b56229b246ec5a1157c9ba48c6c189914930c",
+      "width": 1024,
+      "height": 1536,
+      "role": "Tanda 1 · candidata histórica, no usar como referencia"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_224236/lucia_C.png",
+      "bytes": 2381056,
+      "sha256": "840d7442f718bb0c30d2463b73daf9800757f5060786a6726e31093486e4e32f",
+      "width": 1024,
+      "height": 1536,
+      "role": "Tanda 1 · candidata histórica, no usar como referencia"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_224236/lucia_D.png",
+      "bytes": 2413340,
+      "sha256": "06784a15cc4e4ab196dc82c9b56ef3815bbe743c7d49e6e448bb4b1510ddcecd",
+      "width": 1024,
+      "height": 1536,
+      "role": "Tanda 1 · candidata histórica, no usar como referencia"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_224236/lucia_candidatas.png",
+      "bytes": 5171314,
+      "sha256": "1370557ee782ddbfa13c43060e497abf165275ec468e5899958e4a7fa45a848f",
+      "width": 1548,
+      "height": 2316,
+      "role": "Tanda 1 · hoja de contacto histórica"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_233346/lucia_A.png",
+      "bytes": 2427941,
+      "sha256": "e92805e7409e910665860bec9b3334a02ead275f1989ea550b84c9e58808fbc3",
+      "width": 1024,
+      "height": 1536,
+      "role": "Tanda 2 · candidata histórica, no usar como referencia"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_233346/lucia_B.png",
+      "bytes": 2415348,
+      "sha256": "252d0fec9f00c67cd937009bbe9e3fa6620cb070420f86020dc9206d62310e2c",
+      "width": 1024,
+      "height": 1536,
+      "role": "Tanda 2 · candidata histórica, no usar como referencia"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_233346/lucia_C.png",
+      "bytes": 2394986,
+      "sha256": "16de1abb250d0e2eff3ee1ed8c6676d8020dc7da4704de430f979f7a93c3a515",
+      "width": 1024,
+      "height": 1536,
+      "role": "Tanda 2 · candidata histórica, no usar como referencia"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_233346/lucia_D.png",
+      "bytes": 2384949,
+      "sha256": "1b100ce0214f0ef7c5e3570e5fedc730fb3a22424f7c42810aee86b9a7546a75",
+      "width": 1024,
+      "height": 1536,
+      "role": "Tanda 2 · candidata histórica, no usar como referencia"
+    },
+    {
+      "path": "guiones-video/assets/lucia/candidatas/tanda_anterior_20261127_233346/lucia_candidatas.png",
+      "bytes": 5221229,
+      "sha256": "7d24f902e53db40368fc65cff97ef7ba82558c05401bb1370d9ec299e6db8607",
+      "width": 1548,
+      "height": 2316,
+      "role": "Tanda 2 · hoja de contacto histórica"
+    },
+    {
+      "path": "guiones-video/assets/lucia/lucia_referencia.png",
+      "bytes": 2675987,
+      "sha256": "e5a8c8c29128afc84de2f59161b2effb6755c8d9cd17a71f2f2902a4b669895a",
+      "width": 1080,
+      "height": 1920,
+      "role": "REFERENCIA PRINCIPAL · D, tanda 3 · elegida por el usuario"
+    },
+    {
+      "path": "guiones-video/assets/lucia/originales_generacion/LEEME.md",
+      "bytes": 783,
+      "sha256": "92e658e21471a4d659d80291cebe16f6b544b196a15933079996eda2069f6edc"
+    },
+    {
+      "path": "guiones-video/assets/lucia/originales_generacion/clip_02_v1_tapa_y_recibos_por_corregir.png",
+      "bytes": 2114061,
+      "sha256": "a107b4a6a726e718eabb29c5b3639a7dd8dbafb7bffa848ac746ae0d63004767",
+      "width": 941,
+      "height": 1672,
+      "role": "HISTÓRICO · clip 2 inicial con dos defectos · no usar"
+    },
+    {
+      "path": "guiones-video/assets/lucia/originales_generacion/clip_02_v2_tapa_corregida_recibos_pendientes.png",
+      "bytes": 2039813,
+      "sha256": "143c30539449371c09f2b436d9a8ef91c5c76312655b6cb7b5fdf34dd9e9417b",
+      "width": 941,
+      "height": 1672,
+      "role": "HISTÓRICO · clip 2 con recibos pendientes · no usar"
+    },
+    {
+      "path": "guiones-video/assets/lucia/originales_generacion/clip_02_v3_original_corregido.png",
+      "bytes": 1948788,
+      "sha256": "25ced887dec9368778191ae13c74b9d5ee972b41e1193431c94cfa33f602c42f",
+      "width": 941,
+      "height": 1672,
+      "role": "Original nativo limpio del clip 2"
+    },
+    {
+      "path": "guiones-video/assets/lucia/originales_generacion/tanda_03_lucia_A_original.png",
+      "bytes": 2298825,
+      "sha256": "d4701b87832ab53805fce1f4f7f1a8e0cb2163aaf851703bdf64e77ea448dc62",
+      "width": 941,
+      "height": 1672,
+      "role": "Original nativo de la tercera tanda de casting"
+    },
+    {
+      "path": "guiones-video/assets/lucia/originales_generacion/tanda_03_lucia_B_original.png",
+      "bytes": 2218270,
+      "sha256": "9ccf995eee3ec3a3ea9215661e83fa29270b20e8aafe69318e839101300712ba",
+      "width": 941,
+      "height": 1672,
+      "role": "Original nativo de la tercera tanda de casting"
+    },
+    {
+      "path": "guiones-video/assets/lucia/originales_generacion/tanda_03_lucia_C_original.png",
+      "bytes": 2253164,
+      "sha256": "cd164fb017f004ae83d968bd6914119ae840e4c05c9dbf2511ca95f198d61d17",
+      "width": 941,
+      "height": 1672,
+      "role": "Original nativo de la tercera tanda de casting"
+    },
+    {
+      "path": "guiones-video/assets/lucia/originales_generacion/tanda_03_lucia_D_original.png",
+      "bytes": 2320462,
+      "sha256": "b6e4ee295769b7a84b4754c456f33e276d963d74f63bc88b79633fb312b4c7ae",
+      "width": 941,
+      "height": 1672,
+      "role": "Original nativo de la tercera tanda de casting"
+    },
+    {
+      "path": "guiones-video/assets/lucia/seleccion.json",
+      "bytes": 673,
+      "sha256": "2f5c9153ea0762cd31a89c68295578d7612d671a133701d3d4d8d8df74f6b1e0"
+    },
+    {
+      "path": "guiones-video/assets/lucia/tomas/lucia_clip_02_problema.png",
+      "bytes": 2210255,
+      "sha256": "0ed01b69485dd2da31c1bbe6bd70494ff6e04799741617841e6f0201e33a7193",
+      "width": 1080,
+      "height": 1920,
+      "role": "CLIP 2 FINAL DISPONIBLE · exportación limpia · revisión del usuario no registrada"
+    },
+    {
+      "path": "guiones-video/assets/lucia/tomas/lucia_clip_02_prompts.json",
+      "bytes": 6080,
+      "sha256": "2255d80e57af5407d5228299bfbb858fb6de50372ac00bb8119bfe1203174a36"
+    }
+  ]
+}

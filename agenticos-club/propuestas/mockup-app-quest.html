@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La app de AgenticOS · Acceso anticipado — Personas + IA, creando juntas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#070B0B; --grafito:#111817; --acero:#25302E; --niebla:#8E9C98;
+  --blanco:#F5F7F4; --verde:#2EF59B; --menta:#82E596; --cristal:#C3F7E6;
+  --esmeralda:#0B7A4B; --bosque:#0E3B2A; --aviso:#F5C76B;
+  --display:'Inter Tight',sans-serif; --texto:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--negro);color:var(--blanco);font-family:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--verde)}
+h1,h2{font-family:var(--display);font-weight:900;letter-spacing:-.035em;line-height:1.04}
+h1{font-size:clamp(38px,6vw,70px)}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+.sub{color:var(--niebla);font-size:17.5px;max-width:540px}
+.card{background:linear-gradient(160deg,rgba(195,247,230,.07),rgba(195,247,230,.02));border:1px solid rgba(195,247,230,.12);border-radius:20px;padding:26px}
+.btn{display:inline-block;font-family:var(--display);font-weight:800;font-size:16px;padding:15px 26px;border-radius:12px;text-decoration:none}
+.btn.solid{background:var(--verde);color:var(--negro);box-shadow:0 0 34px rgba(46,245,155,.25)}
+.btn.ghost{border:1px solid rgba(195,247,230,.25);color:var(--cristal)}
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--aviso);border:1px solid rgba(245,199,107,.35);border-radius:99px;padding:4px 12px}
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(195,247,230,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:var(--display);font-weight:900;font-size:18px}
+.logo span{color:var(--verde)} .logo small{color:var(--niebla);font-weight:600;font-size:11px;margin-left:6px}
+nav .btn{padding:9px 18px;font-size:13.5px}
+/* HERO */
+.hero{position:relative;padding:96px 0;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(195,247,230,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(195,247,230,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 65% at 50% 10%,#000 30%,transparent 72%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--verde)}
+.form{display:flex;gap:10px;margin-top:30px;max-width:480px}
+.form input{flex:1;background:var(--grafito);border:1px solid rgba(195,247,230,.18);border-radius:12px;padding:15px 16px;color:var(--blanco);font-family:var(--texto);font-size:15px}
+.form input::placeholder{color:var(--niebla)}
+.form input:focus{outline:2px solid var(--verde);outline-offset:1px}
+.micro{margin-top:12px;font-size:13px;color:var(--niebla)}
+/* phone */
+.phone{aspect-ratio:9/17;max-width:280px;margin:0 auto;border:1px solid rgba(195,247,230,.2);border-radius:34px;background:linear-gradient(175deg,#0E2A1E,var(--negro) 75%);padding:22px 18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 36px 90px rgba(0,0,0,.55)}
+.phone .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--niebla);letter-spacing:.1em}
+.ph-card{background:rgba(17,24,23,.85);border:1px solid rgba(195,247,230,.12);border-radius:14px;padding:14px}
+.ph-card .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--esmeralda)}
+.ph-card b{display:block;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.01em;margin:5px 0 3px}
+.ph-card small{font-size:10.5px;color:var(--niebla);line-height:1.4;display:block}
+.ph-card .cta{display:inline-block;margin-top:9px;background:var(--verde);color:var(--negro);font-family:var(--display);font-weight:800;font-size:10.5px;border-radius:8px;padding:6px 12px}
+.ph-nivel{display:flex;align-items:center;gap:9px}
+.medalla-mini{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--menta),var(--esmeralda));display:grid;place-items:center;font-size:13px}
+.vbar{height:6px;border-radius:99px;background:var(--acero);overflow:hidden;margin-top:7px}
+.vbar i{display:block;height:100%;width:40%;background:var(--verde)}
+/* QUESTS */
+.quests{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.quest{position:relative;padding:22px}
+.quest .estado{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;padding:3px 9px;border-radius:99px;display:inline-block;margin-bottom:12px}
+.e-ver{color:var(--verde);border:1px solid rgba(46,245,155,.4)}
+.e-evi{color:var(--menta);border:1px solid rgba(130,229,150,.35)}
+.e-dec{color:var(--niebla);border:1px solid rgba(142,156,152,.35)}
+.e-lock{color:var(--acero);border:1px solid rgba(37,48,46,.8)}
+.quest h3{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.015em;line-height:1.25;margin-bottom:6px}
+.quest p{font-size:13px;color:var(--niebla)}
+.quest.lock{opacity:.55}
+.quest.lock h3::after{content:' 🔒';font-size:12px}
+/* MEDALLAS */
+.medallas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;text-align:center}
+.medalla .circulo{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:34px}
+.medalla.on .circulo{background:radial-gradient(circle at 35% 30%,var(--menta),var(--esmeralda));box-shadow:0 0 46px rgba(46,245,155,.3)}
+.medalla.off .circulo{background:var(--grafito);border:1px dashed rgba(195,247,230,.2);filter:grayscale(1);opacity:.6}
+.medalla h3{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.015em}
+.medalla p{font-family:var(--mono);font-size:11px;color:var(--niebla);margin-top:6px;line-height:1.5}
+.honesto{text-align:center;margin-top:36px;font-size:15px;color:var(--cristal)}
+.honesto b{color:var(--verde)}
+/* PODCAST */
+.podcast .card{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;max-width:760px;margin:40px auto 0;padding:26px 30px}
+.play{width:62px;height:62px;border-radius:50%;background:var(--verde);display:grid;place-items:center;color:var(--negro);font-size:22px}
+.podcast b{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.015em}
+.podcast small{display:block;color:var(--niebla);font-size:13.5px;margin-top:3px}
+.podcast .dur{font-family:var(--mono);font-size:12px;color:var(--menta)}
+/* PASOS */
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.paso{padding:22px}
+.paso .n{font-family:var(--mono);font-size:11px;color:var(--verde);letter-spacing:.2em}
+.paso h3{font-family:var(--display);font-weight:800;font-size:17px;margin:8px 0 5px;letter-spacing:-.015em}
+.paso p{font-size:13px;color:var(--niebla)}
+/* COMUNIDAD */
+.comunidad{background:var(--grafito);border-top:1px solid rgba(195,247,230,.08);border-bottom:1px solid rgba(195,247,230,.08);text-align:center}
+.comunidad .sub{margin:0 auto}
+.comunidad .btns{display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+/* FOOTER */
+footer{padding:50px 0;text-align:center;color:var(--niebla);font-size:13px}
+footer a{color:var(--cristal)}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .quests,.medallas,.pasos{grid-template-columns:1fr 1fr}
+  .podcast .card{grid-template-columns:auto 1fr}
+  .form{flex-direction:column}
+}
+@media(max-width:560px){.quests,.medallas,.pasos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">Agentic<span>_OS_</span><small>app</small></div>
+  <a class="btn solid" href="#acceso">Acceso anticipado</a>
+</div></nav>
+
+<header class="hero" id="acceso"><div class="wrap">
+  <div>
+    <span class="badge">LA APP DE AGENTICOS · ACCESO ANTICIPADO · PILOTO</span>
+    <h1 style="margin:18px 0 16px">Personas + IA, <em>creando juntas.</em></h1>
+    <p class="sub">Tu centro de mando personal: una bóveda privada con tu contexto, misiones basadas en tu negocio real y un asistente que te conoce.</p>
+    <form class="form" onsubmit="return false">
+      <input type="email" placeholder="tu@correo.com" aria-label="Tu correo" required>
+      <button class="btn solid" type="submit">Quiero mi acceso anticipado</button>
+    </form>
+    <p class="micro">Abrimos por tandas pequeñas para acompañar a cada persona. Sin spam; solo tu invitación.</p>
+  </div>
+  <div class="phone" aria-label="Vista previa de la app (datos de ejemplo)">
+    <div class="top"><span>AGENTICOS</span><span>● CONECTADO</span></div>
+    <div class="ph-card ph-nivel">
+      <div class="medalla-mini">🌱</div>
+      <div style="flex:1"><b style="margin:0">Curioso</b><small>Nivel verificado · misión 2 de 3</small><div class="vbar"><i></i></div></div>
+    </div>
+    <div class="ph-card">
+      <div class="k">TU SIGUIENTE PASO</div>
+      <b>Que la IA te conozca</b>
+      <small>Crea tu ficha de contexto: los 8 apartados para dejar de repetirte en cada chat.</small>
+      <span class="cta">Continuar mi misión →</span>
+    </div>
+    <div class="ph-card">
+      <div class="k">TU PODCAST · LISTO</div>
+      <b>Tu plan de esta semana</b>
+      <small>▶ 4 min · sobre TU proyecto, no un curso genérico</small>
+    </div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="kicker">El tablero de misiones</div>
+  <h2>No son lecciones. Son misiones de tu negocio.</h2>
+  <p class="sub">Cada misión pone en marcha una ficha real del catálogo. Se completa con evidencia, no con palomitas automáticas.</p>
+  <div class="quests">
+    <div class="card quest"><span class="estado e-ver">✓ VERIFICADO</span><h3>Descubre tu nivel</h3><p>Diagnóstico honesto: de Curioso a Ecosistema.</p></div>
+    <div class="card quest"><span class="estado e-evi">◉ CON EVIDENCIA</span><h3>Que la IA te conozca</h3><p>Tu ficha de contexto en 8 apartados.</p></div>
+    <div class="card quest"><span class="estado e-dec">○ DECLARADO</span><h3>Tu primera victoria</h3><p>Una tarea real delegada, con resultado.</p></div>
+    <div class="card quest lock"><span class="estado e-lock">NIVEL 2</span><h3>Enciende tu sistema</h3><p>Tu primer flujo corriendo sin ti.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="kicker">Insignias de nivel</div>
+  <h2>Subes cuando tu sistema funciona. No antes.</h2>
+  <div class="medallas">
+    <div class="medalla on"><div class="circulo">🌱</div><h3>Curioso</h3><p>DESBLOQUEADA<br>Ficha de contexto + 3 plantillas verificadas</p></div>
+    <div class="medalla off"><div class="circulo">⚙️</div><h3>Con contexto</h3><p>Un flujo corre 5 días seguidos sin que tú lo dispares</p></div>
+    <div class="medalla off"><div class="circulo">🛰️</div><h3>Autónomo</h3><p>2+ agentes coordinados sostienen un proceso completo</p></div>
+    <div class="medalla off"><div class="circulo">🏛️</div><h3>Ecosistema</h3><p>Gobiernas la torre de control: supervisas, no operas</p></div>
+  </div>
+  <p class="honesto">Aquí no hay barras infladas ni XP de relleno: <b>cada ascenso se verifica con tu trabajo real.</b></p>
+</div></section>
+
+<section class="podcast" style="padding-top:0"><div class="wrap" style="text-align:center">
+  <div class="kicker">Tu podcast personal</div>
+  <h2>Un episodio sobre tu negocio. No un curso genérico.</h2>
+  <div class="card">
+    <div class="play">▶</div>
+    <div style="text-align:left"><b>Tu diagnóstico y tus 4 casos de uso</b><small>Resumen de tu proyecto, tu nivel y tu siguiente paso — generado de tu propia bóveda.</small></div>
+    <span class="dur">3–5 MIN · DESCARGABLE</span>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="kicker">Cómo funciona</div>
+  <h2>Cuatro pasos. Tú siempre al mando.</h2>
+  <div class="pasos">
+    <div class="card paso"><div class="n">PASO 1</div><h3>Cuéntame tu proyecto</h3><p>Una entrevista, no un formulario. Tu contexto queda en tu bóveda privada.</p></div>
+    <div class="card paso"><div class="n">PASO 2</div><h3>Elige una tarea útil</h3><p>4 casos de uso personalizados según tus dolores reales.</p></div>
+    <div class="card paso"><div class="n">PASO 3</div><h3>Configura tu asistente</h3><p>Rol, contexto, permisos y puntos de revisión. Nada se ejecuta sin tu permiso.</p></div>
+    <div class="card paso"><div class="n">PASO 4</div><h3>Prueba y registra</h3><p>El resultado se verifica y tu progreso avanza con evidencia.</p></div>
+  </div>
+</div></section>
+
+<section class="comunidad"><div class="wrap">
+  <div class="kicker">Mientras llega tu tanda</div>
+  <h2>La comunidad ya está abierta.</h2>
+  <p class="sub">Las misiones nacen ahí: acompañamiento en vivo, plantillas de la bóveda y los primeros miembros fundadores moldeando AgenticOS con nosotros.</p>
+  <div class="btns">
+    <a class="btn solid" href="https://www.skool.com/emprendedores-con-ia-6640/about">Entrar a la comunidad (gratis) →</a>
+    <a class="btn ghost" href="/taller">Taller gratis · 15 dic</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  AgenticOS by Softvibes · Cancún, MX · <a href="/privacidad">Aviso de privacidad</a><br>
+  <span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em">ACCESO ANTICIPADO · EL PILOTO ES GRATUITO · LOS PLANES SE ANUNCIARÁN</span>
+</div></footer>
+
+</body>
+</html>

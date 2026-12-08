@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AgenticOS · Mapa de páginas y landings</title>
+<style>
+  :root {
+    --bg: #0b0b0b; --card: #141414; --line: #262626; --text: #f2f2f2; --muted: #9a9a9a;
+    --lime: #d4ff3a; --ok: #39d98a; --warn: #ffb547; --off: #ff5c5c; --info: #5cc8ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 80px; }
+  .eyebrow { color: var(--lime); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  h1 { font: 900 clamp(32px, 6vw, 56px)/1 "Anton", "Impact", "Arial Narrow", sans-serif;
+       text-transform: uppercase; margin: 8px 0 12px; letter-spacing: .01em; }
+  h1 mark { background: var(--lime); color: #000; padding: 0 .12em; }
+  h2 { font: 800 22px/1.2 "Anton", "Impact", sans-serif; text-transform: uppercase; margin: 44px 0 14px;
+       letter-spacing: .02em; display: flex; align-items: baseline; gap: 10px; }
+  h2 small { font: 500 13px/1 -apple-system, sans-serif; color: var(--muted); text-transform: none; letter-spacing: 0; }
+  .lead { color: var(--muted); max-width: 720px; margin: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 28px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .kpi b { display: block; font: 900 30px/1 "Anton", "Impact", sans-serif; }
+  .kpi span { color: var(--muted); font-size: 13px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .toolbar input { flex: 1 1 240px; background: var(--card); border: 1px solid var(--line); color: var(--text);
+                   border-radius: 10px; padding: 10px 14px; font: inherit; }
+  .chip { background: var(--card); border: 1px solid var(--line); color: var(--muted); border-radius: 999px;
+          padding: 8px 14px; font: 600 13px/1 inherit; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--lime); color: #000; border-color: var(--lime); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+          display: flex; flex-direction: column; gap: 10px; }
+  .card.hero { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime) inset; }
+  .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .card h3 { margin: 0; font-size: 17px; }
+  .url { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--lime); word-break: break-all; }
+  .url.local { color: var(--info); }
+  .desc { color: var(--muted); font-size: 14px; margin: 0; }
+  .badge { flex: none; font: 700 11px/1 inherit; text-transform: uppercase; letter-spacing: .06em;
+           padding: 6px 8px; border-radius: 6px; border: 1px solid currentColor; white-space: nowrap; }
+  .b-ok { color: var(--ok); } .b-redir { color: var(--info); } .b-warn { color: var(--warn); }
+  .b-old { color: var(--off); } .b-local { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font: 700 13px/1 inherit;
+         padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); background: #1c1c1c; }
+  .btn:hover { border-color: var(--lime); }
+  .btn.primary { background: var(--lime); color: #000; border-color: var(--lime); }
+  .btn.copy { cursor: pointer; }
+  .note { font-size: 13px; color: var(--warn); margin: 0; }
+  .previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .previews a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; height: 220px;
+                background: #000; text-decoration: none; color: var(--muted); position: relative; }
+  .previews img { width: 100%; display: block; }
+  .previews span { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px; font-size: 12px;
+                   background: linear-gradient(transparent, #000 70%); }
+  .todo { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 18px; }
+  .todo li { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .todo li:last-child { border-bottom: 0; }
+  .todo b { color: var(--text); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  .hidden { display: none !important; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--lime); color: #000;
+           font-weight: 700; padding: 10px 16px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Uso interno · Softvibes Lab</div>
+  <h1>Mapa de <mark>AgenticOS</mark></h1>
+  <p class="lead">Las páginas y landings de AgenticOS que hay en el disco y en internet, en un solo lugar. Estado HTTP verificado el 27-11-2026.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b id="k-live">0</b><span>Públicas con 200</span></div>
+    <div class="kpi"><b id="k-redir">0</b><span>Redirecciones</span></div>
+    <div class="kpi"><b id="k-local">0</b><span>Solo en el disco</span></div>
+    <div class="kpi"><b id="k-old">0</b><span>Obsoletas o por redirigir</span></div>
+  </div>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Buscar por nombre, URL o ruta…" aria-label="Buscar">
+    <button class="chip" data-f="all" aria-pressed="true">Todo</button>
+    <button class="chip" data-f="live" aria-pressed="false">En vivo</button>
+    <button class="chip" data-f="redir" aria-pressed="false">Redirecciones</button>
+    <button class="chip" data-f="local" aria-pressed="false">Locales</button>
+    <button class="chip" data-f="old" aria-pressed="false">Obsoletas</button>
+  </div>
+
+  <h2>Landing oficial <small>agenticos.club · fuente: AgenticOS-Skool/agenticos-club/site/</small></h2>
+  <div class="grid" data-group="oficial"></div>
+
+  <h2>Capturas <small>agenticos-club/preview/</small></h2>
+  <div class="previews">
+    <a href="../agenticos-club/preview/home_desktop.png" target="_blank"><img src="../agenticos-club/preview/home_desktop.png" alt="Home de escritorio"><span>Home · escritorio</span></a>
+    <a href="../agenticos-club/preview/home_movil.png" target="_blank"><img src="../agenticos-club/preview/home_movil.png" alt="Home en celular"><span>Home · celular</span></a>
+    <a href="../agenticos-club/preview/taller_desktop.png" target="_blank"><img src="../agenticos-club/preview/taller_desktop.png" alt="Taller de escritorio"><span>Taller · escritorio</span></a>
+  </div>
+
+  <h2>Redirecciones y comunidad</h2>
+  <div class="grid" data-group="redir"></div>
+
+  <h2>Otras páginas de AgenticOS <small>no son la landing oficial</small></h2>
+  <div class="grid" data-group="otras"></div>
+
+  <h2>Pendientes <small>según agenticos-club/PLAN.md</small></h2>
+  <ul class="todo">
+    <li><b>Respaldar registros antes de cada deploy:</b> el deploy borra <code>taller/_datos/registros.csv</code>.</li>
+    <li><b>Facebook:</b> el botón «Registrarte» debe apuntar a https://agenticos.club/taller/.</li>
+    <li><b>Instagram:</b> el enlace de la bio debe ser https://agenticos.club.</li>
+    <li><b>agenticvibes.softvibes.pro:</b> el plan dice 301 → agenticos.club, pero hoy responde 200 con la marca vieja «AgenticVibes».</li>
+    <li><b>Contenido:</b> fotos reales, decidir si Chris sigue en «Fundadores», y /membresia bloqueada hasta aprobar la oferta.</li>
+    <li><b>Git:</b> la carpeta <code>agenticos-club/</code> todavía no está versionada.</li>
+  </ul>
+
+  <footer>Archivo: AgenticOS-Skool/dashboard/links.html · No se publica (está fuera de <code>site/</code>).</footer>
+</div>
+<div class="toast" id="toast">Ruta copiada</div>
+
+<script>
+// status: live | redir | local | old  ·  url: público · path: ruta local relativa a este archivo
+const ITEMS = [
+  { g: "oficial", hero: true, status: "live", title: "Home · AgenticOS by Softvibes",
+    url: "https://agenticos.club/", path: "../agenticos-club/site/index.html",
+    desc: "Landing de marca: «Personas e IA trabajando juntas». CTA a la comunidad de Skool y al taller." },
+  { g: "oficial", status: "live", title: "Taller gratuito (embudo)",
+    url: "https://agenticos.club/taller/", path: "../agenticos-club/site/taller/index.html",
+    desc: "«De preguntarle a la IA a ponerla a trabajar» · 15 de diciembre, 19:00 CDMX. Formulario + píxel Lead. Aquí deben apuntar los anuncios." },
+  { g: "oficial", status: "live", title: "Gracias del taller",
+    url: "https://agenticos.club/taller/gracias/", path: "../agenticos-club/site/taller/gracias/index.html",
+    desc: "Último paso: unirse al grupo de WhatsApp. Dispara CompleteRegistration." },
+  { g: "oficial", status: "live", title: "Aviso de privacidad",
+    url: "https://agenticos.club/privacidad/", path: "../agenticos-club/site/privacidad/index.html",
+    desc: "Aviso de privacidad (LFPDPPP)." },
+  { g: "oficial", status: "local", title: "Plan del sitio y del embudo",
+    path: "../agenticos-club/PLAN.md",
+    desc: "Estado, decisiones, mapa del sitio y pendientes. Léelo antes de tocar la landing." },
+
+  { g: "redir", status: "redir", title: "/comunidad → Skool",
+    url: "https://agenticos.club/comunidad", to: "https://www.skool.com/agenticos",
+    desc: "CTA corto de los carruseles. Redirige con 301 a la comunidad de Skool." },
+  { g: "redir", status: "redir", title: "agenticos.softvibes.art",
+    url: "https://agenticos.softvibes.art/", to: "https://agenticos.club/", path: "../agenticos-club/redirect-agenticos-softvibes-art/index.html",
+    desc: "Vista previa anterior. Hoy redirige con 301 a agenticos.club y conserva la ruta." },
+  { g: "redir", status: "ext", title: "Comunidad en Skool",
+    url: "https://www.skool.com/agenticos",
+    desc: "La comunidad. (Skool bloquea las verificaciones automáticas; ábrelo en el navegador)." },
+
+  { g: "otras", status: "live", title: "Cerebro 3D · AgenticOS",
+    url: "https://agentios.softvibes.art/",
+    desc: "Grafo 3D navegable «Every idea. Connected.» en el VPS 76.13.231.12. Ojo: el subdominio es «agentios», sin la c. No ubiqué su código en el disco." },
+  { g: "otras", status: "old", title: "AgenticVibes (marca anterior)",
+    url: "https://agenticvibes.softvibes.pro/",
+    desc: "«El departamento de IA de tu empresa». El plan dice que debe redirigir a agenticos.club, pero sigue respondiendo 200.",
+    note: "Pendiente: poner el 301 a agenticos.club." },
+  { g: "otras", status: "old", title: "Landing vieja del taller",
+    path: "../../skool_agency/hotmart-mifa/aplicacion/prueba-startup-funnel-agenticos/landing/index.html",
+    desc: "Versión anterior del embudo (registro.php, gracias, privacidad). Reemplazada por agenticos.club/taller/." },
+  { g: "otras", status: "local", title: "AgenticOS Mission Control",
+    path: "./index.html",
+    desc: "Panel interno del proyecto AgenticOS-Skool." },
+  { g: "otras", status: "local", title: "Plan de auditoría de Skool",
+    path: "./skool-audit-plan.html",
+    desc: "Panel interno: plan de auditoría de la comunidad." },
+  { g: "otras", status: "local", title: "agentic-os · página del repositorio",
+    path: "../../agentic-os/docs/index.html",
+    desc: "Documentación del sistema multiagente (opencode + Hermes + agy CLI). Es técnica, no comercial." },
+];
+
+const BADGE = {
+  live:  ["b-ok", "En vivo · 200"],
+  redir: ["b-redir", "301"],
+  local: ["b-local", "Local"],
+  old:   ["b-old", "Obsoleta"],
+  ext:   ["b-local", "Externo"],
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function card(it) {
+  const [cls, label] = BADGE[it.status];
+  const links = [];
+  if (it.url) links.push(`<a class="btn primary" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir en vivo ↗</a>`);
+  if (it.path) links.push(`<a class="btn" href="${esc(it.path)}" target="_blank">Abrir archivo local</a>`,
+                          `<button class="btn copy" data-copy="${esc(it.path)}">Copiar ruta</button>`);
+  return `<article class="card${it.hero ? " hero" : ""}" data-status="${it.status}"
+            data-text="${esc([it.title, it.url, it.to, it.path, it.desc].filter(Boolean).join(" ").toLowerCase())}">
+    <div class="top"><h3>${esc(it.title)}</h3><span class="badge ${cls}">${label}</span></div>
+    ${it.url ? `<div class="url">${esc(it.url)}${it.to ? ` → ${esc(it.to)}` : ""}</div>` : ""}
+    ${it.path ? `<div class="url local">${esc(it.path)}</div>` : ""}
+    <p class="desc">${esc(it.desc)}</p>
+    ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
+    <div class="actions">${links.join("")}</div>
+  </article>`;
+}
+
+for (const grid of document.querySelectorAll(".grid")) {
+  grid.innerHTML = ITEMS.filter(i => i.g === grid.dataset.group).map(card).join("");
+}
+
+const count = s => ITEMS.filter(i => i.status === s).length;
+document.getElementById("k-live").textContent = count("live");
+document.getElementById("k-redir").textContent = count("redir");
+document.getElementById("k-local").textContent = count("local");
+document.getElementById("k-old").textContent = count("old");
+
+let filter = "all";
+const q = document.getElementById("q");
+function apply() {
+  const term = q.value.trim().toLowerCase();
+  document.querySelectorAll(".card").forEach(c => {
+    const okF = filter === "all" || c.dataset.status === filter;
+    const okQ = !term || c.dataset.text.includes(term);
+    c.classList.toggle("hidden", !(okF && okQ));
+  });
+}
+q.addEventListener("input", apply);
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  apply();
+}));
+
+const toast = document.getElementById("toast");
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  const abs = new URL(b.dataset.copy, location.href).pathname;
+  try { await navigator.clipboard.writeText(decodeURIComponent(abs)); toast.textContent = "Ruta copiada"; }
+  catch { toast.textContent = decodeURIComponent(abs); }
+  toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1600);
+});
+</script>
+</body>
+</html>

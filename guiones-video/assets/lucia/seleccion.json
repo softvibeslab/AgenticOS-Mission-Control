@@ -1,0 +1,21 @@
+{
+  "candidate": "D",
+  "selected_by": "usuario",
+  "selection_message": "Gracias sigamos con lucia , me gusto lucia_D",
+  "recorded_at": "2026-11-27T23:51:40.508564-05:00",
+  "source": "candidatas/lucia_D.png",
+  "reference": "lucia_referencia.png",
+  "sha256": "e5a8c8c29128afc84de2f59161b2effb6755c8d9cd17a71f2f2902a4b669895a",
+  "size": [
+    1080,
+    1920
+  ],
+  "intended_clips": [
+    2,
+    5,
+    6,
+    8,
+    12
+  ],
+  "status": "casting_selected; scene_generation_pending"
+}

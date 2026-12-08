@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/.archify/architecture-ecosistema-agenticos-20261205-111500/candidate.json",
+    "sha256": "713e544fe9460e2febf06523fbbb229a644d195e52feeb133407864de7cd3df9",
+    "bytes": 4220
+  },
+  "artifact": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/ecosistema-agenticos.html",
+    "sha256": "a4f1c9d51da014f23a587efaba357f0ceaed560ec88f14987ccacd0f4294c08d",
+    "bytes": 960107
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/ecosistema-agenticos.finalize.json",
+    "summaryReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/ecosistema-agenticos.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/ecosistema-agenticos.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-05T13:29:45.160Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 49971,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "mcp-boveda",
+            "from": "mcp",
+            "to": "boveda",
+            "label": "crea cerebro (user_id)",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "right": {
+            "id": "muse-apps",
+            "from": "muse",
+            "to": "apps",
+            "label": "conectores nativos",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "point": [
+            535,
+            515
+          ]
+        },
+        {
+          "left": {
+            "id": "hermes-boveda",
+            "from": "hermes",
+            "to": "boveda",
+            "label": "lee / escribe",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "right": {
+            "id": "muse-apps",
+            "from": "muse",
+            "to": "apps",
+            "label": "conectores nativos",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "point": [
+            535,
+            529
+          ]
+        }
+      ],
+      "detours": [],
+      "truncated": false
+    },
+    "hints": [
+      "mcp → boveda crosses muse → apps: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "hermes → boveda crosses muse → apps: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

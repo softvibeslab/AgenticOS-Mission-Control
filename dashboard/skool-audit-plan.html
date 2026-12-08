@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenticOS · Plan de auditoría Skool</title>
+  <style>
+    :root{
+      color-scheme:dark;--bg:#080b12;--panel:#101725;--panel2:#151f32;--ink:#edf4ff;
+      --muted:#91a0b8;--line:#263348;--mint:#70f0c8;--blue:#8fb3ff;--amber:#ffca6b;
+      --pink:#ff7aa8;--ok:#55d68b;--radius:18px;--shadow:0 20px 60px rgba(0,0,0,.28)
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:radial-gradient(circle at 12% 0,#1d2b48 0,transparent 38%),var(--bg);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit} button{min-height:44px;cursor:pointer;color:var(--ink);background:#0b1120;border:1px solid var(--line);border-radius:12px;padding:10px 14px}button:hover,button:focus-visible{border-color:var(--mint);outline:none}.primary{background:linear-gradient(135deg,#70f0c822,#8fb3ff22);border-color:#41675f}.danger{color:#ffc0d2;border-color:#713646}
+    header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:16px clamp(18px,4vw,48px);background:#080b12e8;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+    .brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #497266;border-radius:12px;color:var(--mint);font-weight:900;background:#70f0c812}.eyebrow{color:var(--mint);font:700 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}.brand h1{font-size:17px;margin:2px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+    main{max-width:1480px;margin:auto;padding:34px clamp(18px,4vw,48px) 80px}.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.7fr);gap:22px;align-items:stretch}.panel{background:linear-gradient(180deg,#151f32f5,#101725f5);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.hero-copy{padding:clamp(24px,4vw,46px)}h2{font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacing:-.045em;margin:14px 0 18px;max-width:900px}.hero-copy p{font-size:16px;color:#c4cede;max-width:780px}.highlight{color:var(--mint)}
+    .guardrail{padding:24px;display:flex;flex-direction:column;justify-content:space-between}.guardrail b{font-size:18px}.guardrail p{color:var(--muted)}.lock{font-size:38px;color:var(--amber)}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.metric{padding:18px}.metric .value{font-size:34px;font-weight:850;letter-spacing:-.04em}.metric span{color:var(--muted)}
+    .progress-panel{padding:22px;margin-bottom:18px}.progress-head{display:flex;justify-content:space-between;gap:16px;align-items:end}.progress-head strong{font-size:28px}.bar{height:12px;background:#080d17;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:14px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--blue));transition:width .25s ease}
+    .pipeline{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}.pipe{position:relative;padding:15px 12px;border:1px solid var(--line);border-radius:14px;background:#0c1322;color:var(--muted)}.pipe b{display:block;color:var(--ink);margin-bottom:4px}.pipe.active{border-color:#497266;background:#70f0c810}.pipe.active b{color:var(--mint)}
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:26px 0 14px}.toolbar input{min-height:44px;flex:1;min-width:260px;color:var(--ink);background:#0b1120;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.filter.active{color:var(--mint);border-color:var(--mint)}
+    .section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:30px 0 12px}.section-title h3{font-size:26px;margin:0}.section-title span{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.phase{overflow:hidden}.phase summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:20px;cursor:pointer}.phase summary::-webkit-details-marker{display:none}.phase[open] summary{border-bottom:1px solid var(--line)}.number{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#70f0c812;color:var(--mint);font-weight:850;border:1px solid #36544e}.phase h4{font-size:17px;margin:0 0 4px}.phase .objective{color:var(--muted)}.status{font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;padding:7px 9px;border-radius:999px;border:1px solid var(--line);color:var(--amber)}.status.done{color:var(--ok);border-color:#315c45}.body{padding:18px 20px 20px}.tasks{display:grid;gap:10px}.task{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:12px;border-radius:12px;background:#0b1120;border:1px solid #202c40}.task input{width:18px;height:18px;margin-top:2px;accent-color:var(--mint)}.task.done span{text-decoration:line-through;color:#66748a}.output{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);color:#c6d0df}.output b{color:var(--blue)}
+    .risks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.risk{padding:17px}.risk b{display:block;margin-bottom:6px}.risk span{color:var(--muted)}
+    footer{margin-top:28px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue)}
+    .hidden{display:none!important}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.pipeline{grid-template-columns:repeat(2,1fr)}.grid,.risks{grid-template-columns:1fr}}
+    @media(max-width:520px){.metrics{grid-template-columns:1fr}.phase summary{grid-template-columns:auto 1fr}.phase summary .status{grid-column:2}.actions{width:100%}.actions button{flex:1}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">AO</div><div><div class="eyebrow">AgenticOS Mission Control</div><h1>Auditoría Skool → Repo → PR</h1></div></div>
+  <div class="actions"><button onclick="openAll()">Expandir</button><button onclick="exportState()">Exportar progreso</button><button class="danger" onclick="resetState()">Reiniciar</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="panel hero-copy">
+      <div class="eyebrow">Plan de implementación · 01 AGO 2026</div>
+      <h2>Documentar todo. Aprobar con criterio. <span class="highlight">Publicar sin sorpresas.</span></h2>
+      <p>Capturamos el contenido actual de Skool como referencia fechada, lo reconciliamos contra el repositorio y llevamos al PR únicamente los cambios canónicos aprobados.</p>
+    </div>
+    <aside class="panel guardrail"><div class="lock">◇</div><div><div class="eyebrow">Guardrail principal</div><b>Skool permanece en solo lectura</b><p>Ninguna lección, curso, post o About se modifica antes del merge y de una autorización explícita.</p></div></aside>
+  </section>
+
+  <section class="metrics">
+    <div class="panel metric"><div class="value">9</div><span>cursos inventariados</span></div>
+    <div class="panel metric"><div class="value">51</div><span>lecciones reportadas</span></div>
+    <div class="panel metric"><div class="value">4</div><span>cursos con respuesta incompleta</span></div>
+    <div class="panel metric"><div class="value">10</div><span>fases hasta sincronización</span></div>
+  </section>
+
+  <section class="panel progress-panel">
+    <div class="progress-head"><div><div class="eyebrow">Ejecución</div><strong id="progressLabel">0% completado</strong></div><span id="taskCount">0 de 0 acciones</span></div>
+    <div class="bar" aria-label="Progreso"><div class="fill" id="progressFill"></div></div>
+  </section>
+
+  <section class="pipeline" aria-label="Flujo de aprobación">
+    <div class="pipe active"><b>01 · Capturar</b>Skool en lectura</div><div class="pipe"><b>02 · Documentar</b>Snapshot fechado</div><div class="pipe"><b>03 · Comparar</b>Repo ↔ Skool</div><div class="pipe"><b>04 · Aprobar</b>Matriz por ID</div><div class="pipe"><b>05 · PR + merge</b>Solo aprobado</div><div class="pipe"><b>06 · Sincronizar</b>Con permiso</div>
+  </section>
+
+  <div class="section-title"><div><div class="eyebrow">Roadmap operativo</div><h3>Las 10 fases</h3></div><span>Haz clic para abrir cada fase</span></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="Buscar fase, acción o entregable…" oninput="render()"><button class="filter active" data-filter="all" onclick="setFilter('all',this)">Todas</button><button class="filter" data-filter="pending" onclick="setFilter('pending',this)">Pendientes</button><button class="filter" data-filter="done" onclick="setFilter('done',this)">Completadas</button></div>
+  <section class="grid" id="phases"></section>
+
+  <div class="section-title"><div><div class="eyebrow">Controles</div><h3>Riesgos que no se negocian</h3></div></div>
+  <section class="risks">
+    <div class="panel risk"><b>MCP incompleto</b><span>Usar fallback read-only y registrar faltantes; nunca inventar IDs ni contenido.</span></div>
+    <div class="panel risk"><b>Privacidad</b><span>No guardar contraseñas, cookies, emails, bios, fotos ni padrón completo de miembros.</span></div>
+    <div class="panel risk"><b>Snapshot ≠ aprobación</b><span>Todo inicia como pending; solo la matriz firmada habilita cambios canónicos.</span></div>
+    <div class="panel risk"><b>Contenido vivo</b><span>Una fecha por snapshot y nueva consulta antes de sincronizar al final.</span></div>
+    <div class="panel risk"><b>Posts duplicados</b><span>Deduplicar por ID estable antes de documentar conteos o contenido.</span></div>
+    <div class="panel risk"><b>Escritura prematura</b><span>Cero cambios remotos antes del merge y la autorización separada.</span></div>
+  </section>
+  <footer><span>Rama propuesta: <span class="mono">docs/skool-content-audit-20260801</span></span><span>Repo: <span class="mono">softvibeslab/AgenticOS-Mission-Control</span></span></footer>
+</main>
+<script>
+const phases=[
+ {n:1,title:'Proteger estado local y crear rama',objective:'Preservar los documentos existentes sin mezclar cambios.',output:'Rama limpia con el contexto previo en un commit separado.',tasks:['Revisar git status y diff','Confirmar SETUP_STATUS.md y PROJECT_CONTEXT.md','Crear docs/skool-content-audit-20260801','Commit: docs: add current AgenticOS project context','Verificar árbol limpio']},
+ {n:2,title:'Crear esquema de documentación',objective:'Separar evidencia, análisis y contenido canónico.',output:'docs/skool/ con README, manifest, reconciliación y matriz.',tasks:['Crear docs/skool/README.md','Crear manifest.json con IDs y estados','Crear RECONCILIATION.md','Crear APPROVAL_MATRIX.md','Validar JSON con Python stdlib']},
+ {n:3,title:'Capturar inventario comunitario',objective:'Registrar el estado de la comunidad sin PII innecesaria.',output:'Snapshot de métricas, cursos, posts, categorías y eventos.',tasks:['Consultar analytics, categorías, posts, eventos y cursos','Usar miembros solo para agregados','Deduplicar posts por ID','Registrar anomalías MCP','Validar todos los JSON']},
+ {n:4,title:'Descargar las 51 lecciones',objective:'Conservar una copia Markdown legible y trazable.',output:'Archivo por curso y lección, con ID, URL y fecha.',tasks:['Registrar metadatos de los 9 cursos','Listar módulos y lecciones','Obtener cada lección con skool_get_lesson','Convertir HTML a Markdown','Usar fallback read-only en 4 cursos incompletos','Marcar faltantes como capture_failed','Verificar conteo de archivos']},
+ {n:5,title:'Reconciliar Skool contra repo',objective:'Mostrar coincidencias, faltantes y diferencias.',output:'Mapa igual / solo Skool / solo repo / diferente / sin equivalente.',tasks:['Mapear lecciones a archivos canónicos','Comparar título, estructura, CTA y recursos','Detectar duplicados y cursos de prueba','Proponer acción mínima por elemento','No modificar contenido canónico todavía']},
+ {n:6,title:'Preparar matriz de aprobación',objective:'Permitir revisión editorial por IDs claros.',output:'Matriz con owner, decisión, estado y comentario.',tasks:['Priorizar Avatar IA en 60 minutos','Asignar owners Roger, Vivi, Omar y Chris','Marcar pruebas o duplicados para revisión','Separar aprobación editorial de acción técnica','Solicitar aprobación explícita por IDs']},
+ {n:7,title:'Aplicar solo contenido aprobado',objective:'Convertir decisiones firmadas en cambios mínimos.',output:'Diff canónico limitado a elementos approved.',tasks:['Actualizar estado pending → approved','Editar solo archivos canónicos aprobados','Mantener metadatos Skool en docs/skool','Revisar ortografía, links y estructura','Commit separado por curso']},
+ {n:8,title:'Validar seguridad e integridad',objective:'Probar que el snapshot y el PR son completos y seguros.',output:'9 cursos, 51 lecciones o faltantes explicados, cero secretos.',tasks:['Validar JSON','Buscar tokens, cookies y credenciales','Comprobar enlaces y referencias','Confirmar posts deduplicados','Ejecutar git diff --check','Confirmar cero escrituras en Skool']},
+ {n:9,title:'Abrir PR de revisión',objective:'Presentar un diff claro antes de fusionar.',output:'Draft PR con inventario, aprobaciones, pendientes y checks.',tasks:['Push de la rama','Crear PR como draft','Documentar alcance y faltantes','Solicitar revisión del equipo','Marcar ready solo tras aprobaciones']},
+ {n:10,title:'Merge y sincronización posterior',objective:'Fusionar lo aprobado y preparar cambios remotos.',output:'main actualizado; lista de operaciones Skool esperando permiso.',tasks:['Verificar aprobación final y checks','Squash merge y borrar rama','Actualizar main local','Comparar repo aprobado contra Skool','Solicitar autorización explícita','Aplicar en lotes y verificar cada mutación']}
+];
+const key='agenticos-skool-audit-plan-v1';
+let state=JSON.parse(localStorage.getItem(key)||'{}'),filter='all';
+const id=(p,i)=>`${p.n}-${i}`;
+function save(){localStorage.setItem(key,JSON.stringify(state))}
+function toggle(p,i){state[id(p,i)]=!state[id(p,i)];save();render()}
+function phaseDone(p){return p.tasks.every((_,i)=>state[id(p,i)]) }
+function setFilter(value,button){filter=value;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));button.classList.add('active');render()}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const visible=phases.filter(p=>{const done=phaseDone(p),text=[p.title,p.objective,p.output,...p.tasks].join(' ').toLowerCase();return text.includes(q)&&(filter==='all'||filter==='done'&&done||filter==='pending'&&!done)});
+ phasesEl.innerHTML=visible.map(p=>`<details class="panel phase" ${q?'open':''}><summary><div class="number">${String(p.n).padStart(2,'0')}</div><div><h4>${p.title}</h4><div class="objective">${p.objective}</div></div><span class="status ${phaseDone(p)?'done':''}">${phaseDone(p)?'completa':'pendiente'}</span></summary><div class="body"><div class="tasks">${p.tasks.map((t,i)=>`<label class="task ${state[id(p,i)]?'done':''}"><input type="checkbox" ${state[id(p,i)]?'checked':''} onchange="toggle(phases[${p.n-1}],${i})"><span>${t}</span></label>`).join('')}</div><div class="output"><b>Entregable:</b> ${p.output}</div></div></details>`).join('')||'<div class="panel metric">No hay fases con este filtro.</div>';
+ const total=phases.reduce((n,p)=>n+p.tasks.length,0),done=phases.reduce((n,p)=>n+p.tasks.filter((_,i)=>state[id(p,i)]).length,0),pct=Math.round(done/total*100);
+ progressLabel.textContent=`${pct}% completado`;taskCount.textContent=`${done} de ${total} acciones`;progressFill.style.width=pct+'%';
+ const stage=Math.min(5,Math.floor(phases.filter(phaseDone).length/2));document.querySelectorAll('.pipe').forEach((x,i)=>x.classList.toggle('active',i<=stage));
+}
+function openAll(){document.querySelectorAll('details').forEach(x=>x.open=true)}
+function resetState(){if(confirm('¿Reiniciar todo el progreso del dashboard?')){state={};save();render()}}
+function exportState(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='skool-audit-plan-progress.json';a.click();URL.revokeObjectURL(a.href)}
+const phasesEl=document.getElementById('phases'),progressLabel=document.getElementById('progressLabel'),taskCount=document.getElementById('taskCount'),progressFill=document.getElementById('progressFill');render();
+</script>
+</body>
+</html>

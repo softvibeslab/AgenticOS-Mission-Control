@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<title>AgenticOS · Torre de Control — Catálogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=20261205b" />
+</head>
+<body>
+
+<!-- Login -->
+<div id="login" class="login hidden">
+  <div class="login-card">
+    <div class="brand">
+      <svg class="isotipo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#0C1210" stroke="#2EF59B" stroke-opacity=".45"/><circle cx="21" cy="24" r="8" fill="none" stroke="#2EF59B" stroke-width="4.5"/><line x1="29" y1="24" x2="35" y2="24" stroke="#2EF59B" stroke-width="3.5"/><circle cx="36.5" cy="24" r="3.5" fill="#F5F7F4"/></svg>
+      <span>Agentic<em>OS</em></span><span class="brand-sub">by Softvibes</span>
+    </div>
+    <h1>Torre de Control</h1>
+    <p class="muted">Catálogo de casos de uso, plantillas, workflows, gaps y activos.</p>
+    <form id="login-form">
+      <input id="login-code" type="password" placeholder="Código de acceso" autocomplete="current-password" />
+      <button type="submit" class="btn btn-primary">Entrar</button>
+      <div id="login-error" class="error hidden"></div>
+    </form>
+  </div>
+</div>
+
+<!-- App -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <svg class="isotipo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#0C1210" stroke="#2EF59B" stroke-opacity=".45"/><circle cx="21" cy="24" r="8" fill="none" stroke="#2EF59B" stroke-width="4.5"/><line x1="29" y1="24" x2="35" y2="24" stroke="#2EF59B" stroke-width="3.5"/><circle cx="36.5" cy="24" r="3.5" fill="#F5F7F4"/></svg>
+      <span>Agentic<em>OS</em></span><span class="brand-sub">Torre de Control · Catálogo</span>
+    </a>
+    <div class="topbar-actions">
+      <button id="btn-export" class="btn btn-ghost">↓ Exportar JSON</button>
+      <button id="btn-new" class="btn btn-primary">+ Nueva ficha</button>
+    </div>
+  </header>
+
+  <!-- Vista: catálogo -->
+  <div id="view-grid">
+    <section class="stats" id="stats"></section>
+    <section class="filters">
+      <input id="f-search" type="search" placeholder="Buscar fichas…" />
+      <select id="f-nivel"><option value="">Nivel: todos</option><option value="1">1 · Curioso</option><option value="2">2 · Con contexto</option><option value="3">3 · Autónomo</option><option value="4">4 · Ecosistema</option></select>
+      <select id="f-tipo"><option value="">Tipo: todos</option><option>plantilla</option><option>workflow</option><option>integracion</option><option>gap</option><option>caso_exito</option><option>activo</option></select>
+      <select id="f-mundo"><option value="">Mundo: todos</option><option>contexto</option><option>comunicacion</option><option>contenido</option><option>ventas</option><option>operacion</option><option>aprendizaje</option></select>
+      <select id="f-plan"><option value="">Plan: todos</option><option value="free_comunidad">Free · Comunidad</option><option value="premium">Premium</option></select>
+      <select id="f-estado"><option value="">Estado: todos</option><option>borrador</option><option>revisado</option><option>publicado</option></select>
+    </section>
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <!-- Vista: detalle de ficha -->
+  <div id="view-detail" class="hidden"></div>
+</div>
+
+<!-- Editor -->
+<div id="drawer-backdrop" class="backdrop hidden"></div>
+<aside id="drawer" class="drawer hidden">
+  <div class="drawer-head">
+    <h2 id="drawer-title">Ficha</h2>
+    <button id="drawer-close" class="btn btn-ghost">✕</button>
+  </div>
+  <form id="ficha-form" class="drawer-body">
+    <div class="row2">
+      <label>ID <input name="id" required placeholder="wf-n2-011" /></label>
+      <label>Versión <input name="version" placeholder="1.0.0" /></label>
+    </div>
+    <label>Nombre <input name="nombre" required /></label>
+    <div class="row3">
+      <label>Tipo <select name="tipo"><option>plantilla</option><option>workflow</option><option>integracion</option><option>gap</option><option>caso_exito</option><option>activo</option></select></label>
+      <label>Nivel <select name="nivel"><option value="1">1 · Curioso</option><option value="2">2 · Con contexto</option><option value="3">3 · Autónomo</option><option value="4">4 · Ecosistema</option></select></label>
+      <label>Mundo <select name="mundo"><option>contexto</option><option>comunicacion</option><option>contenido</option><option>ventas</option><option>operacion</option><option>aprendizaje</option></select></label>
+    </div>
+    <div class="row2">
+      <label>Plan <select name="plan"><option value="free_comunidad">Free · Comunidad</option><option value="premium">Premium</option></select></label>
+      <label>Estado <select name="estado"><option>borrador</option><option>revisado</option><option>publicado</option></select></label>
+    </div>
+    <label>Problema <textarea name="problema" rows="2" required></textarea></label>
+    <label>Resultado <textarea name="resultado" rows="2" required></textarea></label>
+    <label>Tiempo / valor <input name="tiempo_valor" placeholder="10 min de setup → ahorra 30 min/día" /></label>
+    <label>Apps (slugs Composio, separadas por coma) <input name="apps" placeholder="gmail, googlecalendar" /></label>
+    <label>Herramientas Composio (separadas por coma) <input name="herramientas" placeholder="GMAIL_FETCH_EMAILS" /></label>
+    <label>Requisitos (uno por línea) <textarea name="requisitos" rows="2"></textarea></label>
+    <label>Alternativa sin conexión <span class="hint">(obligatoria si hay apps — regla SPEC-09)</span> <textarea name="alternativa_sin_conexion" rows="2"></textarea></label>
+    <div class="row3">
+      <label>Canal <input name="canal" placeholder="muse, app" /></label>
+      <label>Misión <input name="mision" placeholder="m-con-002" /></label>
+      <label>Siguiente ficha <input name="siguiente" placeholder="wf-n3-001" /></label>
+    </div>
+    <label>Métricas de éxito (una por línea) <textarea name="metricas_exito" rows="2"></textarea></label>
+    <label>Validado en vivo (fecha ISO, vacío si no) <input name="validado_en_vivo" placeholder="2026-12-05" /></label>
+    <label>Cuerpo (markdown: pasos, prompt, verificación) <textarea name="cuerpo_md" rows="14" class="mono"></textarea></label>
+    <div id="form-errors" class="error hidden"></div>
+    <div class="drawer-actions">
+      <button type="button" id="btn-delete" class="btn btn-danger hidden">Eliminar</button>
+      <span class="spacer"></span>
+      <button type="button" id="btn-cancel" class="btn btn-ghost">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+  </form>
+</aside>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js?v=20261205b"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/workflow-registro-a-muse-20261205-074002/candidate.json",
+    "sha256": "547e70f440af2492908f92a4468ad5ffbda3fe614965089c97db5da5859b93d6",
+    "bytes": 4960
+  },
+  "artifact": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/workflow-registro-a-muse-20261205-074002/registro-a-muse.html",
+    "sha256": "4ee912fee9070cfabd4fab70fdb82df325a4dfaa81f476c3df148b02ec0a5eee",
+    "bytes": 948017
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/workflow-registro-a-muse-20261205-074002/registro-a-muse.finalize.json",
+    "summaryReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/workflow-registro-a-muse-20261205-074002/registro-a-muse.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/workflow-registro-a-muse-20261205-074002/registro-a-muse.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-05T13:29:45.160Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2122,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,28 @@
+.sv-scene { --duration: 2.2s; display: grid; justify-items: center; width: min(100%, 32rem); color: var(--color-cristal); }
+.sv-escaner { --duration: 1.8s; }
+.sv-cristal { --duration: 2.5s; }
+.sv-scope { width: 100%; aspect-ratio: 440/216; position: relative; display: grid; place-items: center; }
+.sv-trace { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--color-esmeralda); }
+.sv-logo { width: 46%; height: auto; position: relative; }
+.sv-motto { font: 500 clamp(.8rem, 2vw, 1rem)/1.5 var(--font-sans); }
+.sv-trace ellipse { transform-origin: center; animation: sv-pulse calc(var(--duration) * .58) cubic-bezier(.19,.79,.25,1) both; }
+.sv-trace ellipse:nth-child(2) { animation-delay: .16s; }
+.sv-trace ellipse:nth-child(3) { animation-delay: .32s; }
+.sv-beam { stroke: var(--color-verde); stroke-width: 2; transform: translateX(360px); animation: sv-scan 1.3s cubic-bezier(.3,.08,.5,.98) both; }
+.sv-left,.sv-right { fill: var(--color-bosque); fill-opacity: .42; --side: -34px; animation: sv-fold 1.55s cubic-bezier(.18,.8,.26,1) both; }
+.sv-right { --side: 34px; }
+.sv-logo { animation: sv-resolve calc(var(--duration) * .72) cubic-bezier(.18,.64,.26,1) both; }
+.sv-motto { animation: sv-caption var(--duration) ease-out both; }
+@keyframes sv-resolve { 0%,18% { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes sv-caption { 0%,63% { opacity: 0; } to { opacity: 1; } }
+@keyframes sv-pulse { from { transform: scale(.25); opacity: 0; } 45% { stroke: var(--color-verde); opacity: 1; } to { transform: scale(1); } }
+@keyframes sv-scan { from { transform: translateX(0); } }
+@keyframes sv-fold { from { transform: translateX(var(--side)); opacity: 0; } }
+.sv-launch { display: none; pointer-events: none; }
+@media (display-mode: standalone) and (prefers-reduced-motion: no-preference) {
+  .sv-launch { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: var(--color-negro); animation: sv-dismiss 2.2s ease-out forwards; }
+  .sv-launch .sv-motto { animation-duration: 1.7s; }
+  body:focus-within .sv-launch { visibility: hidden !important; }
+}
+@keyframes sv-dismiss { 0%,82% { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .sv-scene * { animation: none !important; } }

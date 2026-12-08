@@ -1,0 +1,5 @@
+Screen O04 "Conecta tu Muse" — MOBILE 390, onboarding, compact stepper "Paso 4 de 5" with progress dots (4th green).
+Headline "Conecta tu Muse", subtitle one line. Segmented control: "Automática (recomendada)" | "Token personal".
+Selected "Token personal" state: card with masked token "agos_pat_••••3f9a", buttons row "Copiar" (primary green full width) and "Mostrar". Warning line with amber icon "Solo se muestra completo una vez." Meta: "Vence en 90 días · Solo tu cuenta".
+Big secondary button "Enviar a Muse" with arrow-out icon; helper under it "Abre Muse con un código de vinculación de un solo uso (vence en 10 min). No enviamos tu token por chat."
+Status card: "Autorizado, sin primera llamada" amber dot, "Comprobar conexión" button. Text button "Lo hago después".

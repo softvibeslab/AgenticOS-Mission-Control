@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta A · Mission Control — AgenticOS by Softvibes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#070B0B; --grafito:#111817; --acero:#25302E; --niebla:#8E9C98;
+  --blanco:#F5F7F4; --verde:#2EF59B; --menta:#82E596; --cristal:#C3F7E6;
+  --esmeralda:#0B7A4B; --bosque:#0E3B2A;
+  --display:'Inter Tight',sans-serif; --texto:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--negro);color:var(--blanco);font-family:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--verde)}
+h1,h2{font-family:var(--display);font-weight:900;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(40px,6.5vw,78px)}
+h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
+.sub{color:var(--niebla);font-size:18px;max-width:560px}
+.btn{display:inline-block;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em;padding:15px 28px;border-radius:12px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn.solid{background:var(--verde);color:var(--negro);box-shadow:0 0 36px rgba(46,245,155,.25)}
+.btn.solid:hover{transform:translateY(-2px);box-shadow:0 0 52px rgba(46,245,155,.4)}
+.btn.ghost{color:var(--cristal);border:1px solid rgba(195,247,230,.25)}
+.btn.ghost:hover{border-color:var(--verde);color:var(--verde)}
+.card{background:linear-gradient(160deg,rgba(195,247,230,.07),rgba(195,247,230,.02));border:1px solid rgba(195,247,230,.12);border-radius:20px;padding:28px}
+section{padding:96px 0}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(195,247,230,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--display);font-weight:900;font-size:19px;letter-spacing:-.02em}
+.logo span{color:var(--verde)}
+.logo small{color:var(--niebla);font-weight:600;font-size:11px;margin-left:6px}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{color:var(--niebla);text-decoration:none;font-size:14px;font-weight:500}
+nav a:hover{color:var(--blanco)}
+nav .btn{padding:9px 18px;font-size:14px}
+/* HERO */
+.hero{position:relative;padding:110px 0 120px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(195,247,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(195,247,230,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 85% 70% at 50% 15%,#000 30%,transparent 75%)}
+.hero::after{content:'';position:absolute;left:50%;bottom:-240px;transform:translateX(-50%);width:900px;height:420px;background:radial-gradient(ellipse at center,rgba(46,245,155,.14),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{margin:18px 0 20px}
+.hero h1 em{font-style:normal;color:var(--verde)}
+.ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.arco{margin-top:36px;font-family:var(--mono);font-size:12.5px;color:var(--niebla)}
+.arco b{color:var(--cristal);font-weight:500}
+/* panel agentes */
+.panel{background:var(--grafito);border:1px solid rgba(195,247,230,.14);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.panel-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(195,247,230,.1)}
+.dot{width:10px;height:10px;border-radius:50%}
+.panel-bar .title{margin-left:8px;font-family:var(--mono);font-size:11.5px;color:var(--niebla);letter-spacing:.08em}
+.agente{display:flex;align-items:center;gap:14px;padding:17px 18px;border-bottom:1px solid rgba(195,247,230,.06);font-family:var(--mono);font-size:13px}
+.agente:last-child{border-bottom:none}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--verde);box-shadow:0 0 12px var(--verde);animation:pulse 2.2s infinite}
+.pulse.amber{background:#F5C76B;box-shadow:0 0 12px #F5C76B}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.agente .nombre{color:var(--blanco);font-weight:500;min-width:190px}
+.agente .estado{color:var(--niebla)}
+.agente .estado b{color:var(--menta);font-weight:500}
+.agente.aprobacion .estado b{color:#F5C76B}
+.panel-foot{padding:13px 18px;font-family:var(--mono);font-size:11.5px;color:var(--esmeralda);background:rgba(11,122,75,.08)}
+.panel-foot b{color:var(--verde);font-weight:500}
+/* PROBLEMA */
+.problema{text-align:center}
+.problema .dato{margin:36px auto 0;max-width:620px;font-size:20px;color:var(--cristal)}
+.problema .dato strong{color:var(--verde);font-family:var(--display);font-weight:900;font-size:56px;display:block;letter-spacing:-.03em}
+.problema .fuente{font-family:var(--mono);font-size:11px;color:var(--niebla);margin-top:10px;letter-spacing:.08em}
+/* ESCALERA */
+.escalera{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.nivel{position:relative;padding:26px 22px}
+.nivel .num{font-family:var(--mono);font-size:11px;color:var(--niebla);letter-spacing:.2em}
+.nivel h3{font-family:var(--display);font-weight:800;font-size:22px;margin:10px 0 8px;letter-spacing:-.02em}
+.nivel p{font-size:14px;color:var(--niebla)}
+.nivel .criterio{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(195,247,230,.15);font-family:var(--mono);font-size:11.5px;color:var(--menta);line-height:1.5}
+.nivel.activo{border-color:var(--verde);box-shadow:0 0 44px rgba(46,245,155,.12)}
+.nivel.activo h3{color:var(--verde)}
+.nivel.lock h3::after{content:' 🔒';font-size:13px;opacity:.6}
+.nivel:nth-child(2){transform:translateY(-12px)}
+.nivel:nth-child(3){transform:translateY(-24px)}
+.nivel:nth-child(4){transform:translateY(-36px)}
+/* GAPS */
+.gaps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.gap{padding:24px}
+.gap .dolor{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.015em;line-height:1.25}
+.gap .cierre{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--menta)}
+.gap .cierre::before{content:'→ ';color:var(--verde)}
+/* ETAPA */
+.etapa{background:var(--grafito);border-top:1px solid rgba(195,247,230,.08);border-bottom:1px solid rgba(195,247,230,.08)}
+.etapa ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.etapa li{font-size:15px;padding:20px}
+.etapa li b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;margin-bottom:10px}
+.on b{color:var(--verde)} .mid b{color:#F5C76B} .off b{color:var(--niebla)}
+/* CTA FINAL */
+.final{text-align:center}
+.final .card{max-width:760px;margin:0 auto;padding:56px 40px}
+.final h2 em{font-style:normal;color:var(--verde)}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .escalera,.gaps,.etapa ul{grid-template-columns:1fr}
+  .nivel:nth-child(n){transform:none}
+  nav ul{display:none}
+}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">Agentic<span>_OS_</span><small>by Softvibes</small></div>
+  <ul><li><a href="#escalera">La ruta</a></li><li><a href="#gaps">Casos</a></li><li><a href="#app">La app</a></li><li><a href="#taller">Taller</a></li></ul>
+  <a class="btn solid" href="#taller">Taller gratis · 15 dic</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">AgenticOS by Softvibes · Cancún, MX</div>
+    <h1>De usar ChatGPT a dirigir <em>tu propio equipo de IA.</em></h1>
+    <p class="sub">Sin programar. Con tu conocimiento, tus reglas y tu aprobación. Para dueños de negocio y profesionales en México y LATAM.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#taller">Aparto mi lugar · taller gratis 15 dic</a>
+      <a class="btn ghost" href="#comunidad">Conocer la comunidad</a>
+    </div>
+    <p class="arco"><b>Curioso</b> pregunta → <b>Con contexto</b> delega tareas → <b>Autónomo</b> delega flujos → <b>Ecosistema</b> gobierna</p>
+  </div>
+  <div class="panel" aria-label="Agentes trabajando (demostración)">
+    <div class="panel-bar">
+      <span class="dot" style="background:var(--verde)"></span><span class="dot" style="background:var(--menta)"></span><span class="dot" style="background:var(--cristal)"></span>
+      <span class="title">AGENTES · HOY</span>
+    </div>
+    <div class="agente"><span class="pulse"></span><span class="nombre">resumen-de-correos</span><span class="estado">▸ <b>listo 7:00 am</b> · 12 correos, 3 requieren respuesta</span></div>
+    <div class="agente"><span class="pulse"></span><span class="nombre">radar-de-clientes</span><span class="estado">▸ <b>2 prospectos nuevos</b> con fuente citada</span></div>
+    <div class="agente aprobacion"><span class="pulse amber"></span><span class="nombre">reporte-semanal</span><span class="estado">▸ <b>esperando tu aprobación ✋</b></span></div>
+    <div class="panel-foot">regla de oro: <b>leen y proponen — lo sensible lo apruebas tú</b></div>
+  </div>
+</div></header>
+
+<section class="problema"><div class="wrap">
+  <div class="kicker">El problema, con nombre</div>
+  <h2>Ya usas ChatGPT. ¿Y ahora qué?</h2>
+  <p class="sub" style="margin:0 auto">La IA te contesta, pero no conoce tu negocio, no recuerda tu contexto y no trabaja cuando tú no estás.</p>
+  <div class="dato"><strong>62%</strong> de las PyMEs no sabe por dónde empezar con IA. No es falta de herramientas: es falta de camino.</div>
+  <div class="fuente">SAP / ALEGRA · PULSO PYMES LATAM 2025</div>
+</div></section>
+
+<section id="escalera"><div class="wrap">
+  <div class="kicker">La ruta de AgenticOS</div>
+  <h2>ChatGPT es el nivel 1 de 4.</h2>
+  <p class="sub">Una escalera medible. No subes por ver videos: subes cuando tu sistema funciona de verdad.</p>
+  <div class="escalera">
+    <div class="card nivel activo"><div class="num">NIVEL 1 · ESTÁS AQUÍ</div><h3>Curioso</h3><p>Le preguntas a la IA y obtienes buenas respuestas puntuales.</p><div class="criterio">Subes cuando: tienes tu ficha de contexto y 3 plantillas con resultado verificado.</div></div>
+    <div class="card nivel lock"><div class="num">NIVEL 2</div><h3>Con contexto</h3><p>Tu IA te conoce: delega tareas reales con tu información.</p><div class="criterio">Subes cuando: un flujo corre 5 días seguidos sin que tú lo dispares.</div></div>
+    <div class="card nivel lock"><div class="num">NIVEL 3</div><h3>Autónomo</h3><p>Delegas flujos completos: la operación corre y tú revisas.</p><div class="criterio">Subes cuando: 2+ agentes coordinados sostienen un proceso completo.</div></div>
+    <div class="card nivel lock"><div class="num">NIVEL 4</div><h3>Ecosistema</h3><p>Gobiernas un sistema multiagente. Supervisas, no operas.</p><div class="criterio">Maestría: torre de control y flujos replicables white label.</div></div>
+  </div>
+</div></section>
+
+<section id="gaps"><div class="wrap">
+  <div class="kicker">¿Te suena?</div>
+  <h2>Los dolores que un agente sí resuelve.</h2>
+  <div class="gaps">
+    <div class="card gap"><div class="dolor">«Respondes WhatsApp a mano más de 1 hora al día.»</div><div class="cierre">Bandeja unificada · 10 min de setup → ~1 h/día</div></div>
+    <div class="card gap"><div class="dolor">«La IA no te conoce: repites tu contexto en cada chat.»</div><div class="cierre">Tu ficha de contexto (los 8 apartados)</div></div>
+    <div class="card gap"><div class="dolor">«Tu agenda y pendientes viven en tu cabeza.»</div><div class="cierre">Digest diario 7 am</div></div>
+    <div class="card gap"><div class="dolor">«Prospectas solo cuando no tienes clientes.»</div><div class="cierre">Radar de clientes · prospección constante</div></div>
+    <div class="card gap"><div class="dolor">«Publicas contenido "cuando hay tiempo".»</div><div class="cierre">Departamento de contenido · 5 agentes, un sistema</div></div>
+    <div class="card gap"><div class="dolor">«No sabes qué hace tu competencia.»</div><div class="cierre">Investiga a tu competencia en 15 minutos</div></div>
+  </div>
+</div></section>
+
+<section class="etapa"><div class="wrap">
+  <div class="kicker">Dónde estamos hoy</div>
+  <h2>Sin humo. Esto es lo que existe.</h2>
+  <ul>
+    <li class="card on"><b>✅ ABIERTO</b>Comunidad gratuita en Skool. Buscamos miembros fundadores que la moldeen con nosotros.</li>
+    <li class="card on"><b>✅ CON FECHA</b>Taller gratuito en vivo: martes 15 dic, 19:00 CDMX, 90 min por Zoom.</li>
+    <li class="card mid"><b>🔄 EN PILOTO</b>La app (tu centro de mando personal): acceso anticipado por tandas pequeñas.</li>
+    <li class="card off"><b>🔜 DESPUÉS</b>Programas de pago: se presentan en el taller, con precio y cupos reales.</li>
+  </ul>
+</div></section>
+
+<section class="final" id="taller"><div class="wrap">
+  <div class="card">
+    <div class="kicker">Taller gratuito · martes 15 dic · 19:00 CDMX</div>
+    <h2>De preguntarle a la IA a <em>ponerla a trabajar.</em></h2>
+    <p class="sub" style="margin:14px auto 0">90 minutos en vivo con demo real. Saldrás con una tarea delegada a un agente.</p>
+    <div class="ctas" style="justify-content:center">
+      <a class="btn solid" href="/taller">Aparto mi lugar gratis →</a>
+      <a class="btn ghost" id="comunidad" href="https://www.skool.com/emprendedores-con-ia-6640/about">Entrar a la comunidad</a>
+    </div>
+  </div>
+</div></section>
+
+</body>
+</html>
