@@ -6,6 +6,7 @@ import { requireSession } from "@/lib/session";
 import { MUSE_LINK_NOTICE, MUSE_LINK_NOTICE_VERSION } from "@/lib/muse-link-store";
 import { museLinks } from "@/lib/muse-link";
 import { ConectaMuse } from "./ConectaMuse";
+import { MuseRemoteLogin } from "./MuseRemoteLogin";
 
 export const metadata: Metadata = { title: "Conecta tu Muse" };
 
@@ -33,6 +34,7 @@ export default async function ConectaMusePage() {
         <p className="mt-2 text-niebla">El vínculo con una sesión propia de Muse y el envío de mensajes mediante Hermes todavía no están disponibles. Por ahora puedes crear acceso MCP de solo lectura a tu contexto confirmado y tus workflows.</p>
       </div>
       <ConectaMuse mcpUrl={MCP_URL} notice={MUSE_LINK_NOTICE} noticeVersion={MUSE_LINK_NOTICE_VERSION} initialStatus={initialStatus} />
+      {process.env.NODE_ENV !== "production" && process.env.MUSE_REMOTE_LOGIN_ENABLED === "true" && process.env.MUSE_BRIDGE_URL && process.env.MUSE_BRIDGE_TOKEN ? <MuseRemoteLogin /> : null}
       <Link href="/inicio" className="self-center py-3 text-sm font-semibold text-niebla hover:text-blanco">Lo hago después</Link>
     </div>
   );

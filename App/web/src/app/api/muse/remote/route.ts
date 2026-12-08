@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 
 // Internal bridge only. A member's identity must come from the AgenticOS session,
 // never from the request body, query string, or a publicly accessible bridge URL.
-const allowedActions = new Set(["status", "screenshot", "pointer", "key"]);
+const allowedActions = new Set(["status", "screenshot", "pointer", "key", "press"]);
 const noStore = { "Cache-Control": "private, no-store" };
 function json(data: unknown, status: number) {
   return Response.json(data, { status, headers: noStore });
@@ -13,6 +13,7 @@ function json(data: unknown, status: number) {
 export async function POST(request: Request) {
   const session = await getSession();
   if (!session) return json({ error: "Inicia sesión en AgenticOS." }, 401);
+  if (process.env.NODE_ENV === "production" || process.env.MUSE_REMOTE_LOGIN_ENABLED !== "true") return json({ error: "El login remoto de Muse no está habilitado." }, 503);
   const base = process.env.BETTER_AUTH_URL;
   if (!base || request.headers.get("origin") !== new URL(base).origin) return json({ error: "Origen no autorizado." }, 403);
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return json({ error: "Formato no admitido." }, 415);
@@ -43,15 +44,13 @@ export async function POST(request: Request) {
   const action = body.action;
   if (typeof action !== "string" || !allowedActions.has(action)) return json({ error: "Acción no permitida." }, 400);
   // Reject any ownership claim, browser URL, file path, or arbitrary command.
-  if (Object.keys(body).some((key) => !["action", "x", "y", "text"].includes(key))) return json({ error: "Campos no permitidos." }, 400);
-  if (action === "pointer" && (!Number.isInteger(body.x) || !Number.isInteger(body.y) || Number(body.x) < 0 || Number(body.x) > 1366 || Number(body.y) < 0 || Number(body.y) > 900)) {
-    return json({ error: "Coordenadas no válidas." }, 400);
-  }
-  if (action === "key" && (typeof body.text !== "string" || body.text.length > 200 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(body.text))) {
-    return json({ error: "Entrada no válida." }, 400);
-  }
+  if (Object.keys(body).some((key) => !["action", "x", "y", "text", "key"].includes(key))) return json({ error: "Campos no permitidos." }, 400);
+  if (action === "pointer" && (!Number.isInteger(body.x) || !Number.isInteger(body.y) || Number(body.x) < 0 || Number(body.x) > 1366 || Number(body.y) < 0 || Number(body.y) > 900)) return json({ error: "Coordenadas no válidas." }, 400);
+  if (action === "key" && (typeof body.text !== "string" || body.text.length < 1 || body.text.length > 200 || /[\u0000-\u001f]/.test(body.text))) return json({ error: "Entrada no válida." }, 400);
+  if (action === "press" && !["Enter", "Tab", "Backspace", "Escape"].includes(body.key as string)) return json({ error: "Tecla no permitida." }, 400);
   if (action !== "pointer" && ("x" in body || "y" in body)) return json({ error: "Coordenadas inesperadas." }, 400);
   if (action !== "key" && "text" in body) return json({ error: "Texto inesperado." }, 400);
+  if (action !== "press" && "key" in body) return json({ error: "Tecla inesperada." }, 400);
 
   const endpoint = process.env.MUSE_BRIDGE_URL;
   const secret = process.env.MUSE_BRIDGE_TOKEN;

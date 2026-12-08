@@ -1,11 +1,11 @@
 # Muse bridge — prototipo local, NO producción
 
-Este directorio contiene un prototipo de navegador Muse por usuario, sin despliegue ni conexión activa a la app. **No iniciar como servicio público ni añadir `MUSE_BRIDGE_URL`/`MUSE_BRIDGE_TOKEN` a la app todavía.** El código está diseñado para pruebas con un navegador simulado; no se ha verificado login real de Meta en el servidor.
+Este directorio contiene un prototipo de navegador Muse por usuario, sin despliegue ni conexión activa a la app. **No iniciar como servicio público ni añadir `MUSE_BRIDGE_URL`/`MUSE_BRIDGE_TOKEN` a la app todavía.** La interfaz móvil experimental existe en `App/web/src/app/conecta-muse/MuseRemoteLogin.tsx`, pero el servidor la bloquea en producción incluso si se establece el flag `MUSE_REMOTE_LOGIN_ENABLED=true`. El código usa pruebas con un navegador simulado; no se ha verificado login real de Meta en el servidor.
 
 ## Implementado
 
-- `POST /v1/session` requiere un token interno de al menos 32 caracteres antes de leer el cuerpo. Nunca debe ser accesible desde Internet. El cliente debe enviar un `userId` derivado de su sesión AgenticOS por el servidor, no por el navegador. El proxy preparatorio de la app está en `App/web/src/app/api/muse/remote/route.ts` y responde 503 sin variables de entorno.
-- Acciones permitidas: `status`, `screenshot` (PNG base64, máximo 1 MB), `pointer` (coordenadas), `key` (texto acotado). No hay acción `send` ni rutas configurables por el cliente.
+- `POST /v1/session` requiere un token interno de al menos 32 caracteres antes de leer el cuerpo. El proxy de AgenticOS deriva `userId` de la sesión, rechaza cuerpos con `userId` y está bloqueado en producción.
+- Acciones permitidas: `status`, `screenshot` (PNG base64, máximo 1 MB), `pointer` (coordenadas), `key` (texto acotado) y `press` (Enter/Tab/Backspace/Escape). No hay acción `send` ni rutas configurables por el cliente.
 - Perfiles persistentes con nombre `SHA256(userId)`, máximo cuatro sesiones en memoria; rechazo de perfiles symlink, raíz de perfiles con permisos restringidos, cierre de contextos al apagar. Navegación restringida a `muse.ai` y dominios de login de Facebook; otras rutas responden 403.
 - La factoría de Playwright (Chrome instalado en el host) comprueba `POST /api/auth/check` dentro del origen de Muse; no acepta cookies importadas ni reutiliza Chrome/CDP del operador. Los tests usan navegador falso y comprueban dos cuentas, cap de sesiones y arranque simultáneo.
 

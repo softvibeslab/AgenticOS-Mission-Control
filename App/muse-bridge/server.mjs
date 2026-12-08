@@ -8,7 +8,7 @@ const LIMIT = 4096;
 const MAX_SESSIONS = 4;
 const VIEWPORT = { width: 1366, height: 900 };
 const ALLOWED_HOSTS = new Set(['muse.ai', 'www.muse.ai', 'facebook.com', 'www.facebook.com', 'm.facebook.com', 'accountscenter.facebook.com']);
-const expected = new Set(['status', 'screenshot', 'pointer', 'key']);
+const expected = new Set(['status', 'screenshot', 'pointer', 'key', 'press']);
 
 function equal(a, b) {
   const x = Buffer.from(a); const y = Buffer.from(b);
@@ -25,10 +25,11 @@ function profilePath(root, userId) {
 function validate(body) {
   if (!body || Array.isArray(body) || typeof body !== 'object' || !expected.has(body.action)) return false;
   const keys = Object.keys(body);
-  const allowed = body.action === 'pointer' ? ['action', 'userId', 'x', 'y'] : body.action === 'key' ? ['action', 'userId', 'text'] : ['action', 'userId'];
+  const allowed = body.action === 'pointer' ? ['action', 'userId', 'x', 'y'] : body.action === 'key' ? ['action', 'userId', 'text'] : body.action === 'press' ? ['action', 'userId', 'key'] : ['action', 'userId'];
   if (keys.some(k => !allowed.includes(k))) return false;
   if (body.action === 'pointer' && (!Number.isInteger(body.x) || body.x < 0 || body.x > VIEWPORT.width || !Number.isInteger(body.y) || body.y < 0 || body.y > VIEWPORT.height)) return false;
   if (body.action === 'key' && (typeof body.text !== 'string' || body.text.length < 1 || body.text.length > 200 || /[\u0000-\u001f]/.test(body.text))) return false;
+  if (body.action === 'press' && !['Enter', 'Tab', 'Backspace', 'Escape'].includes(body.key)) return false;
   try { profilePath('/tmp', body.userId); } catch { return false; }
   return true;
 }
@@ -87,6 +88,7 @@ export function createBridge({ secret, profileRoot, browserFactory, maxSessions 
       }
       if (body.action === 'pointer') await browser.click(body.x, body.y);
       if (body.action === 'key') await browser.type(body.text);
+      if (body.action === 'press') await browser.press(body.key);
       return respond(res, 200, { ok: true });
     } catch {
       return respond(res, 503, { error: 'browser unavailable' });
@@ -117,6 +119,7 @@ export async function realBrowser(profile) {
     screenshot: () => page.screenshot({ type: 'png', timeout: 10000 }),
     click: (x, y) => page.mouse.click(x, y),
     type: text => page.keyboard.insertText(text),
+    press: key => page.keyboard.press(key),
     close: () => context.close(),
   };
 }

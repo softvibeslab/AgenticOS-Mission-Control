@@ -13,7 +13,7 @@ async function fixture(maxSessions = 4) {
   const bridge = createBridge({ secret, profileRoot: root, maxSessions, browserFactory: async profile => {
     const state = { profile, typed: [], clicks: [], closed: false };
     launched.push(state);
-    return { url: () => 'https://muse.ai/', checkAuth: () => false, screenshot: () => Buffer.from('png'), click: (x, y) => state.clicks.push([x, y]), type: text => state.typed.push(text), close: () => { state.closed = true; } };
+    return { url: () => 'https://muse.ai/', checkAuth: () => false, screenshot: () => Buffer.from('png'), click: (x, y) => state.clicks.push([x, y]), type: text => state.typed.push(text), press: key => state.typed.push(`[${key}]`), close: () => { state.closed = true; } };
   } });
   await new Promise(resolve => bridge.server.listen(0, '127.0.0.1', resolve));
   const url = `http://127.0.0.1:${bridge.server.address().port}/v1/session`;
@@ -72,6 +72,16 @@ test('simultaneous requests for one member start only one browser', async () => 
     const body = { action: 'status', userId: 'same-member' };
     const responses = await Promise.all([f.call(body), f.call(body)]);
     assert.deepEqual(responses.map(r => r.status), [200, 200]);
+    assert.equal(f.launched.length, 1);
+  } finally { await f.close(); }
+});
+
+test('permits only the four login navigation keys and routes them to the right user', async () => {
+  const f = await fixture();
+  try {
+    assert.equal((await f.call({ action: 'press', userId: 'a', key: 'Enter' })).status, 200);
+    assert.equal((await f.call({ action: 'press', userId: 'b', key: 'Control+L' })).status, 400);
+    assert.deepEqual(f.launched[0].typed, ['[Enter]']);
     assert.equal(f.launched.length, 1);
   } finally { await f.close(); }
 });
