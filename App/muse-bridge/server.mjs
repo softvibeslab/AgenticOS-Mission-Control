@@ -35,9 +35,10 @@ function validate(body) {
 }
 
 /** Injectable browserFactory permits isolation tests without opening a real Meta account. */
-export function createBridge({ secret, profileRoot, browserFactory, maxSessions = MAX_SESSIONS }) {
+export function createBridge({ secret, profileRoot, browserFactory, maxSessions = MAX_SESSIONS, memberId = null }) {
   if (typeof secret !== 'string' || secret.length < 32) throw new Error('internal secret required');
   if (!path.isAbsolute(profileRoot)) throw new Error('absolute profileRoot required');
+  if (memberId !== null) profilePath(profileRoot, memberId);
   if (fs.existsSync(profileRoot) && (fs.lstatSync(profileRoot).isSymbolicLink() || (fs.statSync(profileRoot).mode & 0o077))) throw new Error('unsafe profileRoot');
   fs.mkdirSync(profileRoot, { recursive: true, mode: 0o700 });
   const sessions = new Map();
@@ -58,6 +59,7 @@ export function createBridge({ secret, profileRoot, browserFactory, maxSessions 
     let body;
     try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return respond(res, 400, { error: 'invalid json' }); }
     if (!validate(body)) return respond(res, 400, { error: 'invalid action' });
+    if (memberId !== null && body.userId !== memberId) return respond(res, 403, { error: 'wrong member' });
     const key = profilePath(profileRoot, body.userId);
     try {
       let browser = sessions.get(key);
@@ -100,7 +102,8 @@ export function createBridge({ secret, profileRoot, browserFactory, maxSessions 
 export async function realBrowser(profile) {
   const { chromium } = await import('playwright-core');
   const context = await chromium.launchPersistentContext(profile, {
-    channel: 'chrome', headless: true, viewport: VIEWPORT, acceptDownloads: false,
+    ...(process.env.CHROME_EXECUTABLE ? { executablePath: process.env.CHROME_EXECUTABLE } : { channel: 'chrome' }),
+    headless: true, viewport: VIEWPORT, acceptDownloads: false,
     args: ['--no-first-run', '--no-default-browser-check'],
   });
   let page;
@@ -125,9 +128,10 @@ export async function realBrowser(profile) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { MUSE_BRIDGE_TOKEN: secret, MUSE_PROFILE_ROOT: profileRoot } = process.env;
-  if (!secret || !profileRoot) throw new Error('MUSE_BRIDGE_TOKEN and MUSE_PROFILE_ROOT required');
-  const bridge = createBridge({ secret, profileRoot, browserFactory: realBrowser });
-  bridge.server.listen(8789, '127.0.0.1');
+  const { MUSE_BRIDGE_TOKEN: secret, MUSE_PROFILE_ROOT: profileRoot, MUSE_MEMBER_ID: memberId } = process.env;
+  if (!secret || !profileRoot || !memberId) throw new Error('MUSE_BRIDGE_TOKEN, MUSE_PROFILE_ROOT and MUSE_MEMBER_ID required');
+  const bridge = createBridge({ secret, profileRoot, browserFactory: realBrowser, memberId, maxSessions: 1 });
+  const listenHost = process.env.MUSE_BRIDGE_LISTEN_HOST === '0.0.0.0' ? '0.0.0.0' : '127.0.0.1';
+  bridge.server.listen(8789, listenHost);
   for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => { void bridge.close().then(() => process.exit(0)); });
 }

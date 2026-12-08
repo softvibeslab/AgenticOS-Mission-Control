@@ -1,0 +1,7 @@
+node_modules
+member.env
+*.log
+tests
+README.md
+compose.template.yaml
+.git

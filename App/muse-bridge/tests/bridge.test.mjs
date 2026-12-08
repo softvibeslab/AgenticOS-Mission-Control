@@ -6,11 +6,11 @@ import path from 'node:path';
 import { createBridge } from '../server.mjs';
 
 const secret = 'test-only-secret-'.repeat(3);
-async function fixture(maxSessions = 4) {
+async function fixture(maxSessions = 4, memberId = null) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'muse-bridge-test-'));
   fs.chmodSync(root, 0o700);
   const launched = [];
-  const bridge = createBridge({ secret, profileRoot: root, maxSessions, browserFactory: async profile => {
+  const bridge = createBridge({ secret, profileRoot: root, maxSessions, memberId, browserFactory: async profile => {
     const state = { profile, typed: [], clicks: [], closed: false };
     launched.push(state);
     return { url: () => 'https://muse.ai/', checkAuth: () => false, screenshot: () => Buffer.from('png'), click: (x, y) => state.clicks.push([x, y]), type: text => state.typed.push(text), press: key => state.typed.push(`[${key}]`), close: () => { state.closed = true; } };
@@ -83,5 +83,17 @@ test('permits only the four login navigation keys and routes them to the right u
     assert.equal((await f.call({ action: 'press', userId: 'b', key: 'Control+L' })).status, 400);
     assert.deepEqual(f.launched[0].typed, ['[Enter]']);
     assert.equal(f.launched.length, 1);
+  } finally { await f.close(); }
+});
+
+test('one member per instance: another member is rejected before a browser starts', async () => {
+  const f = await fixture(1, 'member-A');
+  try {
+    assert.equal((await f.call({ action: 'status', userId: 'member-B' })).status, 403);
+    assert.equal(f.launched.length, 0);
+    assert.equal((await f.call({ action: 'status', userId: 'member-A' })).status, 200);
+    assert.equal(f.launched.length, 1);
+    assert.equal((await f.call({ action: 'key', userId: 'member-B', text: 'secret' })).status, 403);
+    assert.deepEqual(f.launched[0].typed, []);
   } finally { await f.close(); }
 });
