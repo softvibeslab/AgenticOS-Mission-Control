@@ -1,4 +1,21 @@
-# Piloto desplegado — 2026-12-05
+# Piloto desplegado — actualizado 2026-12-08
+
+## Release vigente: Vínculo Muse (MCP) · 8 dic 2026
+
+Ruta `/opt/agenticos-main/releases/muse-link-20261208`, imagen `agenticos-main:muse-link-20261208`. Añade el vínculo seguro Muse ↔ AgenticOS: tabla aditiva `muse_link` (token personal hasheado SHA-256, consentimiento explícito, revocable), servidor MCP propio en `POST /api/mcp` (tools `mi_contexto`, `mis_workflows`, `enviar_a_hermes`), API `/api/muse/link` y la página `/conecta-muse` funcional con una sola opción segura. El puente a Hermes usa `HERMES_MCP_URL`/`HERMES_MCP_TOKEN` agregados a `/opt/agenticos-main/shared/app.env` (600); la credencial maestra nunca llega al navegador ni al chat.
+
+Comprobaciones: typecheck/lint locales; 15 pruebas Node (context 4, workflows 8, muse 3) aprobadas; prueba HTTP local del endpoint MCP (401 anónimo, initialize, tools/list, tools/call) y `tools/list` real contra el gateway Hermes. Backup de SQLite ejecutado antes de activar. Smoke HTTPS tras el deploy: health 200, `/api/mcp` 401 sin token y 405 en GET, `/conecta-muse` 307 sin sesión, `/api/muse/link` 401 sin sesión, portada 200.
+
+Rollback de código conservando la base (la tabla `muse_link` es aditiva; las variables nuevas en app.env son inocuas para releases anteriores):
+
+```sh
+cd /opt/agenticos-main/releases/intro-pausa-20261205
+docker compose up -d --no-build --wait
+```
+
+Las secciones siguientes son historial de releases anteriores.
+
+# Historial — 2026-12-05
 
 ## Release vigente: Playground v1 · 5 dic 2026
 
