@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-04",
+  "status": "passed",
+  "design_md_cli": "@google/design.md 0.4.0",
+  "design_md_lint": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1
+  },
+  "assets_checked": 102,
+  "svg_parsed": 70,
+  "images_verified": 33,
+  "ui_icons": 36,
+  "preview_images": 6,
+  "browser": {
+    "engine": "Playwright Chromium",
+    "views": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "brokenImages": [],
+        "fonts": "loaded"
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "brokenImages": [],
+        "fonts": "loaded"
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "brokenImages": [],
+        "fonts": "loaded"
+      }
+    ],
+    "javascriptErrors": [],
+    "externalRequests": []
+  },
+  "visual_inspection": [
+    "icon catalog",
+    "main dashboard desktop/mobile",
+    "radio desktop; revised episode labels in final capture"
+  ],
+  "contrast_ratios": {
+    "main_text": 18.36,
+    "card_text": 16.71,
+    "secondary_text": 6.31,
+    "primary_button": 13.8,
+    "control_outline": 4.07,
+    "radio_text": 14.93,
+    "radio_secondary": 8.36,
+    "radio_button": 10.28,
+    "light_button": 5.0
+  },
+  "limitations": [
+    "Design examples, not deployed app functionality.",
+    "Radio operations described by source documents were not checked against live accounts."
+  ],
+  "errors": []
+}

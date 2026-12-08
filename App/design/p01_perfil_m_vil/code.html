@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mi perfil — AgenticOS by Softvibes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#006d31",
+            "tertiary-container": "#8aed9d",
+            "background": "#101414",
+            "surface-dim": "#101414",
+            "on-primary-container": "#006c40",
+            "surface-container-high": "#262b2b",
+            "on-secondary-container": "#90c3b3",
+            "tertiary-fixed-dim": "#78db8d",
+            "inverse-primary": "#006d40",
+            "inverse-surface": "#e0e3e2",
+            "on-tertiary-fixed-variant": "#005323",
+            "outline": "#849588",
+            "on-primary-fixed": "#002110",
+            "primary-fixed": "#55ffa8",
+            "surface-container-low": "#181c1c",
+            "primary": "#d1ffde",
+            "surface-variant": "#313635",
+            "on-secondary-fixed": "#002019",
+            "error-container": "#93000a",
+            "secondary-container": "#205145",
+            "outline-variant": "#3b4a3f",
+            "on-primary-fixed-variant": "#00522f",
+            "secondary": "#9ed1c1",
+            "tertiary-fixed": "#94f8a7",
+            "surface-tint": "#00e38c",
+            "surface": "#101414",
+            "surface-container": "#1c2020",
+            "on-secondary-fixed-variant": "#1d4f43",
+            "primary-container": "#2ef59b",
+            "surface-container-lowest": "#0b0f0f",
+            "error": "#ffb4ab",
+            "primary-fixed-dim": "#00e38c",
+            "inverse-on-surface": "#2d3131",
+            "on-error": "#690005",
+            "surface-bright": "#363a3a",
+            "on-surface-variant": "#bacbbc",
+            "surface-container-highest": "#313635",
+            "secondary-fixed": "#baeddc",
+            "tertiary": "#d4ffd6",
+            "on-background": "#e0e3e2",
+            "on-secondary": "#00382d",
+            "on-tertiary": "#003916",
+            "on-tertiary-fixed": "#00210a",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed-dim": "#9ed1c1",
+            "on-surface": "#e0e3e2",
+            "on-primary": "#00391f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xxl": "48px",
+            "gutter": "24px",
+            "space-xl": "32px",
+            "margin": "32px",
+            "space-sm": "8px",
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-xs": "4px"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "display": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-mobile": ["Inter"],
+            "headline-md": ["Inter"],
+            "caption": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "display": ["48px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-lg": ["36px", { "lineHeight": "1.12", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "1.25", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "headline-mobile": ["28px", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-md": ["28px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "1.5", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface w-full">
+<div class="flex justify-between items-center w-full px-4 py-3 min-h-[44px] max-w-md mx-auto">
+<!-- Brand Logo -->
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface leading-none tracking-tight font-extrabold">AgenticOS</span>
+<span class="font-caption text-caption text-on-surface-variant tracking-widest mt-0.5">BY SOFTVIBES</span>
+</div>
+</div>
+<!-- Trailing: Chip Sincronizado + Avatar -->
+<div class="flex items-center gap-2.5">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-caption text-caption text-primary-container">Sincronizado</span>
+</div>
+<img alt="Avatar de Ana López" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Close-up studio portrait of Ana López, a confident Latina brand consultant in her early thirties, wearing a minimalist charcoal blazer. Soft, directional rim lighting with a subtle emerald green ambient glow against a deep obsidian dark-mode background, modern corporate tech aesthetic, crisp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsYLz6BohYonOT0Q7Sf1pLKMXIadx93DhPfsumnaADd9IfFrstCVXiSpkMDFkxd1_R5nOuqIEcUZ2NH1GKsZo97dXSNcK4x8hANuM-48ZXC2VWBzFbHcodor3JtJ-yiC81M8aHbmJKSw4fellQdYdXi_opSLAk5_YsXBihcaSg7Vpgb9KNQc5lcqss7wC4qvvGcn83N_iPVXfhiSgR556APlz6VaAqmMLgQMxdq-s"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-md mx-auto px-4 pt-2 space-y-6">
+<!-- Page Header -->
+<section class="space-y-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container border border-outline-variant">
+<span class="material-symbols-outlined text-secondary text-sm">science</span>
+<span class="font-caption text-caption text-on-surface-variant">Datos de ejemplo</span>
+</div>
+<h1 class="font-headline-mobile text-headline-mobile text-on-surface">Mi perfil</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tu cuenta, preferencias y control de datos</p>
+</section>
+<!-- Main Profile Card -->
+<section class="bg-surface-container rounded-xl p-5 border border-outline-variant space-y-4">
+<div class="flex items-center gap-4">
+<div class="relative shrink-0">
+<img alt="Ana López" class="w-16 h-16 rounded-full object-cover border-2 border-primary-container" data-alt="Editorial portrait of Ana López, a creative brand strategist in her early thirties with dark wavy hair and warm expression, dressed in sleek dark minimalist attire. Illuminated by soft studio key light and subtle neon-mint green edge highlights on a dark charcoal backdrop, matching a calm high-tech workspace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT2FmQP9UVgcbU3lvjGdGM8s96-GFqPOAxXZrP6sizOM5PP760K1OitbisCAb-txXI1m6J7PX0fvYMEDpox_aWwXHIBS8CpsN3b3QEdKAmlrqgXCOIaHd0a9Lf2JtVjraCh0KT9_xUM7qM2LDeYGtq8FjPpnnbR6yDpU5DbX1adjNXB-Gk0JHBeDwunWaWRFg3qiv-wnY-eXF70o-FB5J8z8Ugf71it0zXlc1aAqI"/>
+<span class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-primary-container border-2 border-surface-container"></span>
+</div>
+<div class="min-w-0 flex-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Ana López</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">ana.lopez@gmail.com</p>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant space-y-2.5">
+<div class="flex items-start gap-2 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-lg mt-0.5">storefront</span>
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Proyecto activo</p>
+<p class="font-label-md text-label-md text-on-surface">Consultoría de marca para restaurantes</p>
+</div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-secondary">
+<span class="material-symbols-outlined text-primary-container text-base">verified</span>
+<span class="font-caption text-caption text-primary-container">Nivel: Con contexto · Provisional</span>
+</div>
+</div>
+</section>
+<!-- Section: Mi proyecto -->
+<section class="space-y-3">
+<h3 class="font-label-lg text-label-lg text-on-surface px-1">Mi proyecto</h3>
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant space-y-4">
+<div class="space-y-1">
+<span class="font-caption text-caption text-on-surface-variant">Prioridad actual</span>
+<p class="font-body-md text-body-md text-on-surface font-medium">Responder más rápido a clientes nuevos</p>
+</div>
+<button class="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container-high active:scale-95 transition-all duration-200" onclick="showToast('Abriendo editor de proyecto...')" type="button">
+<span class="material-symbols-outlined text-lg text-primary-container">edit</span>
+<span>Editar proyecto</span>
+</button>
+</div>
+</section>
+<!-- Section: Cuenta y conexiones -->
+<section class="space-y-3">
+<h3 class="font-label-lg text-label-lg text-on-surface px-1">Cuenta y conexiones</h3>
+<div class="bg-surface-container rounded-xl border border-outline-variant divide-y divide-outline-variant overflow-hidden">
+<!-- Row 1: MCP -->
+<button class="w-full min-h-[56px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-high active:scale-[0.99] transition-all duration-150" onclick="showToast('Conexiones MCP: 3 servidores activos')" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-secondary">cable</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Conexiones y accesos MCP</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-primary-container font-caption text-caption">Conectado</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">chevron_right</span>
+</div>
+</button>
+<!-- Row 2: Notificaciones -->
+<button class="w-full min-h-[56px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-high active:scale-[0.99] transition-all duration-150" onclick="showToast('Preferencias de notificaciones')" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Preferencias de notificaciones</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg shrink-0">chevron_right</span>
+</button>
+<!-- Row 3: Idioma -->
+<button class="w-full min-h-[56px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-high active:scale-[0.99] transition-all duration-150" onclick="showToast('Idioma actual: Español (es-MX)')" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-secondary">language</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Idioma (Español · es-MX)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg shrink-0">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Section: Privacidad y datos -->
+<section class="space-y-3">
+<h3 class="font-label-lg text-label-lg text-on-surface px-1">Privacidad y datos</h3>
+<div class="bg-surface-container rounded-xl border border-outline-variant divide-y divide-outline-variant overflow-hidden">
+<!-- Row 1: Exportar datos -->
+<button class="w-full min-h-[56px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-high active:scale-[0.99] transition-all duration-150" onclick="showToast('Preparando exportación de datos...')" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-secondary">download</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Exportar mis datos</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg shrink-0">chevron_right</span>
+</button>
+<!-- Row 2: Consentimientos -->
+<button class="w-full min-h-[56px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-surface-container-high active:scale-[0.99] transition-all duration-150" onclick="showToast('Gestionar consentimientos de privacidad')" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-secondary">shield_lock</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Gestionar consentimientos</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg shrink-0">chevron_right</span>
+</button>
+</div>
+<!-- Cerrar sesión -->
+<button class="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-outline-variant bg-transparent text-error font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container active:scale-95 transition-all duration-200" onclick="showToast('Cerrando sesión...')" type="button">
+<span class="material-symbols-outlined text-lg">logout</span>
+<span>Cerrar sesión</span>
+</button>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-surface-container-highest text-on-surface font-caption text-caption shadow-lg border border-outline-variant opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap" id="toast">
+    Acción seleccionada
+  </div>
+<!-- BottomNavBar -->
+<nav aria-label="Navegación principal" class="fixed bottom-0 left-0 w-full z-50 bg-surface-container dark:bg-surface-container">
+<div class="max-w-md mx-auto flex justify-around items-center px-2 py-2">
+<!-- Inicio -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">home</span>
+<span class="font-caption text-caption mt-0.5">Inicio</span>
+</a>
+<!-- Mi ruta -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">route</span>
+<span class="font-caption text-caption mt-0.5">Mi ruta</span>
+</a>
+<!-- Mi bóveda -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">folder_special</span>
+<span class="font-caption text-caption mt-0.5">Mi bóveda</span>
+</a>
+<!-- Marketplace -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">storefront</span>
+<span class="font-caption text-caption mt-0.5">Marketplace</span>
+</a>
+<!-- Perfil (Active) -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-secondary-container text-primary-container dark:text-primary-container rounded-xl px-3 py-1.5 min-h-[44px] min-w-[44px] active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-caption text-caption mt-0.5 font-semibold">Perfil</span>
+</a>
+</div>
+</nav>
+<script>
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+  </script>
+</body></html>

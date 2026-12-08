@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/.archify/dataflow-catalogo-agenticos-20261205-111500/candidate.json",
+    "sha256": "66fc52940054353884c8ce0436e621fc9f1ff440ef0123acee2fb1a6cc517477",
+    "bytes": 4300
+  },
+  "artifact": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/catalogo-dataflow.html",
+    "sha256": "77366a0857260942f3fab651f7b5d9bd07e4ad7ea1f7ef2dcdfb462d7641b57d",
+    "bytes": 949266
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/catalogo-dataflow.finalize.json",
+    "summaryReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/catalogo-dataflow.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/catalogo-dataflow.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-05T13:29:45.160Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2522,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 3,
+      "routesOverSuggestedBends": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "assets-dashboard",
+            "from": "assets",
+            "to": "dashboard",
+            "label": "imágenes",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "json-appmk",
+            "from": "json",
+            "to": "appmk",
+            "label": "catálogo",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            637.5,
+            170
+          ]
+        },
+        {
+          "left": {
+            "id": "assets-dashboard",
+            "from": "assets",
+            "to": "dashboard",
+            "label": "imágenes",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "json-hermes",
+            "from": "json",
+            "to": "hermes",
+            "label": "fichas + gaps",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            637.5,
+            170
+          ]
+        },
+        {
+          "left": {
+            "id": "assets-dashboard",
+            "from": "assets",
+            "to": "dashboard",
+            "label": "imágenes",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "json-musesk",
+            "from": "json",
+            "to": "musesk",
+            "label": "prompts",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            629.5,
+            181
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "json-dashboard",
+            "from": "json",
+            "to": "dashboard",
+            "label": "GET /api/fichas",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 4,
+          "stretch": 1.278
+        },
+        {
+          "relationship": {
+            "id": "dashboard-json",
+            "from": "dashboard",
+            "to": "json",
+            "label": "ediciones CRUD",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "bends": 4,
+          "stretch": 1.281
+        },
+        {
+          "relationship": {
+            "id": "appmk-usuario",
+            "from": "appmk",
+            "to": "usuario",
+            "label": "4 tarjetas",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "bends": 4,
+          "stretch": 1.271
+        }
+      ],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

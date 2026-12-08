@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ficha del catálogo AgenticOS",
+  "type": "object",
+  "required": ["id", "tipo", "nombre", "nivel", "mundo", "problema", "resultado", "tiempo_valor", "apps", "requisitos", "canal", "plan", "metricas_exito", "version", "estado"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^(pl|wf|in|gap|ce|ac|ec)-n?[0-9]+-?[0-9]*$" },
+    "tipo": { "enum": ["plantilla", "workflow", "integracion", "gap", "caso_exito", "activo"] },
+    "nombre": { "type": "string", "maxLength": 80 },
+    "nivel": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "mundo": { "enum": ["contexto", "comunicacion", "contenido", "ventas", "operacion", "aprendizaje"] },
+    "problema": { "type": "string" },
+    "resultado": { "type": "string" },
+    "tiempo_valor": { "type": "string" },
+    "apps": { "type": "array", "items": { "type": "string" } },
+    "herramientas": { "type": "array", "items": { "type": "string" } },
+    "requisitos": { "type": "array", "items": { "type": "string" } },
+    "alternativa_sin_conexion": { "type": "string" },
+    "canal": { "type": "array", "items": { "enum": ["muse", "hermes", "app"] } },
+    "plan": { "enum": ["free_comunidad", "premium"] },
+    "mision": { "type": "string" },
+    "regla_deteccion": { "type": "string" },
+    "cierra_con": { "type": "array", "items": { "type": "string" } },
+    "siguiente": { "type": "string" },
+    "metricas_exito": { "type": "array", "items": { "type": "string" } },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "estado": { "enum": ["borrador", "revisado", "publicado"] },
+    "validado_en_vivo": { "type": "string", "description": "Fecha ISO de la última ejecución real verificada" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "apps": { "minItems": 1 } }, "required": ["apps"] },
+      "then": { "required": ["alternativa_sin_conexion"] }
+    }
+  ]
+}

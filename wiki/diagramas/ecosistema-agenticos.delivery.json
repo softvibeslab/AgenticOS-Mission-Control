@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0e6bd238-34a5-4b49-987b-35989dfbbf2f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/.archify/architecture-ecosistema-agenticos-20261205-111500/candidate.json",
+  "output": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/wiki/diagramas/ecosistema-agenticos.html",
+  "specification": {
+    "sha256": "713e544fe9460e2febf06523fbbb229a644d195e52feeb133407864de7cd3df9",
+    "bytes": 4220
+  },
+  "artifact": {
+    "sha256": "a4f1c9d51da014f23a587efaba357f0ceaed560ec88f14987ccacd0f4294c08d",
+    "bytes": 960107
+  }
+}

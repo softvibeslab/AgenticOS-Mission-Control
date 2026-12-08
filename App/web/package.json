@@ -1,0 +1,44 @@
+{
+  "name": "agenticos-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/sync-workflow-catalog.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/sync-workflow-catalog.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mts",
+    "typecheck": "tsc --noEmit",
+    "test:context": "node --test tests/context.test.mts",
+    "test:pwa": "node --test tests/pwa.test.mts",
+    "test:context:http": "node --test tests/context-http.test.mts",
+    "test:workflows": "node --test tests/workflows.test.mts",
+    "test:workflows:http": "node --test tests/workflows-http.test.mts",
+    "test:workflows:browser": "node tests/workflows-browser.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.12.1",
+    "better-auth": "^1.7.29",
+    "better-sqlite3": "^13.2.0",
+    "lucide-react": "^1.87.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "resend": "^6.42.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@10.33.2"
+}

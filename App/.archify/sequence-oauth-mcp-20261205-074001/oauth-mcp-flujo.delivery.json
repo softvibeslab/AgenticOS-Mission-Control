@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "383bef0f-ba78-4a00-ab8a-2655cec7a28a",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/sequence-oauth-mcp-20261205-074001/candidate.json",
+  "output": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/sequence-oauth-mcp-20261205-074001/oauth-mcp-flujo.html",
+  "specification": {
+    "sha256": "eb7a17d94e46ed66503cd4489870b3123d72bd5eb488493d6e6dc6376978bf6f",
+    "bytes": 7252
+  },
+  "artifact": {
+    "sha256": "697c7ec423f65c90543871dc14c3910718c8ca35b89679f68ee65ee0320c09c2",
+    "bytes": 952754
+  }
+}

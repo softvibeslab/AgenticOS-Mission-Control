@@ -1,0 +1,43 @@
+.ib-page { width: min(1160px,calc(100% - 40px)); margin: auto; padding-bottom: 64px; }
+.ib-page small,.ib-strip,.ib-label { display: block; color: var(--color-niebla); font: 600 11px/1.5 var(--font-mono); letter-spacing: .09em; }
+.ib-page p { color: var(--color-niebla); line-height: 1.6; }
+.ib-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--color-acero); }
+.ib-header a { font: 700 22px var(--font-display); letter-spacing: -.04em; }
+.ib-header a span { font: 500 12px var(--font-sans); letter-spacing: normal; color: var(--color-niebla); }
+.ib-heading { padding: clamp(32px,5vw,64px) 0 32px; }
+.ib-heading small,.ib-heading h1 span,.ib-sheet li small { color: var(--color-verde); }
+.ib-heading h1 { font: 650 clamp(36px,6vw,72px)/1.02 var(--font-display); letter-spacing: -.055em; margin: 12px 0; }
+.ib-workbench { display: grid; grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); gap: 24px; }
+.ib-monitor,.ib-library { border: 1px solid var(--color-acero); border-radius: var(--radius-panel); background: var(--color-grafito); }
+.ib-strip,.ib-controls,.ib-library button,.ib-controls button { display: flex; align-items: center; }
+.ib-strip,.ib-controls { justify-content: space-between; padding: 14px 20px; gap: 16px; }
+.ib-strip i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--color-verde); }
+.ib-screen { display: grid; place-items: center; min-height: 280px; padding: 20px; border-block: 1px solid var(--color-acero); background: radial-gradient(var(--color-acero) .8px, transparent 1px) center/16px 16px, var(--color-negro); }
+.ib-page h2:not(.ib-label) { font: 600 clamp(21px,2.3vw,30px)/1.15 var(--font-display); letter-spacing: -.035em; }
+.ib-controls h2,.ib-sheet h2 { margin-top: 4px; }
+.ib-page button { cursor: pointer; transition: background-color 130ms ease-out, transform 100ms ease-out; }
+.ib-page button:active { transform: translateY(1px); }
+.ib-controls button { gap: 8px; background: var(--color-cristal); color: var(--color-negro); padding: 10px 16px; min-height: 44px; font-weight: 650; font-size: 14px; border-radius: var(--radius-control); }
+.ib-controls button:hover { background: var(--color-menta); }
+.ib-library { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ib-label { text-transform: uppercase; margin-bottom: 6px; }
+.ib-library button { gap: 12px; border: 1px solid var(--color-acero-fuerte); border-radius: var(--radius-control); padding: 15px 12px; text-align: left; }
+.ib-library button:hover { background: var(--color-grafito-alto); }
+.ib-library button[aria-pressed=true] { background: var(--color-bosque); border-color: var(--color-verde); }
+.ib-library button > svg { margin-left: auto; flex-shrink: 0; color: var(--color-verde); }
+.ib-library strong { font: 600 19px/1.25 var(--font-display); }
+.ib-glyph { display: grid; place-items: center; width: 38px; height: 38px; flex: none; background: var(--color-negro); color: var(--color-cristal); border-radius: 8px; }
+.ib-library p,.ib-notes p,.ib-sheet p { font-size: 14px; }
+.ib-library p { margin-top: auto; padding-top: 8px; }
+.ib-sheet,.ib-notes { display: grid; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--color-acero); }
+.ib-sheet { grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); align-items: center; }
+.ib-sheet p,.ib-notes p { margin-top: 8px; }
+.ib-sheet ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.ib-sheet li { border-top: 1px solid var(--color-acero-fuerte); position: relative; padding: 12px 8px 0 0; }
+.ib-sheet li::before { content: ''; position: absolute; top: -3px; left: 0; width: 6px; height: 6px; background: var(--color-cristal); border-radius: 50%; }
+.ib-sheet li span { font-size: 14px; }
+.ib-notes { grid-template-columns: 1fr 1fr 1fr; }
+.ib-notes h3 { font-weight: 650; }
+.ib-reduced { display: none; }
+@media (prefers-reduced-motion: reduce) { .ib-reduced { display: block; padding-top: 16px; } .ib-controls button { display: none; } }
+@media (max-width: 740px) { .ib-workbench,.ib-sheet,.ib-notes { grid-template-columns: minmax(0,1fr); gap: 20px; } .ib-screen { min-height: 220px; padding: 8px; } .ib-controls { padding: 14px; } .ib-page { width: calc(100% - 32px); } }

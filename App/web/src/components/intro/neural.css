@@ -1,0 +1,27 @@
+.nn-host { display:grid; place-items:center; width:100%; position:relative; isolation:isolate; background:radial-gradient(ellipse at center,var(--color-grafito),var(--color-negro) 72%); }
+.nn-preview { height:clamp(220px,32vw,360px); }
+.nn-launch { display:none; position:fixed; inset:0; z-index:100; }
+.nn-launch[data-playing] { display:grid; animation:nn-exit 210ms linear 3790ms both; }
+.nn-circuit { width:min(94%,560px,125vh); max-height:100%; height:auto; overflow:visible; }
+.nn-grain { fill:none; stroke-linecap:round; }
+.nn-grain-0 { stroke:var(--color-esmeralda); stroke-width:1.6; }
+.nn-grain-1 { stroke:var(--color-menta); stroke-width:2; opacity:.68; }
+.nn-grain-2 { stroke:var(--color-menta); stroke-width:2.9; opacity:.91; }
+.nn-caption { fill:var(--color-cristal); font:600 9px var(--font-mono); letter-spacing:.17em; }
+.nn-host[data-playing] .nn-wave { animation:nn-light 300ms ease-out var(--delay) both; }
+.nn-pulse { fill:none; stroke:var(--color-menta); stroke-width:1.55; stroke-linecap:round; stroke-dasharray:.27 1.73; opacity:0; }
+.nn-host[data-playing] .nn-pulse { animation:nn-transmit var(--flight) linear var(--delay) both; }
+.nn-receiver { fill:var(--color-verde); opacity:.83; }
+.nn-relay { opacity:0; }
+.nn-host[data-playing] .nn-receiver { animation:nn-receive 280ms ease-out var(--delay) both; }
+.nn-host[data-playing] .nn-relay { animation-name:nn-relay; }
+.nn-signature { font:600 18px var(--font-display); fill:var(--color-blanco); }
+.nn-host[data-playing] .nn-signature { animation:nn-light 220ms ease-out 2290ms both; }
+.nn-skip { display:none; position:absolute; right:10px; bottom:max(4px,env(safe-area-inset-bottom)); min-height:44px; padding:0 12px; font:.72rem var(--font-mono); color:var(--color-niebla); }
+.nn-host[data-playing] .nn-skip { display:block; }
+@keyframes nn-transmit { 0% {stroke-dashoffset:.27;opacity:0} 12%,88% {opacity:1} 100% {stroke-dashoffset:-1;opacity:0} }
+@keyframes nn-receive { 0% {opacity:0} 12%,30% {opacity:1;fill:var(--color-cristal)} 100% {opacity:.83} }
+@keyframes nn-relay { 0%,100% {opacity:0} 15%,45% {opacity:1} }
+@keyframes nn-light { from {opacity:0} to {opacity:1} }
+@keyframes nn-exit { from {opacity:1} to {opacity:0;visibility:hidden} }
+@media(prefers-reduced-motion:reduce){ .nn-launch[data-playing]{display:none} .nn-preview * { animation:none!important; } }

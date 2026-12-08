@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AgenticOS · AgenticAuth y MCP — ecosistema actual",
+    "locale": "es",
+    "output": ".archify/architecture-agenticauth-ecosistema-20261205-074000/agenticauth-ecosistema.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "miembro", "type": "external", "label": "Usuario AgenticOS", "sublabel": "Roger y miembros" },
+    { "id": "asistente", "type": "external", "label": "Asistentes MCP", "sublabel": "Muse · Claude Code · ChatGPT" },
+    { "id": "app", "type": "frontend", "label": "App AgenticOS", "sublabel": "Next.js 16 · Better Auth", "tag": "App/web" },
+    { "id": "google", "type": "security", "label": "Google OIDC", "sublabel": "openid email profile" },
+    { "id": "caddy", "type": "cloud", "label": "Caddy", "sublabel": "TLS · mcp.agenticvibes.cloud" },
+    { "id": "gateway", "type": "security", "label": "AgenticAuth", "sublabel": "OAuth AS + proxy :8099", "tag": "DCR · PKCE S256" },
+    { "id": "gdb", "type": "database", "label": "SQLite", "sublabel": "users · clients · tokens (hash)" },
+    { "id": "bridge", "type": "backend", "label": "Bridge MCP", "sublabel": "orquestadorgrok :8080" },
+    { "id": "hermes", "type": "backend", "label": "Hermes", "sublabel": "perfil orquestadorgrok" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "VPS hermes (Ubuntu)", "wraps": ["caddy", "gateway", "gdb", "bridge", "hermes"] },
+    { "kind": "security-group", "label": "solo loopback · entrada por Caddy", "wraps": ["gateway", "gdb", "bridge"] }
+  ],
+  "connections": [
+    { "id": "miembro-app", "from": "miembro", "to": "app", "label": "usa la app (HTTPS)", "variant": "emphasis" },
+    { "id": "app-google", "from": "app", "to": "google", "label": "login OIDC", "variant": "security" },
+    { "id": "miembro-caddy", "from": "miembro", "to": "caddy", "label": "panel /oauth/admin" },
+    { "id": "asistente-caddy", "from": "asistente", "to": "caddy", "label": "MCP + OAuth (HTTPS)", "variant": "emphasis" },
+    { "id": "caddy-gateway", "from": "caddy", "to": "gateway", "label": "/oauth/* · /static/*" },
+    { "id": "caddy-bridge", "from": "caddy", "to": "bridge", "label": "/mcp · Bearer estático (Grok)", "variant": "dashed" },
+    { "id": "gateway-gdb", "from": "gateway", "to": "gdb", "label": "usuarios y hashes" },
+    { "id": "gateway-bridge", "from": "gateway", "to": "bridge", "label": "proxy /oauth/mcp + Bearer interno", "variant": "emphasis" },
+    { "id": "bridge-hermes", "from": "bridge", "to": "hermes", "label": "cola de tareas", "variant": "dashed" },
+    { "id": "app-gateway-plan", "from": "app", "to": "gateway", "label": "provisión de usuarios (plan G3)", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Hecho el 5-dic (G0 + G1)", "items": ["CSS del branding servido en mcp.agenticvibes.cloud", "Consentimiento branded en español con botón Cancelar (access_denied)", "El DCR acepta callbacks loopback: Claude Code ya se conecta"] },
+    { "dot": "cyan", "title": "Identidad", "items": ["users en SQLite: email + contraseña; plan G2 agrega google_sub y «Continuar con Google»", "PATs pat_… de 30 días; plan G3: agos_pat_… de 90 días emitidos desde la app"] },
+    { "dot": "rose", "title": "Reglas", "items": ["Solo se guardan hashes de tokens", "El Bearer interno se redacta en cada respuesta del proxy", "Las superficies de operadores (Grok) quedan separadas de los usuarios"] }
+  ]
+}

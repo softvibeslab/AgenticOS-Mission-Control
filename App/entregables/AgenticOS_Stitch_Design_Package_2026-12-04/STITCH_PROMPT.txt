@@ -1,0 +1,9 @@
+Design a complete responsive product for “AgenticOS by Softvibes” using this package. Read DESIGN.md, docs/PRODUCT_BRIEF.md, docs/SCREEN_MAP.md, and docs/RADIO_BRIEF.md. Use the included brand references and assets. All user-facing copy must be Spanish for Mexico.
+
+Start with desktop and mobile versions of “Inicio / Tu centro de mando,” including new-member and returning-member states. Prioritize one real next mission, an explained learning level, four relevant use-case cards when context is sufficient, a personal audio summary, private-vault status, actual connection status, and a meaningful activity feed.
+
+Then design the connected journey: consent and optional social analysis; “Cuéntame tu proyecto”; confirmed summary; diagnosis; private knowledge vault; first practical result; next step. Include the context map, learning worlds and evidence-based missions, agent/skill configuration lab, template library, personal podcast, connections, account/privacy controls, and separate authorized facilitator workspace.
+
+Also design Radio AgenticOS as a companion with En el aire, Biblioteca, Emisión del día, Producción, and Formato. Keep its warm radio subtheme scoped to Radio; retain the main app’s black/green identity. Distinguish requested Radio episodes and Spotify listening from the main MVP’s private on-demand learning podcast.
+
+Show useful empty, processing, failure, permission, disconnected, and success states. Label sample data. Preserve local-versus-synchronized storage, provisional-versus-verified progress, and script-versus-audio distinctions. Design full navigation while identifying MVP and later capabilities. Deliver consistent components and mobile adaptations; do not imply that designed integrations are already implemented.

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Catálogo AgenticOS — de la ficha al usuario",
+    "output": "wiki/diagramas/catalogo-dataflow.html",
+    "locale": "es",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    { "label": "Fuente" },
+    { "label": "Build" },
+    { "label": "Contrato" },
+    { "label": "Superficies" },
+    { "label": "Usuario" }
+  ],
+  "nodes": [
+    { "id": "fichas", "type": "database", "label": "Fichas .md", "sublabel": "41 ítems + frontmatter", "stage": 0, "row": 0, "tag": "SPEC-09" },
+    { "id": "brandbook", "type": "database", "label": "Brandbook v1", "sublabel": "prompt base 3D", "stage": 0, "row": 2 },
+    { "id": "build", "type": "backend", "label": "build_catalogo.py", "sublabel": "valida y compila", "stage": 1, "row": 0 },
+    { "id": "genportadas", "type": "backend", "label": "Gen. de portadas", "sublabel": "imagen por ficha + iconos", "stage": 1, "row": 2 },
+    { "id": "json", "type": "database", "label": "catalogo.json", "sublabel": "contrato de datos", "stage": 2, "row": 0, "tag": "versionado" },
+    { "id": "assets", "type": "database", "label": "assets/portadas", "sublabel": "webp por ficha", "stage": 2, "row": 2 },
+    { "id": "dashboard", "type": "frontend", "label": "Torre de control", "sublabel": "/templates CRUD", "stage": 3, "row": 0 },
+    { "id": "appmk", "type": "frontend", "label": "App · Marketplace", "sublabel": "4 tarjetas MVP-07", "stage": 3, "row": 1 },
+    { "id": "hermes", "type": "backend", "label": "Hermes", "sublabel": "mis_casos_de_uso", "stage": 3, "row": 2 },
+    { "id": "musesk", "type": "backend", "label": "Skills de Muse", "sublabel": "prompts empaquetados", "stage": 3, "row": 3 },
+    { "id": "usuario", "type": "external", "label": "Usuario", "sublabel": "nivel 1 → 4", "stage": 4, "row": 1 }
+  ],
+  "flows": [
+    { "id": "fichas-build", "from": "fichas", "to": "build", "label": "lee fichas", "variant": "emphasis" },
+    { "id": "fichas-gen", "from": "fichas", "to": "genportadas", "label": "contexto + apps", "variant": "dashed" },
+    { "id": "brand-gen", "from": "brandbook", "to": "genportadas", "label": "estilo marca", "variant": "dashed" },
+    { "id": "build-json", "from": "build", "to": "json", "label": "compila", "variant": "emphasis" },
+    { "id": "gen-assets", "from": "genportadas", "to": "assets", "label": "portadas webp", "variant": "dashed" },
+    { "id": "json-dashboard", "from": "json", "to": "dashboard", "label": "GET /api/fichas" },
+    { "id": "dashboard-json", "from": "dashboard", "to": "json", "label": "ediciones CRUD" },
+    { "id": "assets-dashboard", "from": "assets", "to": "dashboard", "label": "imágenes", "variant": "dashed" },
+    { "id": "json-appmk", "from": "json", "to": "appmk", "label": "catálogo", "variant": "emphasis" },
+    { "id": "json-hermes", "from": "json", "to": "hermes", "label": "fichas + gaps" },
+    { "id": "json-musesk", "from": "json", "to": "musesk", "label": "prompts" },
+    { "id": "appmk-usuario", "from": "appmk", "to": "usuario", "label": "4 tarjetas", "variant": "emphasis" },
+    { "id": "hermes-usuario", "from": "hermes", "to": "usuario", "label": "guía verificada" },
+    { "id": "musesk-usuario", "from": "musesk", "to": "usuario", "label": "skills listas", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Un solo contrato",
+      "items": [
+        "Las fichas markdown son la fuente de verdad; catalogo.json es el contrato",
+        "Dashboard, App, Hermes y Muse consumen el mismo JSON versionado",
+        "El ranking de las 4 tarjetas sale de las reglas de detección de los gaps"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Portadas con marca",
+      "items": [
+        "Cada ficha genera su portada 3D con el prompt base del brandbook",
+        "La imagen refleja el contexto de la ficha y muestra los iconos de sus apps",
+        "Fichas sin integraciones usan el objeto 3D de su mundo"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Regla SPEC-09",
+      "items": [
+        "Toda ficha con apps declara alternativa sin conexión",
+        "El build y la API del dashboard validan la regla antes de publicar",
+        "Verificación Hermes: declarado, con artefacto o verificado"
+      ]
+    }
+  ]
+}

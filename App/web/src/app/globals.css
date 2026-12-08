@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/*
+ * AgenticOS by Softvibes — Brand Book v1.0 (nov 2026).
+ * Exact brand palette only. Do not add Material tonal variants.
+ * Rule 70·20·10: dark surfaces / Blanco Señal text / max 10% Verde Agente.
+ */
+@theme {
+  /* Brand palette */
+  --color-negro: #070b0b;        /* Negro Sistema · Black 6 C */
+  --color-grafito: #111817;      /* Grafito · 419 C */
+  --color-grafito-alto: #17211e; /* elevated surface */
+  --color-acero: #25302e;        /* Acero · 426 C — lines */
+  --color-acero-fuerte: #667d74; /* strong outline for controls */
+  --color-niebla: #8e9c98;       /* Niebla · 443 C — secondary text */
+  --color-blanco: #f5f7f4;       /* Blanco Señal · 11-0601 TCX */
+  --color-verde: #2ef59b;        /* Verde Agente · 7479 C (aprox.) */
+  --color-menta: #82e596;        /* Menta Señal — hover */
+  --color-cristal: #c3f7e6;      /* Cristal · 351 C */
+  --color-esmeralda: #0b7a4b;    /* Esmeralda · 3415 C — green on light */
+  --color-bosque: #0e3b2a;       /* Bosque · 3435 C — chips, selected */
+  /* Functional only, always with icon + text */
+  --color-aviso: #f5c76b;
+  --color-error: #ff8b8b;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 24px;
+  --radius-panel: 16px;
+  --radius-control: 12px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-verde);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Subtle brand grid for hero/atmosphere areas only (never behind body text) */
+@utility brand-grid {
+  background-image:
+    linear-gradient(var(--color-acero) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-acero) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Long-form legal documents (Aviso de privacidad, Términos). */
+.legal-prose { display: flex; flex-direction: column; gap: 2.25rem; color: var(--color-niebla); line-height: 1.7; }
+.legal-prose h2 { font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; color: var(--color-blanco); margin-bottom: .75rem; letter-spacing: -0.01em; }
+.legal-prose h3 { font-weight: 600; color: var(--color-blanco); margin: 1.25rem 0 .5rem; }
+.legal-prose p + p, .legal-prose p + ul, .legal-prose ul + p, .legal-prose p + ol, .legal-prose ol + p { margin-top: .75rem; }
+.legal-prose ul { list-style: disc; padding-left: 1.25rem; display: flex; flex-direction: column; gap: .375rem; }
+.legal-prose ol { list-style: decimal; padding-left: 1.25rem; display: flex; flex-direction: column; gap: .375rem; }
+.legal-prose li::marker { color: var(--color-acero-fuerte); }
+.legal-prose strong { color: var(--color-blanco); font-weight: 600; }
+.legal-prose a { color: var(--color-blanco); text-decoration: underline; text-underline-offset: 2px; }
+.legal-prose table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: .75rem; }
+.legal-prose th, .legal-prose td { border: 1px solid var(--color-acero); padding: .6rem .75rem; text-align: left; vertical-align: top; }
+.legal-prose th { color: var(--color-blanco); background: var(--color-grafito); font-weight: 600; }
+
+/* Branded install surface: quiet, in-flow, no glow on the logo. */
+.install-banner {
+  background: linear-gradient(110deg, var(--color-grafito), var(--color-grafito-alto));
+}
+.install-cta {
+  display: inline-flex;
+  min-height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px;
+  border: 1px solid var(--color-menta);
+  border-radius: 999px;
+  background: var(--color-verde);
+  color: var(--color-negro);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--color-esmeralda), inset 0 1px 0 var(--color-cristal);
+  transition: transform 140ms ease;
+}
+@media (hover: hover) {
+  .install-cta:hover:not(:disabled) { background: var(--color-menta); transform: translateY(-1px); }
+}
+.install-cta:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--color-esmeralda), inset 0 1px 0 var(--color-cristal);
+}
+.install-cta:disabled { cursor: wait; opacity: .65; }
+@media (prefers-reduced-motion: reduce) {
+  .install-cta:hover:not(:disabled), .install-cta:active:not(:disabled) { transform: none; }
+}

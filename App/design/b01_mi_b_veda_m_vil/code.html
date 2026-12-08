@@ -1,0 +1,405 @@
+<!DOCTYPE html><html class="dark" lang="es-MX"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mi bóveda — AgenticOS by Softvibes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#2ef59b",
+            "on-tertiary-container": "#006d31",
+            "primary": "#d1ffde",
+            "secondary-fixed": "#baeddc",
+            "surface-container": "#1c2020",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#e0e3e2",
+            "tertiary-fixed": "#94f8a7",
+            "on-tertiary": "#003916",
+            "on-secondary-container": "#90c3b3",
+            "surface-container-high": "#262b2b",
+            "surface-tint": "#00e38c",
+            "surface-container-low": "#181c1c",
+            "surface-container-highest": "#313635",
+            "tertiary-fixed-dim": "#78db8d",
+            "surface": "#101414",
+            "on-secondary-fixed-variant": "#1d4f43",
+            "on-primary-fixed-variant": "#00522f",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#005323",
+            "on-surface-variant": "#bacbbc",
+            "error-container": "#93000a",
+            "on-secondary-fixed": "#002019",
+            "on-primary-container": "#006c40",
+            "surface-container-lowest": "#0b0f0f",
+            "primary-fixed": "#55ffa8",
+            "on-primary-fixed": "#002110",
+            "secondary-fixed-dim": "#9ed1c1",
+            "error": "#ffb4ab",
+            "outline": "#849588",
+            "surface-dim": "#101414",
+            "secondary": "#9ed1c1",
+            "surface-bright": "#363a3a",
+            "inverse-primary": "#006d40",
+            "on-tertiary-fixed": "#00210a",
+            "tertiary-container": "#8aed9d",
+            "background": "#101414",
+            "outline-variant": "#3b4a3f",
+            "inverse-surface": "#e0e3e2",
+            "primary-fixed-dim": "#00e38c",
+            "on-background": "#e0e3e2",
+            "on-primary": "#00391f",
+            "tertiary": "#d4ffd6",
+            "on-secondary": "#00382d",
+            "secondary-container": "#205145",
+            "inverse-on-surface": "#2d3131",
+            "surface-variant": "#313635"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "32px",
+            "gutter": "24px",
+            "space-xl": "32px",
+            "space-md": "16px",
+            "space-xs": "4px",
+            "space-sm": "8px",
+            "space-xxl": "48px",
+            "space-lg": "24px"
+          },
+          "fontFamily": {
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-mobile": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "caption": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "label-lg": [
+              "16px",
+              {
+                "lineHeight": "1.25",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-mobile": [
+              "28px",
+              {
+                "lineHeight": "1.15",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "800"
+              }
+            ],
+            "label-md": [
+              "14px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "1.3",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "1.2",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "1.12",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "800"
+              }
+            ],
+            "display": [
+              "48px",
+              {
+                "lineHeight": "1.05",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "800"
+              }
+            ],
+            "caption": [
+              "12px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "1.6",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "1.55",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface">
+<div class="flex justify-between items-center w-full px-4 py-3 min-h-[44px] max-w-md mx-auto">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container dark:text-primary-container" data-icon="hub">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface leading-none">AgenticOS</span>
+<span class="text-caption font-caption text-on-surface-variant tracking-wider">BY SOFTVIBES</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-primary-container text-caption font-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          Sincronizado
+        </span>
+<div class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-surface-container-high flex items-center justify-center">
+<img alt="Avatar de usuario" class="w-full h-full object-cover" data-alt="Minimalist dark-mode portrait avatar of a modern tech founder in a dimly lit workspace, subtle emerald rim lighting matching a dark #101414 background, calm and professional expression, high-contrast editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnJB2RRGvB6pb7BQNjrLmdMCBqk7DiRIHarFPDZ4arHU56ANrxczBn4zq4TMJ4JHyrqusBMp-fKufW4uhuL-Yzw0-RrdkH02iL3exl_S3dTGmtY-X8Kltkc6rWawoIg1ekarGViPf7vAq2Be_rgDSX4drc5QYMtx7Eu_zEMqXOZP-NZ1dGd69lCogSFcamNczPgTyoMrYiAvv0mw-PUfDwAoIEbz7x8RP0_qt7Agw">
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-md mx-auto px-4 pt-2 space-y-6">
+<!-- 1. Encabezado -->
+<section class="space-y-4">
+<div class="space-y-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-secondary text-caption font-caption border border-outline-variant">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="database">database</span>
+          Datos de ejemplo
+        </span>
+<h1 class="text-headline-mobile font-headline-mobile text-on-surface">Mi bóveda</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          Tu contexto privado para que la IA trabaje como tú
+        </p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-fixed hover:bg-primary-fixed active:scale-95 transition-all duration-200 rounded-xl px-4 py-3.5 min-h-[44px] text-label-lg font-label-lg" type="button">
+<span class="material-symbols-outlined text-on-primary-fixed" data-icon="add">add</span>
+        Añadir conocimiento
+      </button>
+</section>
+<!-- 2. Resumen de salud de la bóveda -->
+<section>
+<div class="bg-surface-container rounded-2xl p-4 border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Salud de la bóveda</p>
+<p class="text-caption font-caption text-on-surface-variant">12 fuentes · 8 pilares</p>
+</div>
+</div>
+<span class="text-label-md font-label-md text-primary-container">92%</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-error-container/40 border border-error/30">
+<span class="material-symbols-outlined text-error text-base" data-icon="schedule">schedule</span>
+<span class="text-caption font-caption text-error">1 fuente pendiente de procesar</span>
+</div>
+</div>
+</section>
+<!-- 3. Sección '8 pilares de contexto' -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">8 pilares de contexto</h2>
+<span class="text-caption font-caption text-on-surface-variant">4 de 8 activos</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Pilar 1 -->
+<div class="bg-surface-container rounded-2xl p-4 border border-outline-variant flex flex-col justify-between gap-3 hover:bg-surface-container-high transition-colors">
+<div class="flex items-start justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-lg" data-icon="storefront">storefront</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary-container mt-1"></span>
+</div>
+<div class="space-y-1">
+<h3 class="text-label-md font-label-md text-on-surface">Negocio y oferta</h3>
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container text-primary-container text-caption font-caption">Completo</span>
+</div>
+</div>
+<!-- Pilar 2 -->
+<div class="bg-surface-container rounded-2xl p-4 border border-outline-variant flex flex-col justify-between gap-3 hover:bg-surface-container-high transition-colors">
+<div class="flex items-start justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-lg" data-icon="groups">groups</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary-container mt-1"></span>
+</div>
+<div class="space-y-1">
+<h3 class="text-label-md font-label-md text-on-surface">Clientes ideales</h3>
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container text-primary-container text-caption font-caption">Completo</span>
+</div>
+</div>
+<!-- Pilar 3 -->
+<div class="bg-surface-container rounded-2xl p-4 border border-outline-variant flex flex-col justify-between gap-3 hover:bg-surface-container-high transition-colors">
+<div class="flex items-start justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-lg" data-icon="record_voice_over">record_voice_over</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-error mt-1"></span>
+</div>
+<div class="space-y-1">
+<h3 class="text-label-md font-label-md text-on-surface">Tono de marca</h3>
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container/50 text-error text-caption font-caption">Falta 1 dato</span>
+</div>
+</div>
+<!-- Pilar 4 -->
+<div class="bg-surface-container rounded-2xl p-4 border border-outline-variant flex flex-col justify-between gap-3 hover:bg-surface-container-high transition-colors">
+<div class="flex items-start justify-between">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-lg" data-icon="trending_up">trending_up</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary-container mt-1"></span>
+</div>
+<div class="space-y-1">
+<h3 class="text-label-md font-label-md text-on-surface">Procesos y ventas</h3>
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container text-primary-container text-caption font-caption">Completo</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Sección 'Fuentes recientes' -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Fuentes recientes</h2>
+<button class="text-label-md font-label-md text-primary-container hover:text-primary-fixed transition-colors" type="button">
+          Ver todas
+        </button>
+</div>
+<div class="space-y-2.5">
+<!-- Documento 1 -->
+<div class="bg-surface-container rounded-2xl p-3.5 border border-outline-variant flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+</div>
+<div class="min-w-0">
+<p class="text-label-md font-label-md text-on-surface truncate">BrandBook 2026.pdf</p>
+<p class="text-caption font-caption text-on-surface-variant">Hoy, 09:42</p>
+</div>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-full bg-secondary-container text-primary-container text-caption font-caption">
+            Procesado
+          </span>
+</div>
+<!-- Documento 2 -->
+<div class="bg-surface-container rounded-2xl p-3.5 border border-outline-variant flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+</div>
+<div class="min-w-0">
+<p class="text-label-md font-label-md text-on-surface truncate">Informe Ejecutivo.docx</p>
+<p class="text-caption font-caption text-on-surface-variant">Ayer</p>
+</div>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-full bg-secondary-container text-primary-container text-caption font-caption">
+            Procesado
+          </span>
+</div>
+<!-- Documento 3 -->
+<div class="bg-surface-container rounded-2xl p-3.5 border border-outline-variant flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="article">article</span>
+</div>
+<div class="min-w-0">
+<p class="text-label-md font-label-md text-on-surface truncate">Notas de reunión clientes.txt</p>
+<p class="text-caption font-caption text-on-surface-variant">Hace 2 días</p>
+</div>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-full bg-error-container/50 text-error text-caption font-caption">
+            Pendiente
+          </span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container"><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200 px-2" href="#"><span class="material-symbols-outlined text-[22px]" data-icon="home">home</span><span class="text-caption font-caption mt-0.5">Inicio</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200 px-2" href="#"><span class="material-symbols-outlined text-[22px]" data-icon="route">route</span><span class="text-caption font-caption mt-0.5">Mi ruta</span></a><a aria-current="page" class="flex flex-col items-center justify-center bg-secondary-container text-primary-container dark:text-primary-container rounded-xl py-1.5 min-h-[44px] min-w-[44px] active:scale-95 transition-all duration-200 px-2" href="#"><span class="material-symbols-outlined text-[22px]" data-icon="folder_special" style="font-variation-settings: 'FILL' 1;">folder_special</span><span class="text-caption font-caption mt-0.5">Mi bóveda</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200 px-2" href="#"><span class="material-symbols-outlined text-[22px]" data-icon="storefront">storefront</span><span class="text-caption font-caption mt-0.5">Marketplace</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1.5 min-h-[44px] min-w-[44px] hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#"><span class="material-symbols-outlined text-[22px]" data-icon="person">person</span><span class="text-caption font-caption mt-0.5">Perfil</span></a></nav>
+
+
+</body></html>

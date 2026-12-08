@@ -1,0 +1,7 @@
+{
+  "regina": {"nombre":"Regina","id":"9Godp7dNohUvXk6qp0gS","acento":"mexicano","perfil":"Cercana y ágil; bienvenida, dudas y acompañamiento.","enfoques":["comunidad","practica"],"franjas":["mañana","tarde"],"ppm_muestra":210},
+  "lucia": {"nombre":"Lucía","id":"akOBlaKhFd59YlK6xz9u","acento":"mexicano","perfil":"Conversacional y expresiva; preguntas y descubrimiento.","enfoques":["creatividad","comunidad"],"franjas":["mañana","tarde"],"ppm_muestra":219},
+  "chris": {"nombre":"Chris","id":"ayN2ap4mwqC0aY14NsUt","acento":"mexicano","perfil":"Conversacional y directo; tecnología y ejemplos concretos.","enfoques":["tecnologia","creatividad"],"franjas":["mañana","tarde"],"ppm_muestra":180},
+  "jorge": {"nombre":"Jorge","id":"Rt1JHkPO27QCUX6Nd5bV","acento":"mexicano neutro","perfil":"Grave y pausado; explicación y aprendizaje guiado.","enfoques":["tecnologia","practica"],"franjas":["tarde","noche"],"ppm_muestra":169},
+  "antonio": {"nombre":"Antonio","id":"htFfPSZGJwjBv1CL0aMD","acento":"latinoamericano","perfil":"Suave y pausado; reflexión y escucha.","enfoques":["reflexion","comunidad"],"franjas":["noche"],"ppm_muestra":164}
+}

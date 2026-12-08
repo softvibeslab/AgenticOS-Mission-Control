@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+    <path d="M56 0H0V56" fill="none" stroke="#25302E" stroke-width="1" opacity="0.55"/>
+  </pattern>
+  <radialGradient id="floor" cx="50%" cy="100%" r="75%">
+    <stop offset="0%" stop-color="#2EF59B" stop-opacity="0.22"/>
+    <stop offset="45%" stop-color="#2EF59B" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#2EF59B" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#18201E"/>
+    <stop offset="100%" stop-color="#0C1210"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="6" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softglow" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="12" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1280" height="720" fill="#070B0B"/>
+<rect width="1280" height="720" fill="url(#grid)"/>
+<rect width="1280" height="720" fill="url(#floor)"/>
+<rect x="330" y="290" width="190" height="130" rx="20" fill="url(#plate)" stroke="rgba(195,247,230,0.35)" stroke-width="1.5"/><circle cx="425" cy="355" r="34" fill="none" stroke="#8E9C98" stroke-width="7" opacity="0.8"/><circle cx="425" cy="355" r="10" fill="#8E9C98" opacity="0.8"/><path d="M520 355 H 590" fill="none" stroke="#2EF59B" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/><circle cx="592" cy="355" r="6" fill="#2EF59B" filter="url(#softglow)"/><rect x="600" y="290" width="190" height="130" rx="20" fill="url(#plate)" stroke="rgba(195,247,230,0.35)" stroke-width="1.5"/><rect x="600" y="290" width="190" height="130" rx="20" fill="none" stroke="#2EF59B" stroke-width="1.5" opacity="0.55" filter="url(#glow)"/><rect x="648" y="326" width="94" height="14" rx="7" fill="#2EF59B" opacity="0.85"/><rect x="648" y="352" width="60" height="14" rx="7" fill="#8E9C98" opacity="0.7"/><rect x="648" y="378" width="76" height="14" rx="7" fill="#8E9C98" opacity="0.5"/><path d="M790 355 H 860" fill="none" stroke="#2EF59B" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/><circle cx="862" cy="355" r="6" fill="#2EF59B" filter="url(#softglow)"/><rect x="870" y="290" width="190" height="130" rx="20" fill="url(#plate)" stroke="rgba(195,247,230,0.35)" stroke-width="1.5"/><circle cx="965" cy="355" r="38" fill="none" stroke="#2EF59B" stroke-width="6" filter="url(#glow)"/><path d="M949.04 355 l11.4 11.4 l20.900000000000002 -22.8" fill="none" stroke="#2EF59B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/></svg>

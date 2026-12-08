@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/architecture-agenticauth-ecosistema-20261205-074000/candidate.json",
+    "sha256": "375f87236a533c2e2f3ffadfb4f86557e01dd9c2c5dad1f9e9c2c0d520000830",
+    "bytes": 3525
+  },
+  "artifact": {
+    "path": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/architecture-agenticauth-ecosistema-20261205-074000/agenticauth-ecosistema.html",
+    "sha256": "d335eb1f2d57013206accf39871ea41487bae3c58c98de38b7fecef5eae9e682",
+    "bytes": 953094
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/architecture-agenticauth-ecosistema-20261205-074000/agenticauth-ecosistema.finalize.json",
+    "summaryReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/architecture-agenticauth-ecosistema-20261205-074000/agenticauth-ecosistema.finalize-summary.json",
+    "browserCheckReceipt": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/architecture-agenticauth-ecosistema-20261205-074000/agenticauth-ecosistema.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-05T13:29:45.160Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5517,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

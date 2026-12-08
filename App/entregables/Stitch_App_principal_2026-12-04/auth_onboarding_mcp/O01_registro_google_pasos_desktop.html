@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgenticOS — Regístrate con tu correo de Google</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#2EF59B",
+            "on-secondary-fixed-variant": "#0E3B2A",
+            "surface-bright": "#25302E",
+            "primary-fixed": "#82E596",
+            "surface-tint": "#2EF59B",
+            "on-primary-fixed": "#070B0B",
+            "inverse-primary": "#0B7A4B",
+            "on-primary": "#070B0B",
+            "on-tertiary": "#070B0B",
+            "surface": "#070B0B",
+            "on-background": "#F5F7F4",
+            "tertiary": "#82E596",
+            "secondary-container": "#0E3B2A",
+            "tertiary-container": "#0E3B2A",
+            "primary": "#2EF59B",
+            "outline": "#25302E",
+            "on-primary-fixed-variant": "#0E3B2A",
+            "on-secondary": "#070B0B",
+            "on-tertiary-fixed": "#070B0B",
+            "error-container": "#3A1414",
+            "inverse-surface": "#F5F7F4",
+            "on-secondary-fixed": "#070B0B",
+            "on-secondary-container": "#C3F7E6",
+            "surface-container-high": "#17211E",
+            "background": "#070B0B",
+            "secondary-fixed-dim": "#C3F7E6",
+            "primary-fixed-dim": "#2EF59B",
+            "inverse-on-surface": "#070B0B",
+            "surface-dim": "#070B0B",
+            "secondary": "#C3F7E6",
+            "on-primary-container": "#070B0B",
+            "tertiary-fixed": "#82E596",
+            "on-error-container": "#FF8B8B",
+            "outline-variant": "#25302E",
+            "on-tertiary-container": "#82E596",
+            "surface-container": "#111817",
+            "surface-container-low": "#111817",
+            "on-surface-variant": "#8E9C98",
+            "surface-container-lowest": "#070B0B",
+            "on-error": "#070B0B",
+            "on-surface": "#F5F7F4",
+            "tertiary-fixed-dim": "#82E596",
+            "surface-variant": "#25302E",
+            "error": "#FF8B8B",
+            "surface-container-highest": "#25302E",
+            "secondary-fixed": "#C3F7E6",
+            "on-tertiary-fixed-variant": "#0E3B2A"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "32px",
+            "space-md": "16px",
+            "margin": "32px",
+            "space-xxl": "48px",
+            "space-xs": "4px",
+            "space-sm": "8px",
+            "gutter": "24px",
+            "space-lg": "24px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Inter Tight", "Inter"],
+            "headline-lg": ["Inter Tight", "Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-mobile": ["Inter Tight", "Inter"],
+            "display": ["Inter Tight", "Inter"],
+            "caption": ["Inter"],
+            "headline-sm": ["Inter Tight", "Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "1.25", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "1.12", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-mobile": ["28px", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display": ["48px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "caption": ["12px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- Top Bar (No Sidebar) -->
+<header class="w-full bg-surface-container-lowest/90 backdrop-blur-md sticky top-0 z-30">
+<div class="max-w-7xl mx-auto px-8 h-[72px] flex items-center justify-between gap-6">
+<!-- Left: AgenticOS by Softvibes Logo -->
+<a class="flex items-center gap-3 group focus:outline-none" href="#">
+<svg aria-hidden="true" height="36" viewbox="0 0 120 120" width="36">
+<rect fill="#111817" height="114" rx="32" stroke="#2EF59B" stroke-opacity=".4" stroke-width="3" width="114" x="3" y="3"></rect>
+<circle cx="47" cy="60" fill="none" r="21" stroke="#2EF59B" stroke-width="9"></circle>
+<path d="M68 60H84" stroke="#2EF59B" stroke-linecap="round" stroke-width="5"></path>
+<circle cx="91" cy="60" fill="#C3F7E6" r="9"></circle>
+</svg>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm tracking-[-0.035em] leading-none">
+<span class="text-on-surface">Agentic</span><span class="text-primary-container">OS</span>
+</span>
+<span class="font-caption text-[10px] font-semibold uppercase tracking-[0.32em] text-on-surface-variant mt-1 leading-none">
+            BY SOFTVIBES
+          </span>
+</div>
+</a>
+<!-- Right: Progress Stepper + Datos de ejemplo chip -->
+<div class="flex items-center gap-6">
+<nav aria-label="Progreso de registro" class="hidden lg:flex items-center gap-2 font-label-md text-label-md">
+<span class="text-primary-container font-semibold">1 Cuenta</span>
+<span class="text-outline-variant">·</span>
+<span class="text-on-surface-variant">2 Permisos</span>
+<span class="text-outline-variant">·</span>
+<span class="text-on-surface-variant">3 Perfil</span>
+<span class="text-outline-variant">·</span>
+<span class="text-on-surface-variant">4 Conecta tu Muse</span>
+<span class="text-outline-variant">·</span>
+<span class="text-on-surface-variant">5 Primera prueba</span>
+</nav>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary-fixed font-caption text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          Datos de ejemplo
+        </span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-5xl mx-auto px-8 py-12 flex flex-col justify-center">
+<!-- Hero Header -->
+<div class="text-center max-w-2xl mx-auto mb-10">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-3">
+        Crea tu cuenta con Google en 3 pasos
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+        Tarda menos de un minuto. No guardamos tu contraseña de Google.
+      </p>
+</div>
+<!-- Three Horizontal Step Cards -->
+<section aria-label="Pasos para registrarse con Google" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+<!-- Step 1 Card -->
+<article class="bg-surface-container border border-outline-variant rounded-[24px] p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-5">
+<span class="w-8 h-8 rounded-full border-2 border-primary-container text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">
+              1
+            </span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+              Elige tu cuenta
+            </h2>
+</div>
+<!-- UI Mock: Google Account Chooser -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3 space-y-2">
+<!-- Selected Account -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-secondary-container/40 border border-primary-container/40">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-secondary-fixed font-caption text-caption flex items-center justify-center shrink-0">
+                AL
+              </div>
+<div class="min-w-0 flex-1">
+<p class="font-body-sm text-body-sm text-on-surface truncate">ana.lopez@gmail.com</p>
+</div>
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="check_circle">check_circle</span>
+</div>
+<!-- Use another account -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-surface-container-high transition-colors">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="person_add">person_add</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Usar otra cuenta</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Step 2 Card -->
+<article class="bg-surface-container border border-outline-variant rounded-[24px] p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-5">
+<span class="w-8 h-8 rounded-full border-2 border-primary-container text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">
+              2
+            </span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+              Revisa qué compartes
+            </h2>
+</div>
+<!-- UI Mock: Permission List -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3.5 space-y-3 mb-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="badge">badge</span>
+<span class="font-body-sm text-body-sm text-on-surface">Nombre y foto de perfil</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="verified_user">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface">Correo electrónico (verificado)</span>
+</div>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">
+          No pedimos acceso a tu Gmail, Drive ni Calendario.
+        </p>
+</article>
+<!-- Step 3 Card -->
+<article class="bg-surface-container border border-outline-variant rounded-[24px] p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-5">
+<span class="w-8 h-8 rounded-full border-2 border-primary-container text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">
+              3
+            </span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+              Vuelve a AgenticOS
+            </h2>
+</div>
+<!-- UI Mock: Success State -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[22px]" data-icon="check">check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Cuenta creada</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ana.lopez@gmail.com</p>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- Info Card (Subtle Frosted Glass Plate) -->
+<section class="bg-surface-container/80 backdrop-blur-md border border-outline-variant rounded-[24px] p-6 mb-8 flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/60 text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]" data-icon="shield_lock">shield_lock</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface mb-1">¿Qué pasa después?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Creamos tu espacio privado y tu identificador. Tu bóveda solo la ves tú.
+        </p>
+</div>
+</section>
+<!-- Actions Row -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+<button class="w-full sm:w-auto min-w-[260px] h-12 px-6 rounded-xl bg-inverse-surface text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-3 hover:opacity-95 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<!-- Multicolor Google "G" SVG Logo -->
+<svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20">
+<path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" fill="#4285F4"></path>
+<path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" fill="#34A853"></path>
+<path d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" fill="#FBBC05"></path>
+<path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" fill="#EA4335"></path>
+</svg>
+<span>Continuar con Google</span>
+</button>
+<button class="w-full sm:w-auto min-w-[140px] h-12 px-6 rounded-xl bg-surface-container border border-outline-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-outline" type="button">
+        Volver
+      </button>
+</div>
+<!-- FAQ Accordion (Collapsed by default) -->
+<section aria-label="Preguntas frecuentes" class="bg-surface-container border border-outline-variant rounded-[24px] divide-y divide-outline-variant overflow-hidden">
+<!-- FAQ Item 1 -->
+<div class="faq-item">
+<button aria-expanded="false" class="faq-trigger w-full px-6 py-4 flex items-center justify-between text-left hover:bg-surface-container-high/50 transition-colors focus:outline-none" type="button">
+<span class="font-label-md text-label-md text-on-surface">¿Puedo usar un correo que no es Gmail?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Sí. Puedes iniciar sesión con cualquier correo corporativo o personal que esté vinculado a una cuenta de Google Workspace o Google.
+          </p>
+</div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="faq-item">
+<button aria-expanded="false" class="faq-trigger w-full px-6 py-4 flex items-center justify-between text-left hover:bg-surface-container-high/50 transition-colors focus:outline-none" type="button">
+<span class="font-label-md text-label-md text-on-surface">¿Puedo borrar mi cuenta?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Sí, en cualquier momento desde la sección "Mi cuenta" puedes eliminar tu espacio privado y todos tus datos de forma permanente.
+          </p>
+</div>
+</div>
+</section>
+</main>
+<script>
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector('.material-symbols-outlined');
+
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        content.classList.toggle('hidden');
+        icon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+  </script>
+</body></html>

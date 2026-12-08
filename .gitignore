@@ -37,3 +37,6 @@ marketing/04_metodo_contenido/04_research_viral/_raw/
 agenticos-club/PRIVADO/
 **/PRIVADO/
 branding-hub/hub/config.php
+
+# Configuración local de agentes MCP (contiene tokens)
+.agents/

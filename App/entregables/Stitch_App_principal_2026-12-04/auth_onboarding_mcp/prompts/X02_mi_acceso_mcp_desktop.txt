@@ -1,0 +1,9 @@
+Screen X02 "Conexiones · Mi acceso MCP" — DESKTOP 1440, full app shell: left sidebar 240px with logo and nav (Inicio, Mi bóveda, Mi ruta, Mis agentes, Casos de uso, Mi podcast, Radio, Conexiones ACTIVE with #0E3B2A bg). Header "Conexiones" + tabs "Muse y MCP" (active) | "Herramientas" | "Redes".
+Top summary card: "Tu servidor MCP" with monospace URL "https://mcp.agenticvibes.cloud/oauth/mcp" + copy; status pill "Conectado" (green dot) "Última llamada real: hoy 09:41 (mi_contexto)"; buttons "Comprobar conexión", "Enviar a Muse".
+Section "Clientes y tokens" with primary button "Nuevo token" and secondary "Conectar otro asistente". Data table columns: Nombre | Tipo | Creado | Último uso | Vence | Alcance | Estado | Acciones. Rows:
+- "Muse (WhatsApp)" | OAuth (registro automático) | 2 dic 2026 | hoy 09:41 | — (renovable) | mcp:use | Activo (green) | kebab menu.
+- "Muse escritorio" | Token personal agos_pat_…3f9a | 4 dic 2026 | Sin uso | 4 mar 2027 | mcp:use | Autorizado, sin primera llamada (amber) | actions.
+- "Laptop vieja" | Token personal …a71c | 3 oct 2026 | 10 nov 2026 | — | mcp:use | Revocado (gray strikethrough) | actions.
+Row action menu open on second row showing: "Renombrar", "Rotar token", "Ver actividad", "Revocar" (in #FF8B8B).
+Right side drawer (open) "Nuevo token personal": fields "Nombre del token" (input), "Vencimiento" select (30 días / 90 días / 1 año), "Alcance" read-only chip "mcp:use — solo tu cuenta", note "Lo verás completo una sola vez." buttons "Crear token" (primary) "Cancelar".
+Footer note: "Revocar corta el acceso en la siguiente llamada de tu asistente."

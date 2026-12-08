@@ -1,0 +1,22 @@
+{
+  "gmail": "Gmail",
+  "googlecalendar": "Google Calendar",
+  "googlesheets": "Google Sheets",
+  "googledocs": "Google Docs",
+  "googledrive": "Google Drive",
+  "googletasks": "Google Tasks",
+  "googlemaps": "Google Maps",
+  "github": "GitHub",
+  "notion": "Notion",
+  "youtube": "YouTube",
+  "figma": "Figma",
+  "whatsapp": "WhatsApp",
+  "canva": "Canva",
+  "ngrok": "Ngrok",
+  "firecrawl": "Firecrawl",
+  "tavily": "Tavily",
+  "serpapi": "SerpApi",
+  "browserbase": "Browserbase",
+  "2chat": "2Chat",
+  "postiz": "Postiz"
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iniciar sesión — AgenticOS by Softvibes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#C3F7E6",
+            "inverse-on-surface": "#070B0B",
+            "surface-container-high": "#17211E",
+            "secondary-fixed": "#C3F7E6",
+            "surface": "#070B0B",
+            "on-secondary": "#070B0B",
+            "primary-fixed": "#82E596",
+            "surface-dim": "#070B0B",
+            "surface-bright": "#25302E",
+            "primary-container": "#2EF59B",
+            "on-primary-fixed": "#070B0B",
+            "error": "#FF8B8B",
+            "surface-container-low": "#111817",
+            "surface-container-lowest": "#070B0B",
+            "secondary-container": "#0E3B2A",
+            "primary-fixed-dim": "#2EF59B",
+            "on-background": "#F5F7F4",
+            "surface-container": "#111817",
+            "on-error-container": "#FF8B8B",
+            "inverse-primary": "#0B7A4B",
+            "on-surface-variant": "#8E9C98",
+            "tertiary-fixed": "#82E596",
+            "error-container": "#3A1414",
+            "on-primary-fixed-variant": "#0E3B2A",
+            "on-tertiary": "#070B0B",
+            "on-tertiary-container": "#82E596",
+            "surface-variant": "#25302E",
+            "surface-tint": "#2EF59B",
+            "surface-container-highest": "#25302E",
+            "on-surface": "#F5F7F4",
+            "on-tertiary-fixed-variant": "#0E3B2A",
+            "background": "#070B0B",
+            "on-secondary-fixed-variant": "#0E3B2A",
+            "on-error": "#070B0B",
+            "outline": "#25302E",
+            "primary": "#2EF59B",
+            "on-secondary-container": "#C3F7E6",
+            "on-primary": "#070B0B",
+            "outline-variant": "#25302E",
+            "on-secondary-fixed": "#070B0B",
+            "tertiary-container": "#0E3B2A",
+            "tertiary": "#82E596",
+            "secondary": "#C3F7E6",
+            "inverse-surface": "#F5F7F4",
+            "tertiary-fixed-dim": "#82E596",
+            "on-tertiary-fixed": "#070B0B",
+            "on-primary-container": "#070B0B"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "4px",
+            "space-md": "16px",
+            "space-lg": "24px",
+            "space-sm": "8px",
+            "space-xxl": "48px",
+            "gutter": "24px",
+            "space-xl": "32px",
+            "margin": "32px"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "display": ["Inter"],
+            "caption": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-mobile": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "display": ["48px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "caption": ["12px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "1.12", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-mobile": ["28px", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-lg": ["16px", { "lineHeight": "1.25", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070B0B;
+      color: #F5F7F4;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-inter-tight {
+      font-family: 'Inter Tight', sans-serif;
+    }
+    .brand-grid {
+      background-color: #070B0B;
+      background-image:
+        linear-gradient(to right, rgba(37, 48, 46, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 48, 46, 0.45) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .brand-glow {
+      background: radial-gradient(ellipse 75% 45% at 50% 100%, rgba(46, 245, 155, 0.18) 0%, rgba(7, 11, 11, 0) 75%);
+    }
+    .google-btn:focus-visible {
+      outline: 2px solid #2EF59B;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full overflow-x-hidden bg-[#070B0B] text-[#F5F7F4]">
+<main class="flex min-h-screen w-full flex-col lg:flex-row">
+<!-- LEFT 55% BRAND PANEL -->
+<section class="brand-grid relative flex w-full flex-col justify-between overflow-hidden px-8 py-10 lg:w-[55%] lg:px-16 lg:py-12">
+<!-- Soft radial green glow at bottom -->
+<div class="brand-glow pointer-events-none absolute inset-0"></div>
+<!-- Top-left large lockup logo -->
+<header class="relative z-10 flex items-center gap-3.5">
+<svg aria-hidden="true" height="36" viewbox="0 0 120 120" width="36">
+<rect fill="#111817" height="114" rx="32" stroke="#2EF59B" stroke-opacity=".4" stroke-width="3" width="114" x="3" y="3"></rect>
+<circle cx="47" cy="60" fill="none" r="21" stroke="#2EF59B" stroke-width="9"></circle>
+<path d="M68 60H84" stroke="#2EF59B" stroke-linecap="round" stroke-width="5"></path>
+<circle cx="91" cy="60" fill="#C3F7E6" r="9"></circle>
+</svg>
+<div class="flex flex-col">
+<div class="font-inter-tight text-[24px] font-extrabold leading-none tracking-[-0.035em]">
+<span class="text-[#F5F7F4]">Agentic</span><span class="text-[#2EF59B]">OS</span>
+</div>
+<span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#8E9C98]">
+            BY SOFTVIBES
+          </span>
+</div>
+</header>
+<!-- Centerpiece Value Proposition -->
+<div class="relative z-10 my-auto max-w-[540px] py-16 lg:py-0">
+<h1 class="font-inter-tight text-[44px] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#F5F7F4] sm:text-[52px]">
+          Menos prompts,<br/>
+<span class="text-[#2EF59B]">más sistemas.</span>
+</h1>
+<p class="mt-6 font-body-lg text-body-lg leading-[1.6] text-[#8E9C98]">
+          Tu centro de mando para convertir trabajo real en flujos con IA, con tu propio asistente.
+        </p>
+<!-- Three small line-icon bullets -->
+<ul class="mt-10 space-y-4">
+<li class="flex items-center gap-3.5">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#25302E] bg-[#111817]/80">
+<svg aria-hidden="true" fill="none" height="18" stroke="#2EF59B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+</svg>
+</span>
+<span class="font-body-md text-body-md font-medium text-[#F5F7F4]">Tu bóveda privada</span>
+</li>
+<li class="flex items-center gap-3.5">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#25302E] bg-[#111817]/80">
+<svg aria-hidden="true" fill="none" height="18" stroke="#2EF59B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<circle cx="6" cy="19" r="3"></circle>
+<path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+<circle cx="18" cy="5" r="3"></circle>
+</svg>
+</span>
+<span class="font-body-md text-body-md font-medium text-[#F5F7F4]">Tu ruta por niveles</span>
+</li>
+<li class="flex items-center gap-3.5">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#25302E] bg-[#111817]/80">
+<svg aria-hidden="true" fill="none" height="18" stroke="#2EF59B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="18">
+<path d="M12 2v4"></path>
+<path d="M12 18v4"></path>
+<path d="M4.93 4.93l2.83 2.83"></path>
+<path d="M16.24 16.24l2.83 2.83"></path>
+<path d="M2 12h4"></path>
+<path d="M18 12h4"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+</span>
+<span class="font-body-md text-body-md font-medium text-[#F5F7F4]">Conecta tu Muse por MCP</span>
+</li>
+</ul>
+</div>
+<!-- Subtle bottom spacer for visual balance -->
+<div class="relative z-10 hidden lg:block h-4"></div>
+</section>
+<!-- RIGHT 45% LOGIN PANEL -->
+<section class="relative flex w-full flex-col items-center justify-center bg-[#070B0B] px-6 py-12 lg:w-[45%] lg:px-12">
+<!-- Top-right chip -->
+<div class="absolute right-8 top-8">
+<button class="inline-flex items-center gap-1.5 rounded-full bg-[#0E3B2A] px-3.5 py-1.5 font-caption text-caption font-semibold text-[#C3F7E6] transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#2EF59B]" onclick="showToast('Modo de datos de ejemplo disponible al iniciar sesión.')" type="button">
+<span class="h-1.5 w-1.5 rounded-full bg-[#2EF59B]"></span>
+          Datos de ejemplo
+        </button>
+</div>
+<!-- Centered Login Card -->
+<div class="w-full max-w-[420px]">
+<div class="rounded-[24px] border border-[#25302E] bg-[#111817] p-8 sm:p-10">
+<h2 class="font-inter-tight text-[28px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#F5F7F4]">
+            Entra a AgenticOS
+          </h2>
+<p class="mt-2.5 font-body-sm text-body-sm leading-[1.55] text-[#8E9C98]">
+            Usa tu cuenta de Google. Solo pedimos tu nombre, correo y foto.
+          </p>
+<!-- Primary Google Sign-in Button -->
+<div class="mt-8">
+<button class="google-btn flex h-12 w-full items-center justify-center gap-3 rounded-[12px] bg-[#FFFFFF] px-5 font-label-md text-label-md font-semibold text-[#111817] transition-transform duration-150 hover:bg-[#F5F7F4] active:scale-[0.99]" onclick="handleGoogleSignIn()" type="button">
+<!-- Multicolor Google G SVG -->
+<svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20">
+<path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" fill="#4285F4"></path>
+<path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" fill="#34A853"></path>
+<path d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" fill="#FBBC05"></path>
+<path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" fill="#EA4335"></path>
+</svg>
+<span>Continuar con Google</span>
+</button>
+</div>
+<!-- Divider -->
+<div class="my-6 flex items-center gap-4">
+<div class="h-px flex-1 bg-[#25302E]"></div>
+<span class="font-caption text-caption font-medium text-[#8E9C98]">o</span>
+<div class="h-px flex-1 bg-[#25302E]"></div>
+</div>
+<!-- Secondary text button -->
+<button class="flex h-11 w-full items-center justify-center gap-2.5 rounded-[12px] border border-[#25302E] bg-transparent px-4 font-label-md text-label-md font-medium text-[#F5F7F4] transition-colors hover:bg-[#17211E] focus:outline-none focus:ring-2 focus:ring-[#2EF59B]" onclick="showToast('El acceso por enlace mágico estará disponible muy pronto.')" type="button">
+<span>Recibir enlace por correo</span>
+<span class="rounded-full bg-[#0E3B2A] px-2.5 py-0.5 font-caption text-[11px] font-semibold text-[#C3F7E6]">
+              Próximamente
+            </span>
+</button>
+<!-- Checkbox-free legal text -->
+<p class="mt-6 text-center font-caption text-caption leading-[1.55] text-[#8E9C98]">
+            Al continuar aceptas el
+            <a class="text-[#F5F7F4] underline decoration-[#25302E] underline-offset-4 transition-colors hover:text-[#2EF59B] hover:decoration-[#2EF59B]" href="#privacidad" onclick="event.preventDefault(); showToast('Aviso de privacidad de Softvibes.');">Aviso de privacidad</a>
+            y los
+            <a class="text-[#F5F7F4] underline decoration-[#25302E] underline-offset-4 transition-colors hover:text-[#2EF59B] hover:decoration-[#2EF59B]" href="#terminos" onclick="event.preventDefault(); showToast('Términos de uso de AgenticOS.');">Términos</a>
+</p>
+</div>
+<!-- Footer note below card -->
+<p class="mt-6 text-center font-body-sm text-body-sm text-[#8E9C98]">
+          ¿Primera vez? Te guiamos paso a paso.
+          <a class="ml-1 font-semibold text-[#2EF59B] hover:underline underline-offset-4" href="#como-funciona" onclick="event.preventDefault(); showToast('Abriendo guía rápida de AgenticOS...');">
+            Ver cómo funciona
+          </a>
+</p>
+</div>
+</section>
+</main>
+<!-- Subtle interactive toast -->
+<div class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-xl border border-[#25302E] bg-[#111817] px-4 py-3 font-body-sm text-body-sm text-[#F5F7F4] opacity-0 shadow-lg transition-all duration-200" id="toast">
+<span id="toast-message"></span>
+</div>
+<script>
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    function handleGoogleSignIn() {
+      showToast('Conectando con Google OAuth...');
+    }
+  </script>
+</body></html>

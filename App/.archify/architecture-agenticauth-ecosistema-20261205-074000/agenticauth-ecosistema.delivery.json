@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "4bdde963-d9f6-4310-95ed-fcace6a55a1a",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/architecture-agenticauth-ecosistema-20261205-074000/candidate.json",
+  "output": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/architecture-agenticauth-ecosistema-20261205-074000/agenticauth-ecosistema.html",
+  "specification": {
+    "sha256": "375f87236a533c2e2f3ffadfb4f86557e01dd9c2c5dad1f9e9c2c0d520000830",
+    "bytes": 3525
+  },
+  "artifact": {
+    "sha256": "d335eb1f2d57013206accf39871ea41487bae3c58c98de38b7fecef5eae9e682",
+    "bytes": 953094
+  }
+}

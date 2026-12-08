@@ -1,0 +1,25 @@
+{
+  "engine": "Playwright Chromium",
+  "views": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "fonts": "loaded"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "fonts": "loaded"
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "brokenImages": [],
+      "fonts": "loaded"
+    }
+  ],
+  "javascriptErrors": [],
+  "externalRequests": []
+}

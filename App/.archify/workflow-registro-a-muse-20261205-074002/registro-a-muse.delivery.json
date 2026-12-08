@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9556d609-23e0-4842-ab27-c67446f9ccd7",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/workflow-registro-a-muse-20261205-074002/candidate.json",
+  "output": "/Users/rogergv/Documents/SoftvibesLab/AgenticOS-Skool/App/.archify/workflow-registro-a-muse-20261205-074002/registro-a-muse.html",
+  "specification": {
+    "sha256": "547e70f440af2492908f92a4468ad5ffbda3fe614965089c97db5da5859b93d6",
+    "bytes": 4960
+  },
+  "artifact": {
+    "sha256": "4ee912fee9070cfabd4fab70fdb82df325a4dfaa81f476c3df148b02ec0a5eee",
+    "bytes": 948017
+  }
+}
