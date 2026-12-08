@@ -12,6 +12,7 @@
     "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mts",
     "typecheck": "tsc --noEmit",
     "test:context": "node --test tests/context.test.mts",
+    "test:muse": "node --test tests/muse-link.test.mts",
     "test:pwa": "node --test tests/pwa.test.mts",
     "test:context:http": "node --test tests/context-http.test.mts",
     "test:workflows": "node --test tests/workflows.test.mts",

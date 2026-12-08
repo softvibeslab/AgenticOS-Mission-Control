@@ -2,7 +2,7 @@ name: agenticos-main
 services:
   web:
     build: .
-    image: agenticos-main:intro-pausa-20261205
+    image: agenticos-main:muse-link-20261208
     restart: unless-stopped
     env_file: /opt/agenticos-main/shared/app.env
     ports:
