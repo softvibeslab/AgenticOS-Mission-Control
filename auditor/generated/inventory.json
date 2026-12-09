@@ -1,0 +1,885 @@
+{
+  "generadoPor": "auditor/inventory.mjs",
+  "nota": "Inventario mecánico (conteos/tamaños/marcadores). La clasificación y recomendación vienen de candidates.json y son hipótesis a decidir, no hechos.",
+  "exclusiones": [
+    ".git",
+    "node_modules",
+    ".next",
+    "auditor/generated",
+    ".env* (nunca leídos)"
+  ],
+  "resumen": {
+    "candidatos": 29,
+    "archivosTotalesRepo": 2676,
+    "porTipo": {
+      "app-web": 1,
+      "catalogo-datos": 1,
+      "contenido": 1,
+      "contenido-marketing": 1,
+      "dashboard-datos": 1,
+      "dashboard-estatico": 2,
+      "diagramas-html": 1,
+      "diseno-html": 1,
+      "documentacion": 1,
+      "documentacion-html": 1,
+      "entregables": 2,
+      "experimento": 2,
+      "investigacion": 1,
+      "kit-marca": 4,
+      "marca-assets": 3,
+      "prototipo-infra": 1,
+      "proyecto-auditor": 1,
+      "raiz-documentos": 1,
+      "scripts-sueltos": 1,
+      "sitio-estatico": 1,
+      "sitio-y-propuestas": 1
+    },
+    "marcadoresTotales": 27,
+    "marcadoresFueraDeCandidato": 0
+  },
+  "candidatos": [
+    {
+      "id": "raiz",
+      "path": ".",
+      "tipo": "raiz-documentos",
+      "parent": null,
+      "recomendacion": "inventariar",
+      "nota": "Solo archivos de nivel raíz (docs .md, .gitignore, AGENTS.md). No es un codebase: se audita aparte para no inflar conteos.",
+      "existe": true,
+      "archivos": 33,
+      "bytes": 10736005,
+      "html": 0,
+      "markdown": 30,
+      "tests": 0,
+      "extensionesTop": {
+        ".md": 30,
+        "(sin extensión)": 2,
+        ".zip": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "club",
+      "path": "agenticos-club",
+      "tipo": "sitio-y-propuestas",
+      "parent": null,
+      "recomendacion": "inventariar",
+      "nota": "Sitio publicado + propuestas/mockups + redirect + respaldo v1. Separar sitio vivo de mockups y respaldo.",
+      "existe": true,
+      "archivos": 39,
+      "bytes": 1890490,
+      "html": 12,
+      "markdown": 2,
+      "tests": 0,
+      "extensionesTop": {
+        ".html": 12,
+        "(sin extensión)": 6,
+        ".jpg": 5,
+        ".png": 4,
+        ".txt": 3,
+        ".css": 2,
+        ".svg": 2,
+        ".php": 2
+      },
+      "entrypointsIndexHtml": [
+        "agenticos-club/_respaldo/site-v1-lima-20261127/index.html",
+        "agenticos-club/_respaldo/site-v1-lima-20261127/privacidad/index.html",
+        "agenticos-club/_respaldo/site-v1-lima-20261127/taller/gracias/index.html",
+        "agenticos-club/_respaldo/site-v1-lima-20261127/taller/index.html",
+        "agenticos-club/redirect-agenticos-softvibes-art/index.html",
+        "agenticos-club/site/index.html",
+        "agenticos-club/site/privacidad/index.html",
+        "agenticos-club/site/taller/gracias/index.html",
+        "agenticos-club/site/taller/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 9,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "club-site",
+      "path": "agenticos-club/site",
+      "tipo": "sitio-estatico",
+      "parent": "agenticos-club",
+      "recomendacion": "mantener-si-publicado",
+      "nota": "HTML estático (index, taller, privacidad). Verificar si sigue siendo el sitio vivo o quedó reemplazado por App/web.",
+      "existe": true,
+      "archivos": 16,
+      "bytes": 385530,
+      "html": 4,
+      "markdown": 0,
+      "tests": 0,
+      "extensionesTop": {
+        ".jpg": 4,
+        ".html": 4,
+        "(sin extensión)": 2,
+        ".css": 1,
+        ".ico": 1,
+        ".png": 1,
+        ".svg": 1,
+        ".txt": 1
+      },
+      "entrypointsIndexHtml": [
+        "agenticos-club/site/index.html",
+        "agenticos-club/site/privacidad/index.html",
+        "agenticos-club/site/taller/gracias/index.html",
+        "agenticos-club/site/taller/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 4,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "agentlab",
+      "path": "agentlab",
+      "tipo": "experimento",
+      "parent": null,
+      "recomendacion": "revisar-antes-de-archivar",
+      "nota": "Un solo archivo. Sin entrypoint claro: candidato a archivar o absorber.",
+      "existe": true,
+      "archivos": 1,
+      "bytes": 8612,
+      "html": 0,
+      "markdown": 1,
+      "tests": 0,
+      "extensionesTop": {
+        ".md": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "app-archify",
+      "path": "App/.archify",
+      "tipo": "diagramas-html",
+      "parent": null,
+      "recomendacion": "referencia",
+      "nota": "Diagramas HTML generados (arquitectura ecosistema, OAuth/MCP, registro a Muse).",
+      "existe": true,
+      "archivos": 18,
+      "bytes": 3084438,
+      "html": 3,
+      "markdown": 0,
+      "tests": 0,
+      "extensionesTop": {
+        ".json": 15,
+        ".html": 3
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "app-design",
+      "path": "App/design",
+      "tipo": "diseno-html",
+      "parent": null,
+      "recomendacion": "referencia-diseno",
+      "nota": "Pantallas Stitch móvil (code.html + screen.png). Diseño, no rutas implementadas.",
+      "existe": true,
+      "archivos": 15,
+      "bytes": 1770837,
+      "html": 6,
+      "markdown": 2,
+      "tests": 0,
+      "extensionesTop": {
+        ".html": 6,
+        ".png": 6,
+        ".md": 2,
+        "(sin extensión)": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "app-entregables",
+      "path": "App/entregables",
+      "tipo": "entregables",
+      "parent": null,
+      "recomendacion": "inventariar-por-paquete",
+      "nota": "Paquetes Stitch, Acertijos, Informe Wiki, Mapa/PiAgenticos, Audición Sinapsis. Cotizar por subpaquete, no como un solo codebase.",
+      "existe": true,
+      "archivos": 247,
+      "bytes": 45870508,
+      "html": 26,
+      "markdown": 24,
+      "tests": 0,
+      "extensionesTop": {
+        ".svg": 71,
+        ".png": 50,
+        ".html": 26,
+        ".md": 24,
+        ".txt": 18,
+        ".mp3": 14,
+        ".json": 13,
+        ".js": 10
+      },
+      "entrypointsIndexHtml": [
+        "App/entregables/Acertijos_AgenticOS_2026-12-08/html/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "app-manuales",
+      "path": "App/manuales",
+      "tipo": "documentacion-html",
+      "parent": null,
+      "recomendacion": "referencia",
+      "nota": "Manual conecta-muse.html. Documentación, no runtime.",
+      "existe": true,
+      "archivos": 1,
+      "bytes": 18390,
+      "html": 1,
+      "markdown": 0,
+      "tests": 0,
+      "extensionesTop": {
+        ".html": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "muse-bridge",
+      "path": "App/muse-bridge",
+      "tipo": "prototipo-infra",
+      "parent": null,
+      "recomendacion": "mantener-prototipo-bloqueado",
+      "nota": "Broker + Chrome por miembro + Hermes por miembro. Gates P0 abiertos: borrado de volúmenes, fencing in-flight, egress, login real.",
+      "existe": true,
+      "archivos": 30,
+      "bytes": 136400,
+      "html": 0,
+      "markdown": 3,
+      "tests": 8,
+      "extensionesTop": {
+        ".mjs": 17,
+        "(sin extensión)": 5,
+        ".md": 3,
+        ".yaml": 3,
+        ".json": 2
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [
+        {
+          "path": "App/muse-bridge/package.json",
+          "scripts": [
+            "test"
+          ]
+        }
+      ],
+      "compose": [
+        "App/muse-bridge/compose.broker.staging.yaml",
+        "App/muse-bridge/compose.template.yaml"
+      ],
+      "requirementsTxt": []
+    },
+    {
+      "id": "app-web",
+      "path": "App/web",
+      "tipo": "app-web",
+      "parent": null,
+      "recomendacion": "mantener-canonica",
+      "nota": "Next.js publicada (agenticapp.softvibes.cloud). Única app de producto con auth, catálogo sincronizado y tests.",
+      "existe": true,
+      "archivos": 135,
+      "bytes": 2843287,
+      "html": 0,
+      "markdown": 6,
+      "tests": 11,
+      "extensionesTop": {
+        ".tsx": 40,
+        ".ts": 39,
+        ".mts": 9,
+        ".png": 7,
+        ".md": 6,
+        ".mjs": 6,
+        ".css": 5,
+        "(sin extensión)": 3
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [
+        {
+          "path": "App/web/package.json",
+          "scripts": [
+            "build",
+            "db:migrate",
+            "dev",
+            "lint",
+            "prebuild",
+            "predev",
+            "start",
+            "test:context",
+            "test:context:http",
+            "test:muse",
+            "test:muse:consent",
+            "test:muse:usage",
+            "test:pwa",
+            "test:workflows",
+            "test:workflows:browser",
+            "test:workflows:http",
+            "typecheck"
+          ]
+        }
+      ],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "assets",
+      "path": "assets",
+      "tipo": "marca-assets",
+      "parent": null,
+      "recomendacion": "inventariar",
+      "nota": "Assets sueltos de raíz. Revisar si pertenecen a brandbook/branding-hub.",
+      "existe": true,
+      "archivos": 8,
+      "bytes": 2247403,
+      "html": 0,
+      "markdown": 0,
+      "tests": 0,
+      "extensionesTop": {
+        ".svg": 5,
+        ".png": 3
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "auditor",
+      "path": "auditor",
+      "tipo": "proyecto-auditor",
+      "parent": null,
+      "recomendacion": "mantener",
+      "nota": "Este proyecto auditor. Solo lectura sobre el resto del repo; escribe solo en auditor/generated/.",
+      "existe": true,
+      "archivos": 4,
+      "bytes": 19709,
+      "html": 0,
+      "markdown": 1,
+      "tests": 0,
+      "extensionesTop": {
+        ".json": 2,
+        ".mjs": 1,
+        ".md": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [
+        {
+          "path": "auditor/package.json",
+          "scripts": [
+            "check",
+            "inventory"
+          ]
+        }
+      ],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "brand-kit",
+      "path": "brand-kit",
+      "tipo": "kit-marca",
+      "parent": null,
+      "recomendacion": "elegir-canonica",
+      "nota": "Kit de marca con Python (_fuente/requirements.txt) + index.html. Copia de referencia entre las 4.",
+      "existe": true,
+      "archivos": 212,
+      "bytes": 12077937,
+      "html": 1,
+      "markdown": 1,
+      "tests": 0,
+      "extensionesTop": {
+        ".png": 139,
+        ".svg": 29,
+        ".pdf": 28,
+        ".txt": 3,
+        ".jpg": 3,
+        ".cjs": 2,
+        ".ttf": 2,
+        "(sin extensión)": 2
+      },
+      "entrypointsIndexHtml": [
+        "brand-kit/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": [
+        "brand-kit/_fuente/requirements.txt"
+      ]
+    },
+    {
+      "id": "brand-kit-2",
+      "path": "brand-kit 2",
+      "tipo": "kit-marca",
+      "parent": null,
+      "recomendacion": "consolidar-duplicado",
+      "nota": "Duplicado casi idéntico a brand-kit (mismo conteo de archivos). Consolidar en una copia canónica.",
+      "existe": true,
+      "archivos": 210,
+      "bytes": 12058842,
+      "html": 1,
+      "markdown": 1,
+      "tests": 0,
+      "extensionesTop": {
+        ".png": 139,
+        ".svg": 29,
+        ".pdf": 28,
+        ".txt": 3,
+        ".jpg": 3,
+        ".cjs": 2,
+        ".ttf": 2,
+        ".py": 1
+      },
+      "entrypointsIndexHtml": [
+        "brand-kit 2/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": [
+        "brand-kit 2/_fuente/requirements.txt"
+      ]
+    },
+    {
+      "id": "brand-kit-3",
+      "path": "brand-kit 3",
+      "tipo": "kit-marca",
+      "parent": null,
+      "recomendacion": "consolidar-duplicado",
+      "nota": "Duplicado casi idéntico a brand-kit. Consolidar en una copia canónica.",
+      "existe": true,
+      "archivos": 212,
+      "bytes": 12077530,
+      "html": 1,
+      "markdown": 1,
+      "tests": 0,
+      "extensionesTop": {
+        ".png": 139,
+        ".svg": 29,
+        ".pdf": 28,
+        ".txt": 3,
+        ".jpg": 3,
+        ".cjs": 2,
+        ".ttf": 2,
+        "(sin extensión)": 2
+      },
+      "entrypointsIndexHtml": [
+        "brand-kit 3/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": [
+        "brand-kit 3/_fuente/requirements.txt"
+      ]
+    },
+    {
+      "id": "brand-kit-4",
+      "path": "brand-kit 4",
+      "tipo": "kit-marca",
+      "parent": null,
+      "recomendacion": "consolidar-duplicado",
+      "nota": "Duplicado casi idéntico a brand-kit. Consolidar en una copia canónica.",
+      "existe": true,
+      "archivos": 210,
+      "bytes": 12061138,
+      "html": 1,
+      "markdown": 1,
+      "tests": 0,
+      "extensionesTop": {
+        ".png": 139,
+        ".svg": 29,
+        ".pdf": 28,
+        ".txt": 3,
+        ".jpg": 3,
+        ".cjs": 2,
+        ".ttf": 2,
+        ".py": 1
+      },
+      "entrypointsIndexHtml": [
+        "brand-kit 4/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": [
+        "brand-kit 4/_fuente/requirements.txt"
+      ]
+    },
+    {
+      "id": "brandbook",
+      "path": "brandbook",
+      "tipo": "marca-assets",
+      "parent": null,
+      "recomendacion": "referencia-marca",
+      "nota": "Asset book estático (index.html + media). Referencia de marca, no app.",
+      "existe": true,
+      "archivos": 19,
+      "bytes": 8838950,
+      "html": 1,
+      "markdown": 0,
+      "tests": 0,
+      "extensionesTop": {
+        ".png": 9,
+        ".jpg": 8,
+        ".pdf": 1,
+        ".html": 1
+      },
+      "entrypointsIndexHtml": [
+        "brandbook/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "branding-hub",
+      "path": "branding-hub",
+      "tipo": "marca-assets",
+      "parent": null,
+      "recomendacion": "inventariar",
+      "nota": "Hub de branding con README. Revisar solapamiento con brandbook y brand-kit.",
+      "existe": true,
+      "archivos": 52,
+      "bytes": 4163327,
+      "html": 0,
+      "markdown": 1,
+      "tests": 0,
+      "extensionesTop": {
+        "(sin extensión)": 10,
+        ".pfb": 10,
+        ".php": 9,
+        ".ttf": 4,
+        ".js": 3,
+        ".wasm": 3,
+        ".mjs": 2,
+        ".jpg": 2
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "catalogo",
+      "path": "catalogo",
+      "tipo": "catalogo-datos",
+      "parent": null,
+      "recomendacion": "mantener-fuente-de-verdad",
+      "nota": "catalogo.json (41 fichas) + esquema + misiones. Fuente que App/web sincroniza a 25 plantillas editoriales.",
+      "existe": true,
+      "archivos": 82,
+      "bytes": 363288,
+      "html": 1,
+      "markdown": 45,
+      "tests": 0,
+      "extensionesTop": {
+        ".md": 45,
+        ".svg": 26,
+        ".json": 5,
+        ".py": 2,
+        ".js": 2,
+        ".html": 1,
+        ".css": 1
+      },
+      "entrypointsIndexHtml": [
+        "catalogo/dashboard/public/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "catalogo-dashboard",
+      "path": "catalogo/dashboard",
+      "tipo": "dashboard-estatico",
+      "parent": "catalogo",
+      "recomendacion": "revisar-solapamiento",
+      "nota": "Dashboard estático del catálogo. Solapa en propósito con dashboard/ y marketing/dashboard: decidir uno canónico.",
+      "existe": true,
+      "archivos": 33,
+      "bytes": 88448,
+      "html": 1,
+      "markdown": 0,
+      "tests": 0,
+      "extensionesTop": {
+        ".svg": 26,
+        ".json": 2,
+        ".js": 2,
+        ".py": 1,
+        ".html": 1,
+        ".css": 1
+      },
+      "entrypointsIndexHtml": [
+        "catalogo/dashboard/public/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "content-raiz",
+      "path": "content",
+      "tipo": "contenido",
+      "parent": null,
+      "recomendacion": "revisar-antes-de-archivar",
+      "nota": "3 archivos de contenido en raíz. Sin entrypoint de código.",
+      "existe": true,
+      "archivos": 3,
+      "bytes": 7114,
+      "html": 0,
+      "markdown": 1,
+      "tests": 0,
+      "extensionesTop": {
+        ".srt": 1,
+        ".md": 1,
+        ".txt": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "dashboard-raiz",
+      "path": "dashboard",
+      "tipo": "dashboard-estatico",
+      "parent": null,
+      "recomendacion": "revisar-solapamiento",
+      "nota": "index.html + links + skool-audit-plan. Dashboard histórico/operativo suelto.",
+      "existe": true,
+      "archivos": 4,
+      "bytes": 66270,
+      "html": 3,
+      "markdown": 0,
+      "tests": 0,
+      "extensionesTop": {
+        ".html": 3,
+        ".json": 1
+      },
+      "entrypointsIndexHtml": [
+        "dashboard/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "entregables-raiz",
+      "path": "entregables",
+      "tipo": "entregables",
+      "parent": null,
+      "recomendacion": "inventariar-por-paquete",
+      "nota": "Entregables multimedia de raíz (Higgsfield, Lucia...). Incluye duplicado 'Lucia 2'. No confundir con App/entregables.",
+      "existe": true,
+      "archivos": 105,
+      "bytes": 204805481,
+      "html": 0,
+      "markdown": 23,
+      "tests": 0,
+      "extensionesTop": {
+        ".png": 51,
+        ".md": 23,
+        ".json": 17,
+        ".txt": 7,
+        ".mp4": 3,
+        "(sin extensión)": 1,
+        ".jpg": 1,
+        ".py": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "marketing",
+      "path": "marketing",
+      "tipo": "contenido-marketing",
+      "parent": null,
+      "recomendacion": "inventariar-por-kit",
+      "nota": "Kits HTML de redes, publicaciones, método de contenido y research ads en crudo. Activo de contenido, no un solo codebase.",
+      "existe": true,
+      "archivos": 845,
+      "bytes": 290523185,
+      "html": 149,
+      "markdown": 203,
+      "tests": 0,
+      "extensionesTop": {
+        ".json": 221,
+        ".md": 203,
+        ".html": 149,
+        ".png": 131,
+        ".jpg": 60,
+        ".py": 24,
+        ".txt": 16,
+        ".sh": 7
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "marketing-dashboard",
+      "path": "marketing/dashboard",
+      "tipo": "dashboard-datos",
+      "parent": "marketing",
+      "recomendacion": "revisar-solapamiento",
+      "nota": "Solo datos (clickup_ids.json). Sin entrypoint propio: depende de otro dashboard para verse.",
+      "existe": true,
+      "archivos": 5,
+      "bytes": 65355,
+      "html": 2,
+      "markdown": 0,
+      "tests": 0,
+      "extensionesTop": {
+        ".html": 2,
+        ".py": 2,
+        ".json": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "muse-raiz",
+      "path": "muse",
+      "tipo": "experimento",
+      "parent": null,
+      "recomendacion": "revisar-antes-de-archivar",
+      "nota": "Carpeta suelta de 4 archivos en raíz. Nombre colisiona con App/muse-bridge: revisar contenido y renombrar/absorber.",
+      "existe": true,
+      "archivos": 4,
+      "bytes": 226273,
+      "html": 0,
+      "markdown": 3,
+      "tests": 0,
+      "extensionesTop": {
+        ".md": 3,
+        ".pdf": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "research",
+      "path": "research",
+      "tipo": "investigacion",
+      "parent": null,
+      "recomendacion": "inventariar",
+      "nota": "Investigación (attentionos y otros). Datos y documentos, no producto.",
+      "existe": true,
+      "archivos": 30,
+      "bytes": 8573961,
+      "html": 1,
+      "markdown": 9,
+      "tests": 0,
+      "extensionesTop": {
+        ".md": 9,
+        ".json": 9,
+        ".jpg": 3,
+        "(sin extensión)": 2,
+        ".png": 2,
+        ".mp4": 2,
+        ".csv": 1,
+        ".html": 1
+      },
+      "entrypointsIndexHtml": [
+        "research/attentionos/template/index.html"
+      ],
+      "entrypointsIndexHtmlTotal": 1,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "scripts-raiz",
+      "path": "scripts",
+      "tipo": "scripts-sueltos",
+      "parent": null,
+      "recomendacion": "revisar-antes-de-archivar",
+      "nota": "Scripts sueltos de raíz. Inventario por archivo antes de decidir.",
+      "existe": true,
+      "archivos": 3,
+      "bytes": 1346,
+      "html": 0,
+      "markdown": 0,
+      "tests": 0,
+      "extensionesTop": {
+        ".sh": 2,
+        ".py": 1
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    },
+    {
+      "id": "wiki",
+      "path": "wiki",
+      "tipo": "documentacion",
+      "parent": null,
+      "recomendacion": "mantener",
+      "nota": "Wiki del proyecto (incluye PiAgenticos) + diagramas. Documentación viva, no runtime.",
+      "existe": true,
+      "archivos": 19,
+      "bytes": 2100767,
+      "html": 2,
+      "markdown": 9,
+      "tests": 0,
+      "extensionesTop": {
+        ".md": 9,
+        ".json": 8,
+        ".html": 2
+      },
+      "entrypointsIndexHtml": [],
+      "entrypointsIndexHtmlTotal": 0,
+      "paquetesNode": [],
+      "compose": [],
+      "requirementsTxt": []
+    }
+  ],
+  "marcadoresFueraDeCandidato": []
+}

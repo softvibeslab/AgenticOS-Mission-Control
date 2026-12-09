@@ -1,0 +1,10 @@
+{
+  "name": "agenticos-auditor",
+  "private": true,
+  "type": "module",
+  "description": "Inventario solo-lectura de todos los codebases/assets de AgenticOS. Sin dependencias.",
+  "scripts": {
+    "inventory": "node inventory.mjs",
+    "check": "node inventory.mjs --check"
+  }
+}
