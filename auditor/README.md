@@ -23,6 +23,13 @@ Sin dependencias: solo Node ≥ 18 (stdlib).
 3. Cruza la taxonomía curada ([`candidates.json`](./candidates.json)) contra los marcadores reales (`package.json`, `compose*`, `requirements.txt`, `index.html`) y reporta cualquier marcador **fuera de todo candidato**. Si esa lista deja de estar vacía, falta un candidato: el auditor no inventa rutas, las exige.
 4. Escribe `generated/inventory.json` (máquina) y `generated/INVENTARIO.md` (humano). Solo escribe dentro de `auditor/generated/`.
 
+## Estructura
+
+- `inventory.mjs` — motor del inventario (solo lectura fuera de `generated/`).
+- `candidates.json` — taxonomía curada (hipótesis, no decisiones).
+- `generated/` — salida regenerable (`inventory.json`, `INVENTARIO.md`).
+- [`audits/AUDIT.md`](./audits/AUDIT.md) — auditoría profunda: duplicados medidos, dashboards, seguridad (hallazgos S-1…S-4) y decisiones con evidencia.
+
 ## Alcance (todo, clasificado)
 
 | Grupo | Candidatos |
