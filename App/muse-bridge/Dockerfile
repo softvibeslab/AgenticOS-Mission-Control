@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends chromium ca-cer
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts
-COPY server.mjs ./
+COPY server.mjs muse-chat.mjs network-policy.mjs ./
 RUN mkdir -p /data && chown node:node /data && chmod 0700 /data
 
 ENV NODE_ENV=production CHROME_EXECUTABLE=/usr/bin/chromium MUSE_PROFILE_ROOT=/data MUSE_BRIDGE_LISTEN_HOST=0.0.0.0 HOME=/tmp XDG_CONFIG_HOME=/tmp/.config XDG_CACHE_HOME=/tmp/.cache

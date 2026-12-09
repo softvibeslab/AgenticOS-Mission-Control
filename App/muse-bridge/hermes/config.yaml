@@ -1,0 +1,18 @@
+# Template for ONE isolated member. Never use operator HERMES_HOME or provider credentials.
+# Run with HERMES_HOME pointing to this member's private directory; inject a separately
+# approved model/provider credential into that directory's private .env at provisioning.
+agent:
+  max_turns: 3
+  run_budget_seconds: 120
+platform_toolsets:
+  cli: [muse]
+mcp_servers:
+  muse:
+    command: /usr/local/bin/node
+    args:
+      - /app/muse-hermes-tool.mjs
+    env:
+      MUSE_MEMBER_ID: ${MUSE_MEMBER_ID}
+      MUSE_HERMES_TOKEN: ${MUSE_HERMES_TOKEN}
+      MUSE_MEMBER_BRIDGE_URL: ${MUSE_MEMBER_BRIDGE_URL}
+    enabled: true

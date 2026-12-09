@@ -1,2 +1,3 @@
 member.env
 node_modules/
+.broker.env

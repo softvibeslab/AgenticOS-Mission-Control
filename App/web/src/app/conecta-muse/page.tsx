@@ -7,6 +7,9 @@ import { MUSE_LINK_NOTICE, MUSE_LINK_NOTICE_VERSION } from "@/lib/muse-link-stor
 import { museLinks } from "@/lib/muse-link";
 import { ConectaMuse } from "./ConectaMuse";
 import { MuseRemoteLogin } from "./MuseRemoteLogin";
+import { musePilotMember } from "@/lib/muse-pilot";
+import { musePilotConsent } from "@/lib/muse-pilot-consent";
+import { MUSE_PILOT_NOTICE, MUSE_PILOT_NOTICE_VERSION } from "@/lib/muse-pilot-consent-store";
 
 export const metadata: Metadata = { title: "Conecta tu Muse" };
 
@@ -16,12 +19,13 @@ const MCP_URL = process.env.NEXT_PUBLIC_MCP_URL
 
 export default async function ConectaMusePage() {
   const session = await requireSession();
+  const pilot = musePilotMember(session.user.id);
   const initialStatus = museLinks.status(session.user.id);
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-6 px-4 py-6 md:py-10">
       <header className="flex items-center justify-between">
         <Link href="/inicio" aria-label="Ir a Inicio"><Logo size="sm" /></Link>
-        <SampleBadge />
+        {!pilot && <SampleBadge />}
       </header>
       <div className="flex items-center justify-between text-sm text-niebla">
         <span>Paso 4 de 5</span>
@@ -30,11 +34,10 @@ export default async function ConectaMusePage() {
         </span>
       </div>
       <div>
-        <h1 className="font-display text-[28px] font-extrabold leading-tight sm:text-4xl">Acceso MCP personal</h1>
-        <p className="mt-2 text-niebla">El vínculo con una sesión propia de Muse y el envío de mensajes mediante Hermes todavía no están disponibles. Por ahora puedes crear acceso MCP de solo lectura a tu contexto confirmado y tus workflows.</p>
+        <h1 className="font-display text-[28px] font-extrabold leading-tight sm:text-4xl">{pilot ? "Conecta tu Muse" : "Acceso MCP personal"}</h1>
+        <p className="mt-2 text-niebla">{pilot ? "Piloto privado: inicia sesión en tu navegador Muse aislado y envía un mensaje mediante tu Hermes limitado a esa cuenta. Puedes revocar el permiso y solicitar el borrado del perfil local." : "La conexión individual con Muse aún no está disponible para otras cuentas. Por ahora puedes crear acceso MCP de solo lectura a tu contexto confirmado y tus workflows."}</p>
       </div>
-      <ConectaMuse mcpUrl={MCP_URL} notice={MUSE_LINK_NOTICE} noticeVersion={MUSE_LINK_NOTICE_VERSION} initialStatus={initialStatus} />
-      {process.env.NODE_ENV !== "production" && process.env.MUSE_REMOTE_LOGIN_ENABLED === "true" && process.env.MUSE_BRIDGE_URL && process.env.MUSE_BRIDGE_TOKEN ? <MuseRemoteLogin /> : null}
+      {pilot ? <MuseRemoteLogin initialConsent={musePilotConsent.read(session.user.id)} notice={MUSE_PILOT_NOTICE} noticeVersion={MUSE_PILOT_NOTICE_VERSION} /> : <ConectaMuse mcpUrl={MCP_URL} notice={MUSE_LINK_NOTICE} noticeVersion={MUSE_LINK_NOTICE_VERSION} initialStatus={initialStatus} />}
       <Link href="/inicio" className="self-center py-3 text-sm font-semibold text-niebla hover:text-blanco">Lo hago después</Link>
     </div>
   );

@@ -11,6 +11,8 @@ import { getMigrations } from "better-auth/db/migration";
 import { migrateContext } from "../src/lib/context-store.ts";
 import { migrateWorkflows } from "../src/lib/workflow-store.ts";
 import { migrateMuseLinks } from "../src/lib/muse-link-store.ts";
+import { migrateMusePilotConsent } from "../src/lib/muse-pilot-consent-store.ts";
+import { migrateMusePilotUsage } from "../src/lib/muse-pilot-usage-store.ts";
 
 const file = process.env.DATABASE_FILE ?? path.join(process.cwd(), ".data", "agenticos.db");
 fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -35,5 +37,7 @@ await runMigrations();
 migrateContext(database);
 migrateWorkflows(database);
 migrateMuseLinks(database);
+migrateMusePilotConsent(database);
+migrateMusePilotUsage(database);
 database.close();
 console.log(`Migración aplicada en ${file}`);

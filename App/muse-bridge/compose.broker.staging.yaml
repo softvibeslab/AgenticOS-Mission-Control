@@ -1,0 +1,46 @@
+name: agenticos-muse-pilot
+# STAGING ONLY. Broker controls Docker: review isolation and secrets before deployment.
+# Pre-create networks agenticos-main_default (app) and muse-bridge-private (browser egress).
+# /opt/agenticos-main/shared/muse-broker.env (0600, never Git): broker token and pinned image IDs.
+# Pilot tasks additionally require MUSE_HERMES_IMAGE_ID=sha256:<64 hex> and MUSE_MEMBER_OPENAI_KEY;
+# never provide the inference key to App/web or copy the operator Hermes OAuth profile.
+services:
+  muse-broker:
+    build:
+      context: .
+      dockerfile: broker/Dockerfile
+    image: agenticos-muse-broker:pilot-20261208
+    read_only: true
+    init: true
+    env_file: /opt/agenticos-main/shared/muse-broker.env
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    stop_grace_period: 120s
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 1
+    expose:
+      - "8788"
+    networks:
+      app:
+        aliases: [muse-broker]
+      browser: {}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8788/v1/session',{method:'POST'}).then(r=>process.exit(r.status===401?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: on-failure:3
+networks:
+  app:
+    external: true
+    name: agenticos-main_default
+  browser:
+    external: true
+    name: muse-bridge-private

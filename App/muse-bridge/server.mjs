@@ -3,12 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { chatWithMuse } from './muse-chat.mjs';
+import { blockedBrowserUrl } from './network-policy.mjs';
 
 const LIMIT = 4096;
 const MAX_SESSIONS = 4;
 const VIEWPORT = { width: 1366, height: 900 };
 const ALLOWED_HOSTS = new Set(['muse.ai', 'www.muse.ai', 'facebook.com', 'www.facebook.com', 'm.facebook.com', 'accountscenter.facebook.com']);
-const expected = new Set(['status', 'screenshot', 'pointer', 'key', 'press']);
+const expected = new Set(['status', 'screenshot', 'pointer', 'key', 'press', 'disconnect']);
 
 function equal(a, b) {
   const x = Buffer.from(a); const y = Buffer.from(b);
@@ -35,18 +37,22 @@ function validate(body) {
 }
 
 /** Injectable browserFactory permits isolation tests without opening a real Meta account. */
-export function createBridge({ secret, profileRoot, browserFactory, maxSessions = MAX_SESSIONS, memberId = null }) {
+export function createBridge({ secret, profileRoot, browserFactory, maxSessions = MAX_SESSIONS, memberId = null, hermesSecret = null }) {
   if (typeof secret !== 'string' || secret.length < 32) throw new Error('internal secret required');
+  if (hermesSecret !== null && (typeof hermesSecret !== 'string' || hermesSecret.length < 32 || equal(hermesSecret, secret) || memberId === null)) throw new Error('separate member Hermes secret required');
   if (!path.isAbsolute(profileRoot)) throw new Error('absolute profileRoot required');
   if (memberId !== null) profilePath(profileRoot, memberId);
   if (fs.existsSync(profileRoot) && (fs.lstatSync(profileRoot).isSymbolicLink() || (fs.statSync(profileRoot).mode & 0o077))) throw new Error('unsafe profileRoot');
   fs.mkdirSync(profileRoot, { recursive: true, mode: 0o700 });
   const sessions = new Map();
   const opening = new Map();
+  const chatting = new Set();
   const server = http.createServer(async (req, res) => {
-    if (req.method !== 'POST' || req.url !== '/v1/session') return respond(res, 404, { error: 'not found' });
+    const hermes = req.url === '/v1/hermes';
+    if (req.method !== 'POST' || (!hermes && req.url !== '/v1/session')) return respond(res, 404, { error: 'not found' });
+    if (hermes && !hermesSecret) return respond(res, 404, { error: 'not found' });
     const bearer = req.headers.authorization;
-    if (!bearer?.startsWith('Bearer ') || !equal(bearer.slice(7), secret)) return respond(res, 401, { error: 'unauthorized' });
+    if (!bearer?.startsWith('Bearer ') || !equal(bearer.slice(7), hermes ? hermesSecret : secret)) return respond(res, 401, { error: 'unauthorized' });
     if (req.headers['content-type']?.split(';')[0] !== 'application/json') return respond(res, 415, { error: 'invalid type' });
     let size = 0; const chunks = [];
     try {
@@ -58,9 +64,35 @@ export function createBridge({ secret, profileRoot, browserFactory, maxSessions 
     } catch { return respond(res, 400, { error: 'invalid request' }); }
     let body;
     try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return respond(res, 400, { error: 'invalid json' }); }
+    if (hermes) {
+      if (!body || Array.isArray(body) || typeof body !== 'object' || Object.keys(body).length !== 1 || typeof body.prompt !== 'string' || body.prompt.trim().length < 1 || body.prompt.length > 2000) return respond(res, 400, { error: 'invalid prompt' });
+      const key = profilePath(profileRoot, memberId);
+      const browser = sessions.get(key);
+      if (!browser) return respond(res, 409, { error: 'Muse session not open' });
+      if (chatting.has(key)) return respond(res, 429, { error: 'Muse is busy' });
+      chatting.add(key);
+      try {
+        const url = new URL(await browser.url());
+        if (url.protocol !== 'https:' || !['muse.ai', 'www.muse.ai'].includes(url.hostname) || await browser.checkAuth() !== true) return respond(res, 403, { error: 'Muse login required' });
+        const answer = await browser.chat(body.prompt);
+        if (typeof answer.reply !== 'string' || answer.reply.length > 20000) throw new Error('invalid reply');
+        return respond(res, 200, { reply: answer.reply, needsApproval: answer.needsApproval === true });
+      } catch { return respond(res, 503, { error: 'Muse reply unavailable; do not retry automatically' }); }
+      finally { chatting.delete(key); }
+    }
     if (!validate(body)) return respond(res, 400, { error: 'invalid action' });
     if (memberId !== null && body.userId !== memberId) return respond(res, 403, { error: 'wrong member' });
     const key = profilePath(profileRoot, body.userId);
+    if (chatting.has(key) || opening.has(key) && body.action === 'disconnect') return respond(res, 429, { error: 'Muse is busy' });
+    if (body.action === 'disconnect') {
+      try {
+        const browser = sessions.get(key);
+        if (browser) await browser.close();
+        sessions.delete(key);
+        fs.rmSync(key, { recursive: true, force: true });
+        return respond(res, 200, { ok: true });
+      } catch { return respond(res, 503, { error: 'session removal unconfirmed' }); }
+    }
     try {
       let browser = sessions.get(key);
       if (!browser) {
@@ -108,6 +140,7 @@ export async function realBrowser(profile) {
   });
   let page;
   try {
+    await context.route('**/*', route => blockedBrowserUrl(route.request().url()) ? route.abort() : route.continue());
     page = context.pages()[0] || await context.newPage();
     await page.goto('https://muse.ai/', { waitUntil: 'domcontentloaded', timeout: 30000 });
   } catch (error) { await context.close(); throw error; }
@@ -123,14 +156,15 @@ export async function realBrowser(profile) {
     click: (x, y) => page.mouse.click(x, y),
     type: text => page.keyboard.insertText(text),
     press: key => page.keyboard.press(key),
+    chat: prompt => chatWithMuse(page, prompt),
     close: () => context.close(),
   };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { MUSE_BRIDGE_TOKEN: secret, MUSE_PROFILE_ROOT: profileRoot, MUSE_MEMBER_ID: memberId } = process.env;
+  const { MUSE_BRIDGE_TOKEN: secret, MUSE_PROFILE_ROOT: profileRoot, MUSE_MEMBER_ID: memberId, MUSE_HERMES_TOKEN: hermesSecret } = process.env;
   if (!secret || !profileRoot || !memberId) throw new Error('MUSE_BRIDGE_TOKEN, MUSE_PROFILE_ROOT and MUSE_MEMBER_ID required');
-  const bridge = createBridge({ secret, profileRoot, browserFactory: realBrowser, memberId, maxSessions: 1 });
+  const bridge = createBridge({ secret, profileRoot, browserFactory: realBrowser, memberId, hermesSecret: hermesSecret || null, maxSessions: 1 });
   const listenHost = process.env.MUSE_BRIDGE_LISTEN_HOST === '0.0.0.0' ? '0.0.0.0' : '127.0.0.1';
   bridge.server.listen(8789, listenHost);
   for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => { void bridge.close().then(() => process.exit(0)); });

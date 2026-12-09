@@ -1,5 +1,6 @@
 node_modules
 member.env
+.broker.env
 *.log
 tests
 README.md

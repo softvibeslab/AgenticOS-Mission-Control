@@ -1,10 +1,13 @@
+import { createHmac } from "node:crypto";
+import { musePilotEnabled, musePilotMember } from "@/lib/muse-pilot";
 import { getSession } from "@/lib/session";
+import { musePilotConsent } from "@/lib/muse-pilot-consent";
 
 export const dynamic = "force-dynamic";
 
-// Internal bridge only. A member's identity must come from the AgenticOS session,
-// never from the request body, query string, or a publicly accessible bridge URL.
-const allowedActions = new Set(["status", "screenshot", "pointer", "key", "press"]);
+// Internal broker only. A member's identity must come from the AgenticOS session,
+// never from the request body, query string, or a publicly accessible browser URL.
+const allowedActions = new Set(["status", "screenshot", "pointer", "key", "press", "disconnect"]);
 const noStore = { "Cache-Control": "private, no-store" };
 function json(data: unknown, status: number) {
   return Response.json(data, { status, headers: noStore });
@@ -13,7 +16,8 @@ function json(data: unknown, status: number) {
 export async function POST(request: Request) {
   const session = await getSession();
   if (!session) return json({ error: "Inicia sesión en AgenticOS." }, 401);
-  if (process.env.NODE_ENV === "production" || process.env.MUSE_REMOTE_LOGIN_ENABLED !== "true") return json({ error: "El login remoto de Muse no está habilitado." }, 503);
+  if (!musePilotEnabled()) return json({ error: "El login remoto de Muse no está habilitado." }, 503);
+  if (!musePilotMember(session.user.id)) return json({ error: "Este piloto no está habilitado para tu cuenta." }, 403);
   const base = process.env.BETTER_AUTH_URL;
   if (!base || request.headers.get("origin") !== new URL(base).origin) return json({ error: "Origen no autorizado." }, 403);
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return json({ error: "Formato no admitido." }, 415);
@@ -51,24 +55,29 @@ export async function POST(request: Request) {
   if (action !== "pointer" && ("x" in body || "y" in body)) return json({ error: "Coordenadas inesperadas." }, 400);
   if (action !== "key" && "text" in body) return json({ error: "Texto inesperado." }, 400);
   if (action !== "press" && "key" in body) return json({ error: "Tecla inesperada." }, 400);
+  if (action !== "disconnect" && !musePilotConsent.read(session.user.id).granted) return json({ error: "Autoriza el piloto de Muse antes de abrir el navegador." }, 403);
 
-  const endpoint = process.env.MUSE_BRIDGE_URL;
-  const secret = process.env.MUSE_BRIDGE_TOKEN;
-  if (!endpoint || !secret) return json({ error: "El navegador privado de Muse todavía no está disponible." }, 503);
+  const endpoint = process.env.MUSE_BROKER_URL;
+  const secret = process.env.MUSE_BROKER_TOKEN;
+  if (!endpoint || !secret || secret.length < 32) return json({ error: "El navegador privado de Muse todavía no está disponible." }, 503);
   let url: URL;
   try {
     url = new URL(endpoint);
-    // No public Internet destination; bridge is reachable only on Docker's internal network.
-    if (url.protocol !== "http:" || url.hostname !== "muse-bridge" || url.pathname !== "/v1/session") throw new Error("invalid bridge URL");
+    if (url.protocol !== "http:" || url.hostname !== "muse-broker" || url.port !== "8788" || url.pathname !== "/v1/session" || url.search || url.hash || url.username || url.password) throw new Error("invalid broker URL");
   } catch { return json({ error: "Servicio Muse no configurado correctamente." }, 503); }
 
   try {
     const result = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${secret}` },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${secret}`,
+        "X-Muse-User-Id": session.user.id,
+        "X-Muse-User-Signature": createHmac("sha256", secret).update(session.user.id).digest("hex"),
+      },
       body: JSON.stringify({ ...body, userId: session.user.id }),
       cache: "no-store",
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(45000),
     });
     // Never return an upstream exception, stack trace, cookies, tokens or arbitrary headers.
     if (!result.ok) return json({ error: result.status === 429 ? "Demasiadas solicitudes. Espera un momento." : "No pudimos abrir tu navegador de Muse." }, result.status === 429 ? 429 : 502);
