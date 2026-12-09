@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio autónomo · AgenticOS</title>
+  <link rel="stylesheet" href="assets.css">
+  <style>
+    .lab-hero{display:flex;gap:24px;align-items:center;justify-content:space-between}.lab-hero h2{font-size:clamp(1.5rem,3vw,2.6rem);line-height:1.08;margin:.35em 0}.lab-hero p{max-width:720px}.lab-mark{font:700 clamp(3rem,7vw,6rem)/1 monospace;color:#2EF59B;opacity:.7;letter-spacing:-.08em}.lab-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}.lab-tab{text-align:left;padding:18px;border:1px solid #263831;border-radius:14px;background:#0C1310;color:#9AA9A3;cursor:pointer;font:inherit}.lab-tab strong{display:block;color:#F5F7F4;font-size:1rem;margin-top:7px}.lab-tab[aria-selected=true]{border-color:#2EF59B;background:#10251C;box-shadow:inset 0 -3px #2EF59B}.lab-tab:focus-visible,.lab-main select:focus-visible,.lab-main button:focus-visible{outline:2px solid #2EF59B;outline-offset:4px}.lab-workspace{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.3fr);gap:20px}.lab-form{display:grid;gap:18px}.lab-form label{display:block;font-weight:600;margin-bottom:7px}.lab-form select,.lab-form textarea{box-sizing:border-box;width:100%;background:#070B0B;border:1px solid #33463C;color:#F5F7F4;border-radius:9px;padding:12px;font:inherit}.lab-form textarea{min-height:88px;resize:vertical}.lab-field-hint{margin:7px 0 0;font-size:.82rem;color:#9AA9A3}.lab-path{list-style:none;padding:0;margin:22px 0;display:flex;gap:10px;align-items:stretch}.lab-path li{border:1px solid #263831;border-radius:10px;padding:12px;flex:1;min-width:0;position:relative;font-size:.86rem}.lab-path li+li:before{content:'→';position:absolute;left:-12px;top:18px;color:#2EF59B}.lab-path span{display:block;font:600 .66rem monospace;color:#2EF59B;letter-spacing:.08em;margin-bottom:6px}.lab-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.lab-stat{border:1px solid #263831;background:#090F0C;padding:14px;border-radius:10px}.lab-stat b{display:block;font-size:1.8rem;line-height:1.2;color:#F5F7F4}.lab-stat span{display:block;font-size:.75rem;color:#9AA9A3;margin-top:5px}.lab-table-wrap{overflow:auto;margin:16px 0;border:1px solid #263831;border-radius:10px}.lab-table{width:100%;border-collapse:collapse;font-size:.8rem;white-space:nowrap}.lab-table th,.lab-table td{text-align:left;padding:11px 12px;border-bottom:1px solid #203027}.lab-table th{color:#9AA9A3;font-weight:500;background:#0D1711}.lab-table tbody tr:last-child td{border-bottom:0}.lab-pass{color:#2EF59B}.lab-warn{color:#F5C56D}.lab-fail{color:#FF9E96}.lab-log{list-style:none;padding:0;font:.77rem/1.8 ui-monospace,SFMono-Regular,monospace;margin:15px 0;max-height:280px;overflow:auto}.lab-log li{border-bottom:1px solid #17251C;padding:6px 0;overflow-wrap:anywhere}.lab-log em{font-style:normal;color:#9AA9A3;margin-right:8px}.lab-empty{padding:28px 16px;border:1px dashed #33463C;border-radius:12px;color:#9AA9A3;text-align:center}.lab-result:empty{display:none}.lab-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:#9AA9A3}.lab-badge{font-size:.7rem;color:#2EF59B;display:block;min-height:1em;margin-top:9px}.lab-metadata{font-size:.75rem;color:#9AA9A3;overflow-wrap:anywhere}.lab-main details{border-top:1px solid #263831;padding-top:14px;margin-top:20px}.lab-main summary{cursor:pointer;color:#C6D9CD;padding:6px 0}.lab-main [hidden]{display:none!important}.lab-main .notice{line-height:1.5}.lab-run-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+    @media(max-width:900px){.lab-workspace{grid-template-columns:1fr}.lab-mark{display:none}.lab-tabs{gap:7px}.lab-tab{padding:12px}.lab-tab strong{font-size:.88rem}}
+    @media(max-width:540px){.lab-tabs{grid-template-columns:1fr}.lab-tab{display:grid;grid-template-columns:48px 1fr;column-gap:8px}.lab-tab strong{margin:0}.lab-badge{grid-column:2;margin-top:4px}.lab-path{gap:7px}.lab-path li{padding:10px 7px;font-size:.73rem}.lab-path li+li:before{left:-9px}.lab-stat b{font-size:1.35rem}.lab-stat{padding:11px}.lab-hero{padding:18px!important}}
+  </style>
+<link rel="icon" href="favicon.svg"></head>
+<body data-page="laboratorio">
+<div id="shell"></div>
+<main id="main" class="main lab-main">
+  <section class="panel lab-hero">
+    <div><p class="eyebrow">NIVEL 03 / AUTÓNOMO</p><h2>Prueba. Observa. Corrige.</h2><p class="muted">Un flujo puede terminar y aun así fallar a tu negocio. Cambia sus reglas y mira qué ocurre con el tiempo, los reintentos y la calidad.</p><span class="chip">Datos ficticios · ejecución local</span></div><div class="lab-mark" aria-hidden="true">03↗</div>
+  </section>
+  <p class="notice small">Cada prueba aprobada completa <strong>Experimenta</strong> del acertijo (+25 XP de práctica, una sola vez). Siete días simulados no son siete días de operación real y no verifican ninguna misión del roadmap.</p>
+  <div class="lab-tabs" role="tablist" aria-label="Escenarios de laboratorio">
+    <button class="lab-tab" id="tab-horario" role="tab" aria-selected="true" aria-controls="panel-horario" data-lab-tab="horario"><span class="eyebrow">01 / RELOJ</span><strong>Sin el botón humano</strong><span class="lab-badge" data-badge="AC-N3-01"></span></button>
+    <button class="lab-tab" id="tab-reintento" role="tab" aria-selected="false" aria-controls="panel-reintento" tabindex="-1" data-lab-tab="reintento"><span class="eyebrow">02 / ECO</span><strong>Una solicitud, un efecto</strong><span class="lab-badge" data-badge="AC-N3-02"></span></button>
+    <button class="lab-tab" id="tab-impacto" role="tab" aria-selected="false" aria-controls="panel-impacto" tabindex="-1" data-lab-tab="impacto"><span class="eyebrow">03 / VALOR</span><strong>Más allá del verde</strong><span class="lab-badge" data-badge="AC-N3-03"></span></button>
+  </div>
+
+  <section id="panel-horario" role="tabpanel" aria-labelledby="tab-horario">
+    <div class="section-head"><div><p class="eyebrow">AC-N3-01 · M-AUT-1</p><h2>El empleado que necesita despertador humano</h2></div></div>
+    <p class="muted">Un negocio en Cancún necesita un reporte cada día a las 07:00. El día 4 recibe una fuente con 31 horas de antigüedad. Configura qué ocurrirá durante una semana de ensayo.</p>
+    <ol class="lab-path" aria-label="Etapas del flujo"><li><span>01 · DISPARADOR</span>¿Quién inicia?</li><li><span>02 · VALIDACIÓN</span>¿Datos vigentes?</li><li><span>03 · ENTREGA</span>¿Resultado revisable?</li></ol>
+    <div class="lab-workspace">
+      <form id="schedule-form" class="panel lab-form">
+        <div><label for="trigger">Inicio del flujo</label><select id="trigger" name="trigger"><option value="manual">Cuando escribo «haz el reporte»</option><option value="scheduled">Programación diaria en segundo plano</option></select></div>
+        <div><label for="timezone">Zona horaria de las 07:00</label><select id="timezone" name="timezone"><option value="UTC">UTC</option><option value="America/Cancun">America/Cancun · hora del negocio</option><option value="America/Mexico_City">America/Mexico_City</option></select><p class="lab-field-hint">El cliente espera el reporte a las 07:00 de Cancún, no a las 07:00 de cualquier reloj.</p></div>
+        <div><label for="freshness">Antigüedad máxima aceptable</label><select id="freshness" name="freshness"><option value="none">No comprobarla</option><option value="2">2 horas</option><option value="24">24 horas</option></select></div>
+        <div><label for="stale-policy">Si la fuente supera ese límite</label><select id="stale-policy" name="stalePolicy"><option value="deliver">Entregar de todos modos</option><option value="refresh">Volver a obtenerla y validar antes de entregar</option><option value="pause">Pausar la entrega y alertar al responsable</option></select></div>
+        <div class="lab-run-actions"><button class="btn" type="submit">Simular 7 días <span aria-hidden="true">↗</span></button><button class="btn ghost" type="reset">Restablecer controles</button></div>
+      </form>
+      <div class="panel"><div class="section-head"><h3>Registro de la semana</h3><span class="chip">SIMULACIÓN</span></div><div id="schedule-output" class="lab-empty">La primera ejecución mostrará la hora local, la edad de los datos y el resultado de cada día.</div><div id="schedule-feedback" class="feedback lab-result" aria-live="polite"></div><a class="btn secondary small" style="margin-top:14px;margin-right:8px" href="retos.html?id=AC-N3-01">Volver a esta llave →</a><button class="btn secondary small" type="button" data-export="AC-N3-01" hidden>Descargar prueba JSON</button></div>
+    </div>
+  </section>
+
+  <section id="panel-reintento" role="tabpanel" aria-labelledby="tab-reintento" hidden>
+    <div class="section-head"><div><p class="eyebrow">AC-N3-02 · M-AUT-2 / M-AUT-3</p><h2>El eco que cuesta dinero</h2></div></div>
+    <p class="muted">La solicitud ficticia PED-041 llegó dos veces porque se perdió la confirmación. Prueba tu regla en dos casos: el pedido ya existe y el estado del sistema externo no puede consultarse.</p>
+    <ol class="lab-path" aria-label="Etapas de recuperación"><li><span>01 · RECEPCIÓN</span>Mismo PED-041</li><li><span>02 · CONSULTA</span>¿Qué ocurrió?</li><li><span>03 · DECISIÓN</span>Recuperar o pausar</li></ol>
+    <div class="lab-workspace">
+      <form id="retry-form" class="panel lab-form">
+        <div><label for="retry-strategy">Regla al recibir un evento repetido</label><select id="retry-strategy" name="strategy"><option value="new">Crear otra operación y ejecutarla</option><option value="ignore">Ignorarlo sin comprobar nada</option><option value="stable">Conservar el ID y consultar el estado de esa operación</option></select></div>
+        <div><label for="uncertain-policy">Si no puedo comprobar el resultado</label><select id="uncertain-policy" name="uncertain"><option value="again">Volver a ejecutar para asegurarme</option><option value="done">Marcarlo como completado</option><option value="hold">Conservarlo pendiente y alertar a una persona</option></select></div>
+        <p class="notice small">La prueba no envía mensajes, crea pedidos ni realiza cobros reales. El segundo caso mantiene la incertidumbre: no inventa un resultado para pintar el tablero de verde.</p>
+        <div class="lab-run-actions"><button class="btn" type="submit">Provocar el reintento <span aria-hidden="true">↗</span></button><button class="btn ghost" type="reset">Restablecer controles</button></div>
+      </form>
+      <div class="panel"><div class="section-head"><h3>Recepciones ≠ acciones</h3><span class="chip">SIMULACIÓN</span></div><div id="retry-output" class="lab-empty">Ejecuta la prueba para ver los efectos confirmados y la respuesta ante un estado desconocido.</div><div id="retry-feedback" class="feedback lab-result" aria-live="polite"></div><a class="btn secondary small" style="margin-top:14px;margin-right:8px" href="retos.html?id=AC-N3-02">Volver a esta llave →</a><button class="btn secondary small" type="button" data-export="AC-N3-02" hidden>Descargar prueba JSON</button></div>
+    </div>
+  </section>
+
+  <section id="panel-impacto" role="tabpanel" aria-labelledby="tab-impacto" hidden>
+    <div class="section-head"><div><p class="eyebrow">AC-N3-03 · M-AUT-4</p><h2>Todo está verde y nada mejora</h2></div></div>
+    <p class="muted">El flujo terminó todas sus tareas. Ahora debes decidir si está ayudando. Hay 12 registros de salida, pero solo 10 solicitudes distintas: dos reintentos repitieron respuestas rápidas y correctas.</p>
+    <div class="lab-workspace">
+      <form id="impact-form" class="panel lab-form">
+        <div><label for="metric">Resultado principal a evaluar</label><select id="metric" name="metric"><option value="completed">Tareas técnicas terminadas</option><option value="acceptance">Borradores aceptados sin corrección importante</option><option value="latency">Tiempo hasta respuesta revisada al cliente</option></select></div>
+        <div><label for="count-unit">Unidad de conteo</label><select id="count-unit" name="unit"><option value="records">Cada registro, incluidos los duplicados</option><option value="requests">Cada solicitud única por su ID</option></select></div>
+        <div><label for="comparison">Comparación</label><select id="comparison" name="comparison"><option value="none">Solo los resultados actuales</option><option value="baseline">Línea base del mismo canal y tipo de solicitud</option></select></div>
+        <div><label for="impact-decision">Decisión que tomarías</label><select id="impact-decision" name="decision"><option value="scale">Escalar: todo terminó correctamente</option><option value="adjust">Ajustar y volver a medir</option><option value="pause">Pausar la entrega automática y revisar</option></select></div>
+        <div><label for="impact-evidence">Dato que respalda la decisión</label><select id="impact-evidence" name="evidence"><option value="">Selecciona el resultado que observas</option><option value="execution">El 100% de las tareas terminó: eso demuestra utilidad</option><option value="deterioration">La aceptación cayó de 80% a 40% y la espera subió de 32 a 48 minutos</option><option value="volume">Hay 12 registros: se ayudó a 12 clientes distintos</option><option value="improvement">La calidad aumentó y el cliente recibió respuesta antes</option></select><p class="lab-field-hint">Esta elección sí se comprueba contra los datos del ensayo.</p></div>
+        <div><label for="impact-reason">Tu reflexión sobre la decisión (opcional)</label><textarea id="impact-reason" name="reason" placeholder="¿Cómo aplicarías este criterio a una tarea de tu negocio?" maxlength="600"></textarea><p class="lab-field-hint">Se guarda como reflexión personal. Su longitud y contenido no conceden XP.</p></div>
+        <div class="lab-run-actions"><button class="btn" type="submit">Abrir el tablero realista <span aria-hidden="true">↗</span></button><button class="btn ghost" type="reset">Restablecer controles</button></div>
+      </form>
+      <div class="panel"><div class="section-head"><h3>Ejecución, calidad e impacto</h3><span class="chip">DATOS FICTICIOS</span></div><div id="impact-output" class="lab-empty">El tablero separará el éxito técnico de la calidad y del tiempo que espera el cliente.</div><div id="impact-feedback" class="feedback lab-result" aria-live="polite"></div><a class="btn secondary small" style="margin-top:14px;margin-right:8px" href="retos.html?id=AC-N3-03">Volver a esta llave →</a><button class="btn secondary small" type="button" data-export="AC-N3-03" hidden>Descargar prueba JSON</button><details><summary>Inspeccionar los registros de prueba</summary><p class="small muted">Mismo canal y tipo de solicitud. Diez casos por periodo; los reintentos añadidos no representan nuevos clientes. Son muestras didácticas, no resultados de tu negocio.</p><div id="impact-dataset"></div></details></div>
+    </div>
+  </section>
+  <p class="lab-metadata">Tus configuraciones y resultados se guardan en este navegador. El JSON exportado lleva la etiqueta <strong>simulado</strong>. Ninguna acción de este laboratorio conecta Muse ni programa tareas fuera de esta página.</p>
+</main>
+<script src="data.js"></script><script src="core.js"></script><script src="laboratorio.js"></script>
+</body>
+</html>

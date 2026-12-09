@@ -1,0 +1,10 @@
+{
+  "id": "agenticos-las-12-llaves",
+  "version": "1.0.0",
+  "mode": "practica_local",
+  "entry": "index.html",
+  "pages": ["index.html", "retos.html", "boveda.html", "fuentes.html", "laboratorio.html", "ecosistema.html", "guiones.html"],
+  "max_practice_xp": 1200,
+  "official_progress_modified": false,
+  "network_dependencies": []
+}

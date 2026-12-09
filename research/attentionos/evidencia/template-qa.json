@@ -1,0 +1,22 @@
+{
+  "review_date": "2026-12-08",
+  "source": "Observed output of local Chromium headless verification by template agent",
+  "desktopViewport": {
+    "width": 1365,
+    "height": 1000
+  },
+  "mobileViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "desktopOverflow": false,
+  "mobileOtoOverflow": false,
+  "mobileLandingOverflow": false,
+  "revisionVisible": true,
+  "otoVisible": true,
+  "dialogVisible": true,
+  "skipVisible": true,
+  "formMessage": "Simulación completada. No se ha reservado una plaza, enviado correo ni guardado información. En producción, este estado aparecería tras confirmar el registro en el servidor.",
+  "errors": [],
+  "exit_code": 0
+}

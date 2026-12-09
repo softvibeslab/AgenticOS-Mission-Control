@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://attentionos.ai",
+      "title": "AttentionOS: oferta principal",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": 2,
+      "url": "https://training.attentionos.ai/opt-in-jake",
+      "title": "Landing solicitada",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": 3,
+      "url": "https://jake-colton-webinar.vercel.app/jake/oto",
+      "title": "Página de upgrade VIP",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": 4,
+      "url": "https://player.mux.com/PNiKLEnBfEoHLjT82QZ7usi9HK9YxeWnGJ7ySXUVYsg",
+      "title": "Mensaje de Jake: reproductor Mux",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": 5,
+      "url": "https://attentionos.ai/media/factory-loop.mp4",
+      "title": "Animación de portada",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": 6,
+      "url": "https://attentionos.ai/legal/terms",
+      "title": "Términos de AttentionOS",
+      "accessed": "2026-12-08"
+    },
+    {
+      "id": 7,
+      "url": "https://attentionos.ai/legal/refunds",
+      "title": "Política de devolución de AttentionOS",
+      "accessed": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "baseline_conversion_rate": 0.05,
+    "minimum_detectable_effect_relative": 0.2,
+    "expected_variant_conversion_rate": 0.06,
+    "significance_level_alpha": 0.05,
+    "statistical_power": 0.8
+  },
+  "z_scores": {
+    "z_alpha_2": 1.96,
+    "z_beta": 0.8416
+  },
+  "results": {
+    "sample_size_per_variation": 8155,
+    "total_sample_size": 16310,
+    "absolute_lift": 0.01,
+    "relative_lift_pct": 20.0
+  },
+  "formula": "n = (Z_\u03b1/2 + Z_\u03b2)\u00b2 \u00d7 (p1(1\u2212p1) + p2(1\u2212p2)) / (p2\u2212p1)\u00b2  [two-proportion z-test, two-tailed]",
+  "assumptions": [
+    "Two-tailed test (detecting lift in either direction)",
+    "Independent samples (no within-subject correlation)",
+    "Fixed horizon (not sequential / always-valid)",
+    "Binomial outcome (conversion yes/no)",
+    "No novelty effect correction applied"
+  ],
+  "duration": {
+    "daily_traffic_both_variants": 2000,
+    "estimated_days": 9,
+    "estimated_weeks": 1.3,
+    "note": "Assumes traffic is evenly split 50/50 between control and variant. Add ~10\u201320% buffer for weekday/weekend variance."
+  },
+  "score": {
+    "design_quality_score": 100,
+    "score_interpretation": "Excellent",
+    "issues": [
+      "No major design issues detected."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "review_date": "2026-12-08",
+  "note": "Fingerprints of public HTML inspected. Raw HTML left in temporary workspace, not distributed.",
+  "files": [
+    {
+      "artifact": "home",
+      "bytes": 70347,
+      "sha256": "c3d6f820d1e031a51fe86ac93e2a1409d0991be1f72094aa5de0b2aaf50e3d00"
+    },
+    {
+      "artifact": "landing",
+      "bytes": 94298,
+      "sha256": "9eb97de63705bc0f158c517fd035062d3c9d526330b54d8f1188e8d5794774a4"
+    },
+    {
+      "artifact": "landing-iframe",
+      "bytes": 25991,
+      "sha256": "5cfdfc58ad0d06c15e24e18fc65176b90c526639a8ea695140ba0d7cfa86febe"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "review_date": "2026-12-08",
+  "timezone": "America/Cancun",
+  "method": "Public HTML, native browser AX and screenshot inspection, full local audio ASR, sampled frames",
+  "landing_wrapper": "https://training.attentionos.ai/opt-in-jake",
+  "landing_content": "https://jake-colton-webinar.vercel.app/jake/oto/",
+  "videos": [
+    {
+      "name": "jake",
+      "source": "https://player.mux.com/PNiKLEnBfEoHLjT82QZ7usi9HK9YxeWnGJ7ySXUVYsg",
+      "download_sha256": "4026b72c6fa559eec330ced4489840ae0f310e30f85be283795e5f4af903907e",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 854,
+            "height": 480,
+            "duration": "81.515000"
+          },
+          {
+            "codec_type": "audio",
+            "duration": "81.557333"
+          }
+        ],
+        "format": {
+          "duration": "81.557333",
+          "size": "6208860"
+        }
+      },
+      "local_file": "videos/jake-vip-upgrade.mp4",
+      "decode_validation": {
+        "command": "ffmpeg -v error -xerror -i FILE -f null -",
+        "exit_code": 0,
+        "errors": [],
+        "scope": "complete source file decode; delivered file hash identical"
+      }
+    },
+    {
+      "name": "factory",
+      "source": "https://attentionos.ai/media/factory-loop.mp4",
+      "download_sha256": "b10f80f711aecc61c531a23bcb8e60697c4a86c056f2f56d6181b6d22d5bac3b",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "duration": "8.000000",
+            "side_data_list": [
+              {}
+            ]
+          }
+        ],
+        "format": {
+          "duration": "8.000000",
+          "size": "1345642"
+        }
+      },
+      "local_file": "videos/homepage-factory-loop.mp4",
+      "decode_validation": {
+        "command": "ffmpeg -v error -xerror -i FILE -f null -",
+        "exit_code": 0,
+        "errors": [],
+        "scope": "complete source file decode; delivered file hash identical"
+      }
+    }
+  ],
+  "limits": [
+    "No course access or purchase; no registration submitted",
+    "No official subtitle track advertised by inspected HLS manifest",
+    "ASR name and recording phrase uncertain; omitted from digest",
+    "HLS download emitted some video NAL warnings; resulting streams extend to 81.56s",
+    "Full transcripts are not included; both analyzed video files are included in videos/ at user request"
+  ],
+  "transcription": {
+    "engine": "mlx-whisper",
+    "model": "mlx-community/whisper-large-v3-turbo",
+    "language": "en",
+    "audio_duration_seconds": 81.557313,
+    "processing": "local, offline cached model",
+    "coverage": "complete audio, 0:00 through final sign-off",
+    "timestamp_precision": "approximate ASR segment boundaries",
+    "price_check": "independent 63–71s ASR excerpt and embedded visual subtitle at 65s"
+  }
+}

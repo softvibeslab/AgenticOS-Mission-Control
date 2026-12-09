@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+  <title>Mi bóveda de contexto · AgenticOS</title>
+  <link rel="stylesheet" href="assets.css">
+  <style>
+    body[data-page="boveda"] .vault-overview{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin-bottom:24px}
+    body[data-page="boveda"] .vault-count{font-size:clamp(2.6rem,7vw,4.5rem);font-weight:800;line-height:1;color:#2ef59b;letter-spacing:-.06em;margin:16px 0}
+    body[data-page="boveda"] .vault-count span{color:#7d8f85;font-size:.4em;letter-spacing:0;font-weight:500}
+    body[data-page="boveda"] .vault-dots{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0}
+    body[data-page="boveda"] .vault-dot{height:7px;border-radius:6px;background:#26362d}
+    body[data-page="boveda"] .vault-dot.complete{background:#2ef59b}
+    body[data-page="boveda"] .context-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    body[data-page="boveda"] .context-card{border:1px solid #293b32;border-radius:16px;padding:22px;background:#101813;min-width:0}
+    body[data-page="boveda"] .context-card:focus-within{border-color:#2ef59b}
+    body[data-page="boveda"] .context-label{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;margin-bottom:12px}
+    body[data-page="boveda"] .field-index{font:500 .72rem ui-monospace,monospace;color:#2ef59b;border:1px solid #315b43;border-radius:7px;padding:5px 7px}
+    body[data-page="boveda"] .context-card p{font-size:.9rem;color:#9aa9a3;line-height:1.65;min-height:3em}
+    body[data-page="boveda"] textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;background:#080f0b;color:#f5f7f4;border:1px solid #34483b;border-radius:10px;padding:13px;font:inherit;line-height:1.6;min-height:150px;outline-offset:3px}
+    body[data-page="boveda"] textarea:focus-visible{outline:2px solid #2ef59b}
+    body[data-page="boveda"] textarea::placeholder{color:#798c80}
+    body[data-page="boveda"] .field-foot{display:flex;justify-content:space-between;gap:12px;font-size:.72rem;color:#8c9f93;margin-top:9px}
+    body[data-page="boveda"] .savebar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1px solid #355a42;background:#13231a;border-radius:14px;padding:18px;margin-bottom:8px}
+    body[data-page="boveda"] .savebar .actions{display:flex;gap:10px;flex-wrap:wrap}
+    body[data-page="boveda"] .export-panel{margin-top:28px}
+    body[data-page="boveda"] .preview-tabs{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+    body[data-page="boveda"] .preview-tabs button[aria-pressed="true"]{border-color:#2ef59b;color:#2ef59b;background:#16291d}
+    body[data-page="boveda"] #context-preview{min-height:330px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:.82rem;white-space:pre-wrap}
+    body[data-page="boveda"] .export-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    body[data-page="boveda"] .privacy-note{border-left:2px solid #2ef59b;padding-left:18px;line-height:1.7}
+    body[data-page="boveda"] .vault-helper{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+    body[data-page="boveda"] button:focus-visible{outline:2px solid #2ef59b;outline-offset:4px}
+    body[data-page="boveda"] [hidden]{display:none!important}
+    @media(max-width:850px){body[data-page="boveda"] .vault-overview,body[data-page="boveda"] .context-form,body[data-page="boveda"] .vault-helper{grid-template-columns:1fr}body[data-page="boveda"] .context-card p{min-height:0}body[data-page="boveda"] .savebar .actions{width:100%}}
+  </style>
+<link rel="icon" href="favicon.svg"></head>
+<body data-page="boveda">
+  <div id="shell"></div>
+  <main id="main" class="main">
+    <section class="panel vault-overview" aria-labelledby="vault-overview-title">
+      <div><p class="eyebrow">EL NEGOCIO DETRÁS DE LOS RETOS</p><h2 id="vault-overview-title">Un contexto que puedes revisar.</h2><p class="muted">Completa lo que sabes y deja visibles las dudas. Estos ocho apartados preparan una ficha útil para trabajar con tu asistente.</p><div class="vault-count" id="vault-count">0 <span>/ 8 apartados con texto</span></div><div class="vault-dots" id="vault-dots" aria-hidden="true"></div><p class="small muted" id="completeness-status" aria-live="polite">Sin contexto todavía.</p></div>
+      <div class="privacy-note"><p><strong>Guardado local, bajo tu control.</strong></p><p class="muted">Los datos se guardan en este navegador únicamente al pulsar «Guardar contexto». No se envían a Hermes ni a Muse. Este prototipo no cifra el almacenamiento local; evita secretos, contraseñas y datos personales de clientes.</p><p class="small muted">La completitud mide apartados con texto. No mide calidad, no acredita dominio y no suma XP.</p><button class="btn secondary" id="load-example" type="button">Explorar con un ejemplo ficticio</button></div>
+    </section>
+    <form id="context-form" class="context-form" autocomplete="off" aria-label="Ficha de contexto del negocio">
+      <div id="context-fields" style="display:contents"></div>
+      <div class="savebar"><div><strong id="save-label">Sin cambios pendientes</strong><p class="small muted" id="save-description">Edita los apartados y guarda cuando estén listos.</p></div><div class="actions"><button class="btn secondary" type="button" id="restore-saved">Recuperar lo guardado</button><button class="btn" type="submit" id="save-context">Guardar contexto</button></div></div>
+    </form>
+    <div class="feedback" id="save-feedback" role="status" aria-live="polite" hidden></div>
+    <section class="panel export-panel" aria-labelledby="export-title"><p class="eyebrow">LLEVA TU CONTEXTO CONTIGO</p><h2 id="export-title">Tu ficha. Tu siguiente conversación.</h2><p class="muted">La vista previa usa exactamente el texto que estás editando. Copiar o exportar no guarda los cambios ni inicia una conversación externa.</p><div class="preview-tabs" aria-label="Tipo de documento"><button class="btn secondary" id="preview-ficha" type="button" aria-pressed="true">Ficha del negocio</button><button class="btn secondary" id="preview-muse" type="button" aria-pressed="false">Prompt para Muse</button></div><label class="small muted" for="context-preview" id="preview-label">Vista previa de la ficha</label><textarea id="context-preview" readonly spellcheck="false"></textarea><p class="small muted" id="preview-state"></p><div class="export-actions"><button class="btn" id="copy-preview" type="button">Copiar ficha</button><button class="btn secondary" id="download-preview" type="button">Descargar ficha .md</button><button class="btn ghost" id="download-json" type="button">Exportar contexto .json</button></div><p class="small muted" id="copy-status" role="status" aria-live="polite"></p></section>
+    <div class="vault-helper"><section class="panel"><h3>Cómo usarlo con Muse</h3><p class="muted">Selecciona «Prompt para Muse», revísalo y cópialo. Abre tu conversación habitual y pega el texto solo si quieres compartirlo allí. El prompt pide un borrador contextualizado y separa los datos faltantes de los hechos.</p><p class="small muted">No necesitas compartir tokens ni credenciales. Aquí no se comprueba ninguna conexión.</p></section><section class="panel"><h3>Un buen contexto puede tener huecos.</h3><p class="muted">Escribe «por confirmar» cuando un dato sea provisional. Describe a tu cliente por rol y necesidad. Para las promesas comerciales, registra qué fuente y versión las respaldan.</p><a class="btn ghost" href="fuentes.html">Practicar criterio con fuentes →</a></section></div>
+  </main>
+  <script src="data.js"></script><script src="core.js"></script><script src="boveda.js"></script>
+</body>
+</html>

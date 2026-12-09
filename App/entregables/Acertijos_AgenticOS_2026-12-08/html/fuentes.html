@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Laboratorio de fuentes · AgenticOS</title>
+  <link rel="stylesheet" href="assets.css">
+  <style>
+    body[data-page="fuentes"] .case-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+    body[data-page="fuentes"] .case-tab{background:#101816;border:1px solid #2b3933;color:#f5f7f4;text-align:left;border-radius:14px;padding:18px;cursor:pointer;font:inherit;min-height:105px}
+    body[data-page="fuentes"] .case-tab[aria-pressed="true"]{border-color:#2ef59b;box-shadow:inset 0 3px #2ef59b;background:#12231b}
+    body[data-page="fuentes"] .case-tab span{display:block;color:#9aa9a3;font-size:.75rem;letter-spacing:.1em;margin-bottom:10px}
+    body[data-page="fuentes"] .case-tab strong{font-size:1rem}
+    body[data-page="fuentes"] .case-banner{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:24px}
+    body[data-page="fuentes"] .case-number{font-size:clamp(2.6rem,7vw,5rem);line-height:1;font-weight:800;color:#2ef59b;opacity:.6;letter-spacing:-.06em}
+    body[data-page="fuentes"] .source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:20px 0 28px}
+    body[data-page="fuentes"] .source-card{border:1px solid #293b32;border-radius:16px;background:linear-gradient(135deg,#15211b,#0d1411);padding:20px;min-width:0;position:relative;overflow:hidden}
+    body[data-page="fuentes"] .source-card:before{content:"";position:absolute;width:42px;height:3px;background:#2ef59b;top:0;left:20px}
+    body[data-page="fuentes"] .source-card h3{margin:12px 0;font-size:1rem}
+    body[data-page="fuentes"] .source-card p{font-size:.9rem;line-height:1.65;overflow-wrap:anywhere}
+    body[data-page="fuentes"] .source-card details{border-top:1px solid #2a3a32;padding-top:12px;margin-top:16px;color:#9aa9a3;font-size:.85rem;line-height:1.6}
+    body[data-page="fuentes"] .source-card summary{cursor:pointer;color:#c5e3d2;min-height:28px}
+    body[data-page="fuentes"] .question{border:0;border-top:1px solid #293a32;padding:24px 0;margin:0;min-width:0}
+    body[data-page="fuentes"] .question legend{font-weight:650;line-height:1.6;padding:0 0 10px;float:left;width:100%}
+    body[data-page="fuentes"] .choices{display:grid;gap:9px;clear:both}
+    body[data-page="fuentes"] .choice{display:flex;gap:12px;align-items:flex-start;border:1px solid #293a32;border-radius:11px;padding:14px;background:#0b120e;cursor:pointer;line-height:1.5}
+    body[data-page="fuentes"] .choice:has(input:checked){border-color:#2ef59b;background:#12261a}
+    body[data-page="fuentes"] .choice input{flex-shrink:0;width:17px;height:17px;margin-top:3px;accent-color:#2ef59b}
+    body[data-page="fuentes"] .choice:focus-within{outline:2px solid #2ef59b;outline-offset:3px}
+    body[data-page="fuentes"] .question-note{padding:12px 15px;border-left:3px solid #e7b868;background:#241d12;margin-top:12px;border-radius:0 8px 8px 0;line-height:1.6;font-size:.9rem}
+    body[data-page="fuentes"] .question-note.good{border-color:#2ef59b;background:#10251a}
+    body[data-page="fuentes"] .lab-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+    body[data-page="fuentes"] .lab-bottom .actions{display:flex;flex-wrap:wrap;gap:10px}
+    body[data-page="fuentes"] .verdict{margin-top:22px;line-height:1.65}
+    body[data-page="fuentes"] .transfer{margin-top:26px;border:1px dashed #3d5c49;padding:20px;border-radius:14px;line-height:1.7}
+    body[data-page="fuentes"] button:focus-visible{outline:2px solid #2ef59b;outline-offset:4px}
+    body[data-page="fuentes"] [hidden]{display:none!important}
+    @media(max-width:700px){body[data-page="fuentes"] .case-tabs{grid-template-columns:1fr}body[data-page="fuentes"] .case-tab{min-height:auto;padding:14px}body[data-page="fuentes"] .case-tab span{margin-bottom:5px}body[data-page="fuentes"] .case-number{display:none}}
+  </style>
+<link rel="icon" href="favicon.svg"></head>
+<body data-page="fuentes">
+  <div id="shell"></div>
+  <main id="main" class="main">
+    <div class="notice">Laboratorio con datos ficticios. Resuelve tres decisiones por expediente. Esta práctica suma experiencia local; no verifica una misión real ni envía mensajes.</div>
+    <nav class="case-tabs" aria-label="Expedientes del laboratorio" id="case-tabs"></nav>
+    <section class="panel" id="case-panel" aria-labelledby="case-title">
+      <div class="case-banner"><div><p class="eyebrow" id="case-kicker"></p><h2 id="case-title" tabindex="-1"></h2><p class="muted" id="case-intro"></p></div><span class="case-number" id="case-number" aria-hidden="true"></span></div>
+      <div class="section-head"><h3>La mesa de evidencias</h3><span class="chip">Abre y contrasta</span></div>
+      <div class="source-grid" id="sources"></div>
+      <form id="case-form">
+        <div id="questions"></div>
+        <div class="lab-bottom"><p class="muted small" id="attempt-status">Tres decisiones. Sin cronómetro.</p><div class="actions"><button class="btn secondary" id="retry" type="button">Limpiar decisiones</button><button class="btn" id="check" type="submit">Contrastar mi criterio →</button></div></div>
+      </form>
+      <div class="feedback verdict" id="verdict" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      <div class="transfer" id="transfer" hidden></div>
+      <div class="actions" style="margin-top:20px"><a class="btn secondary" id="back-to-key" href="retos.html?id=AC-N1-02">Volver a esta llave →</a></div>
+    </section>
+    <section class="panel" style="margin-top:24px"><p class="eyebrow">Del expediente a tu negocio</p><h2>La respuesta importa. Tu razonamiento, más.</h2><p class="muted">Después de practicar, aplica el mismo criterio a una fuente de tu negocio y documenta la decisión en el reto correspondiente. No incluyas datos personales de clientes. Un ejercicio resuelto aquí acredita una prueba controlada, no una comprobación externa.</p><div class="actions"><a class="btn secondary" href="boveda.html">Preparar mi contexto</a><a class="btn ghost" href="index.html">Volver al mapa</a></div></section>
+  </main>
+  <script src="data.js"></script><script src="core.js"></script><script src="fuentes.js"></script>
+</body>
+</html>
