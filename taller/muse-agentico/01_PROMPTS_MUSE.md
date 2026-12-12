@@ -60,7 +60,7 @@ Con lo que te conté, arma mi ficha de diagnóstico. Antes de armarla: pídeme m
   "consentimiento": { "version": "taller-2026-12-v1", "analisis_info_publica": true, "fecha": "" }
 }
 
-Deja vacío lo que no tenga, excepto nombre_preferido, correo_respuesta y fecha, que son obligatorios. No agregues campos.
+Deja vacío lo que no tenga, excepto nombre_preferido, correo_respuesta, nombre, descripcion_corta y fecha, que son obligatorios: si te falta alguno, pregúntamelo antes de armar la ficha. No agregues campos.
 ```
 
 ---
