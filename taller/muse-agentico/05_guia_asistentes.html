@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto AgenticOS con Muse</title>
+<meta name="claude:search" content="Guía para asistentes de un taller que lleva de la IA generativa a la agéntica: instalar la app AgenticOS, vincularla con Muse en WhatsApp, pedir un diagnóstico de huella digital al squad de Hermes y crear una primera automatización. Tiene pasos con casillas de avance, prompts listos para copiar y un esquema de cómo se conectan las piezas. Página oscura con verde neón, estilo kit de taller o playbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070b0b);--panel:light-dark(#f2f5f3,#111817);--panel2:light-dark(#e6ece9,#17211e);
+--line:light-dark(#d3dcd8,#25302e);--ink:light-dark(#0b1211,#f5f7f4);--mute:light-dark(#4d5c57,#8e9c98);
+--acc:light-dark(#0b7a4b,#2ef59b);--accink:light-dark(#ffffff,#04110b);--warn:light-dark(#8a5a00,#f5c76b);--warnbg:light-dark(#fff3d6,#2a2414);
+--beta:light-dark(#3a4fd0,#9aa8ff);--betabg:light-dark(#e8ebff,#1a1f38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:21px;font-weight:700}
+p{margin:.6em 0}
+a{color:var(--acc)}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere;background:var(--panel2);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;margin:0;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;color:var(--ink)}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+.mute{color:var(--mute)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:700;font-size:17px;margin-bottom:28px}
+.brand small{font-family:Inter;font-weight:500;color:var(--mute);font-size:14px}
+.prog{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:12px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .4s}
+.prog b{font-family:"Inter Tight";font-size:28px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--acc);color:var(--accink);font-weight:700;text-decoration:none;font-family:"Inter Tight";font-size:17px;margin-top:22px}
+.cta.alt{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+/* journey picture */
+.map{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,28px);position:relative;overflow:hidden}
+.map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;opacity:.35;pointer-events:none}
+.map ol{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:10px}
+.map li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.map li .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-family:"Inter Tight";font-weight:800;font-size:15px}
+.map li.done .n{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.map li strong{display:block;font-family:"Inter Tight";font-size:16.5px}
+.map li span.w{font-size:14px;color:var(--mute)}
+.who{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.who.m{color:var(--acc)}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{overflow-x:auto;display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 8px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px}
+.nav a:hover{background:var(--panel)}
+@media(max-width:900px){.nav{position:static}}
+/* prep */
+.prep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.prep div{background:var(--panel);border-radius:16px;padding:18px}
+.prep b{display:block;font-family:"Inter Tight";font-size:17px;margin-bottom:4px}
+.prep span{color:var(--mute);font-size:15px}
+/* steps */
+.steps{display:grid;gap:18px;margin-top:28px}
+.step{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+.step>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px clamp(16px,2.4vw,26px)}
+.step .big{font-family:"Inter Tight";font-weight:800;font-size:40px;color:var(--acc);line-height:1;width:58px}
+.step .body{padding:0 clamp(16px,2.4vw,26px) 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,32px)}
+.step ol,.step ul{margin:.4em 0;padding-left:1.25em}
+.step li{margin:.35em 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;margin-top:6px}
+.tag.ok{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.tag.ws{background:var(--warnbg);color:var(--warn)}
+.tag.bt{background:var(--betabg);color:var(--beta)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.prompt{display:grid;gap:8px}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.prompt .ph b{font-size:15px}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);font:600 15px Inter,sans-serif;cursor:pointer}
+.copy.ok{background:var(--acc);color:var(--accink)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{border-left:3px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px;margin-top:12px}
+.alts{display:grid;gap:14px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
+details>div{padding:0 16px 16px}
+/* architecture */
+.dark{background:light-dark(#0b1211,#111817);color:#f5f7f4;--line:#25302e;--mute:#a3b0ab;--panel:#17211e;--panel2:#1d2a26;--acc:#2ef59b;--accink:#04110b;--bg:#070b0b;--ink:#f5f7f4}
+.answer{font-family:"Inter Tight";font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.25;max-width:30ch;margin-top:18px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.trio div{background:var(--panel);border-radius:16px;padding:20px}
+.trio b{display:block;font-family:"Inter Tight";font-size:19px;margin-bottom:6px;color:var(--acc)}
+.modes{display:grid;gap:14px;margin-top:34px}
+.mode{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--panel);border-radius:16px;padding:20px;align-items:start}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14.5px;font-weight:600}
+.flow em{font-style:normal;color:var(--acc);font-weight:700}
+.mode p{margin:.5em 0 0;color:var(--mute);font-size:15px}
+.tblw{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Inter Tight";font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
+/* final */
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:24px}
+.evid{display:grid;gap:8px}
+.evid label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--panel)}
+.evid input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.rules{display:grid;gap:10px;padding:0;list-style:none;margin:0}
+.rules li{padding:14px 16px;background:var(--panel);border-radius:12px}
+.rules b{font-family:"Inter Tight"}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero,.step .body,.final,.two{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.mode{grid-template-columns:minmax(0,1fr)}.step>header{grid-template-columns:auto minmax(0,1fr)}.step>header .chk{grid-column:1/-1;justify-self:start}.cta.alt{margin-left:0}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}.map li{grid-template-columns:40px minmax(0,1fr)}.map li .n{width:40px;height:40px}.map li .who{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band" id="reto">
+ <div class="wrap hero">
+  <div>
+   <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="var(--acc)"/><circle cx="6" cy="8" r="3" fill="none" stroke="var(--acc)" stroke-width="2"/><circle cx="26" cy="8" r="3" fill="none" stroke="var(--acc)" stroke-width="2"/><circle cx="16" cy="28" r="3" fill="none" stroke="var(--acc)" stroke-width="2"/><path d="M8.3 9.7 12.5 13M23.7 9.7 19.5 13M16 21v4" stroke="var(--acc)" stroke-width="2"/></svg>
+    AgenticOS <small>by Softvibes · Kit del taller</small>
+   </div>
+   <h1>De IA generativa a agéntica, con Muse en tu WhatsApp</h1>
+   <p class="lead">Hoy pasas de pedirle respuestas a la IA a tener un sistema que trabaja por ti, con tu aprobación. Instalas AgenticOS, Muse te hace un diagnóstico, el squad de Hermes analiza tu huella digital y terminas con tu primera automatización funcionando.</p>
+   <div class="prog" aria-live="polite">
+    <b id="pct">0%</b>
+    <div class="bar" role="progressbar" aria-label="Avance del reto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+   </div>
+   <p class="mute" style="font-size:14px;margin-top:6px">Tu avance se guarda solo en este navegador.</p>
+   <a class="cta" href="#f0">Empezar por el paso 0</a><a class="cta alt" href="#prompts">Ir directo a los prompts</a>
+  </div>
+  <div class="map" aria-label="Recorrido del reto">
+   <ol id="journey">
+    <li data-s="f0"><span class="n">0</span><div><strong>Instala AgenticOS</strong><span class="w">App en tu celular, login con Google y tu proyecto</span></div><span class="who">Tú + app</span></li>
+    <li data-s="f1"><span class="n">1</span><div><strong>Diagnóstico con Muse</strong><span class="w">8 preguntas, Muse arma tu ficha</span></div><span class="who m">Muse</span></li>
+    <li data-s="f2"><span class="n">2</span><div><strong>Huella digital</strong><span class="w">Muse envía tu web y redes al squad</span></div><span class="who">Hermes</span></li>
+    <li data-s="f3"><span class="n">3</span><div><strong>Plan de acción</strong><span class="w">Muse analiza el reporte: plan de 7 días</span></div><span class="who m">Muse</span></li>
+    <li data-s="f4"><span class="n">4</span><div><strong>Conexiones</strong><span class="w">Instagram, Facebook, Gmail, Calendario</span></div><span class="who">Tú + Muse</span></li>
+    <li data-s="f5"><span class="n">5</span><div><strong>Primera automatización</strong><span class="w">Trabaja sola, tú apruebas</span></div><span class="who m">Muse</span></li>
+    <li data-s="f6"><span class="n">6</span><div><strong>Modo agéntico</strong><span class="w">Ciclo 10/80/10 y evidencia del reto</span></div><span class="who">Tú + IA</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<nav class="nav" aria-label="Secciones"><div class="scroll">
+ <a href="#antes">Antes de llegar</a><a href="#prompts">Paso a paso</a><a href="#como">Cómo se conecta todo</a><a href="#cierre">Evidencia del reto</a><a href="#ayuda">Ayuda y reglas</a>
+</div></nav>
+
+<section class="band" id="antes">
+ <div class="wrap">
+  <h2>Trae esto listo y ganas 20 minutos</h2>
+  <div class="prep">
+   <div><b>Celular con batería</b><span>Android con Chrome o iPhone con Safari, y datos o wifi.</span></div>
+   <div><b>Tu cuenta de Google</b><span>Con ella entras a AgenticOS y conectas Gmail y Calendario.</span></div>
+   <div><b>Muse funcionando</b><span>En WhatsApp, en la app Muse o en muse.ai, con tu cuenta de Meta. Comprueba que te contesta.</span></div>
+   <div><b>Tus enlaces a la mano</b><span>Página web, Instagram, Facebook, Google Maps, TikTok. Los que tengas; si no tienes, también sirve.</span></div>
+   <div><b>Una tarea que odias</b><span>Algo repetitivo que te quite tiempo cada semana. Será tu primera automatización.</span></div>
+   <div><b>El código del taller</b><span>Te lo da el facilitador al inicio. Lo usas en la app y en tu ficha.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="prompts" style="padding-top:0">
+ <div class="wrap">
+  <h2>Paso a paso</h2>
+  <p class="lead">Cada paso dice qué funciona hoy. <span class="tag ok">Disponible</span> ya está en producción. <span class="tag ws">Modo taller</span> lo activa el facilitador durante la sesión. <span class="tag bt">Beta</span> hazlo solo si el facilitador te lo indica.</p>
+
+  <div class="steps">
+
+   <article class="step" id="f0">
+    <header><span class="big">0</span><div><h3>Instala AgenticOS y cuéntale tu proyecto</h3><span class="tag ok">Disponible</span></div><label class="chk"><input type="checkbox" data-k="f0"> Hecho</label></header>
+    <div class="body">
+     <div>
+      <ol>
+       <li>Abre <a href="https://agenticapp.softvibes.cloud/instalar">agenticapp.softvibes.cloud/instalar</a> en tu celular.</li>
+       <li><b>Android:</b> toca el botón Instalar que aparece en la franja verde. <b>iPhone:</b> en Safari toca Compartir y luego Agregar a pantalla de inicio.</li>
+       <li>Abre la app desde tu pantalla de inicio y entra con Google.</li>
+       <li>Toca <b>Empezar entrevista</b> en "Cuéntame tu proyecto". En el primer paso escribe el <b>Código de taller</b>.</li>
+       <li>Llena lo obligatorio (cómo te llamas, zona horaria, nombre del proyecto, objetivo y una tarea concreta) y en la revisión final toca <b>Confirmar y guardar contexto</b>.</li>
+      </ol>
+     </div>
+     <div>
+      <p><b>Por qué importa:</b> lo que confirmes aquí es el contexto que después lee Muse, para que no tengas que repetirte. Escribe roles, no datos personales de tus clientes.</p>
+      <div class="note">La app necesita internet; no funciona sin conexión. Si el botón Instalar no aparece en Android, abre el menú de Chrome y toca Instalar app o Agregar a pantalla principal.</div>
+     </div>
+    </div>
+   </article>
+
+   <article class="step" id="f1">
+    <header><span class="big">1</span><div><h3>Arranca a Muse como tu guía y haz el diagnóstico</h3><span class="tag ok">Disponible</span></div><label class="chk"><input type="checkbox" data-k="f1"> Hecho</label></header>
+    <div class="body">
+     <div>
+      <p>Abre tu chat con Muse y pega el <b>prompt de arranque</b>. Es la receta que convierte a Muse en tu guía del reto: va por fases, pregunta una cosa a la vez y no toca tus cuentas sin tu "sí".</p>
+      <p>Muse te preguntará nombre del negocio, qué vendes y a quién, ciudad, web, redes, objetivo a 90 días, la tarea que quieres automatizar y el código del taller.</p>
+      <p>Al final pídele tu <b>ficha de diagnóstico</b> con el segundo prompt y revísala.</p>
+     </div>
+     <div class="alts">
+      <div class="prompt"><div class="ph"><b>Prompt de arranque (pégalo una sola vez)</b><button class="copy" type="button">Copiar</button></div>
+<pre>Hola Muse. Hoy hago el reto del taller AgenticOS "De IA generativa a agéntica". Quiero que seas mi guía paso a paso. Sigue estas reglas durante toda la conversación:
+
+1. Vamos por fases y no saltes ninguna: F1 Diagnóstico → F2 Huella digital → F3 Plan de acción → F4 Conexiones → F5 Primera automatización → F6 Modo agéntico.
+2. Hazme UNA pregunta a la vez y espera mi respuesta. Termina cada mensaje con una pregunta para que sigamos avanzando.
+3. Al inicio de cada fase dime en una línea: en qué fase vamos, qué vamos a lograr y cuánto falta.
+4. Nunca publiques, envíes un correo ni muevas nada en mis cuentas sin mostrarme antes el borrador y recibir un "sí" explícito.
+5. Si algo no lo puedes verificar, márcalo como [PENDIENTE]; no inventes cifras.
+6. Usa solo información pública de mi negocio. No me pidas contraseñas ni tokens por chat.
+7. Si tienes conectado AgenticOS, usa la herramienta mi_contexto para conocer mi proyecto antes de preguntarme lo que ya está ahí.
+
+Empieza con F1: preséntate en dos líneas y hazme la primera pregunta del diagnóstico.</pre></div>
+      <details><summary>Prompt para pedir la ficha de diagnóstico (JSON)</summary><div class="prompt"><div class="ph"><span></span><button class="copy" type="button">Copiar</button></div>
+<pre>Con lo que te conté, arma mi ficha de diagnóstico en formato JSON usando exactamente esta estructura y muéstramela para revisarla antes de usarla:
+
+{
+  "contrato": "agenticos.diagnostico.solicitud/v1",
+  "origen": "muse",
+  "codigo_taller": "",
+  "tarea": "analisis_completo",
+  "idioma": "es",
+  "nivel_usuario": 1,
+  "participante": { "nombre_preferido": "", "correo_respuesta": "" },
+  "input": {
+    "nombre": "", "descripcion_corta": "", "ciudad": "",
+    "web": "",
+    "redes": { "instagram": "", "facebook": "", "tiktok": "", "maps": "", "linkedin": "", "youtube": "" },
+    "objetivo_90_dias": "", "tarea_a_mejorar": ""
+  },
+  "consentimiento": { "analisis_info_publica": true, "fecha": "" }
+}
+
+Deja vacío lo que no tenga. No agregues campos.</pre></div></details>
+     </div>
+    </div>
+   </article>
+
+   <article class="step" id="f2">
+    <header><span class="big">2</span><div><h3>Muse envía tu ficha a Hermes y vuelve tu huella digital</h3><span class="tag ws">Modo taller</span></div><label class="chk"><input type="checkbox" data-k="f2"> Hecho</label></header>
+    <div class="body">
+     <div>
+      <p>El squad de Hermes (un analista que orquesta y dos consejeros: metodología Softvibes y método de contenido) revisa tu web y redes públicas y te regresa un reporte con:</p>
+      <ul>
+       <li>Lo que ya haces bien.</li>
+       <li>El estado de cada canal con cifras, fuente y fecha.</li>
+       <li>Tres a cinco fugas verificables con su arreglo.</li>
+       <li>Tres competidores de tu zona.</li>
+       <li>Tres quick wins y las preguntas que necesitan que contestes.</li>
+      </ul>
+      <p><b>Ruta A:</b> Muse lo manda por tu Gmail al correo del taller y luego busca la respuesta. Necesitas Gmail conectado en Muse (Ajustes → Conectores → Gmail).</p>
+      <p><b>Ruta B:</b> si el squad tarda o no tienes Gmail, Muse hace una primera huella él mismo con información pública.</p>
+      <div class="note">El reporte llega como <b>borrador</b>. Nada es verdad hasta que tú lo revises; corrige lo que no sea cierto.</div>
+     </div>
+     <div class="alts">
+      <div class="prompt"><div class="ph"><b>Ruta A · Enviar al squad por correo</b><button class="copy" type="button">Copiar</button></div>
+<pre>Ahora envía mi ficha al squad de Hermes para que me regrese mi análisis de huella digital. Prepara un correo desde mi Gmail así y muéstramelo antes de enviarlo:
+
+Para: «correo del taller que me dio el facilitador»
+Asunto: [AgenticOS-DIAG] «código del taller» · «nombre de mi negocio»
+Cuerpo: una línea de saludo y, debajo, la ficha JSON completa sin cambios.
+
+Cuando te diga "sí", envíalo. Después revisa mi bandeja cada vez que te lo pida buscando un correo con asunto que empiece con [AgenticOS-HUELLA].</pre></div>
+      <details><summary>Ruta B · Que Muse haga la huella digital</summary><div class="prompt"><div class="ph"><span></span><button class="copy" type="button">Copiar</button></div>
+<pre>Mientras llega el reporte de Hermes, haz tú una primera huella digital de mi negocio usando solo información pública (búscala en la web). Trabaja como un analista de marketing riguroso:
+
+1. Inventario de activos: para web, Instagram, Facebook, Google Maps y TikTok dime si está activo, abandonado, roto o no existe, con la cifra visible (seguidores, reseñas, calificación, última publicación) y la fecha en que lo viste.
+2. Tres a cinco fugas verificables: qué se observa, la evidencia (enlace) y cómo se arregla.
+3. Tres competidores de mi zona y nicho con la cifra que los hace comparables.
+4. Lo que YA hago bien (empieza por ahí).
+5. Tres quick wins ordenados de menor a mayor esfuerzo.
+6. Preguntas que necesitas que yo te conteste.
+
+Marca [PENDIENTE] todo lo que no puedas verificar. Nada de "probablemente".</pre></div></details>
+     </div>
+    </div>
+   </article>
+
+   <article class="step" id="f3">
+    <header><span class="big">3</span><div><h3>Muse analiza el reporte y arma tu plan de 7 días</h3><span class="tag ok">Disponible</span></div><label class="chk"><input type="checkbox" data-k="f3"> Hecho</label></header>
+    <div class="body">
+     <div>
+      <p>Reenvía o pega el reporte en el chat. Muse lo convierte en un plan día por día donde cada día dice qué haces tú (máximo 15 minutos), qué hace Muse y cómo sabes que quedó.</p>
+      <p>El orden de las conexiones es a propósito: primero Instagram y Facebook, porque ahí está la mayor parte de tu contexto público y es lo que más rápido da resultados; luego tu web; después Gmail y Calendario, donde vive tu operación diaria.</p>
+     </div>
+     <div class="prompt"><div class="ph"><b>Analizar el reporte y hacer el plan</b><button class="copy" type="button">Copiar</button></div>
+<pre>Este es mi reporte de huella digital. Analízalo y conviértelo en un plan de acción de 7 días para pasar de usar IA "para contestar" a tener un sistema que trabaje por mí.
+
+Formato:
+- Resumen en 3 líneas: dónde estoy, mi mayor fuga y mi mayor oportunidad.
+- Plan día por día (Día 1 a Día 7). Cada día: objetivo, qué hago yo (máx. 15 min), qué haces tú, y la evidencia de que quedó hecho.
+- El orden de conexiones debe ser: 1) Instagram y Facebook, 2) mi página web, 3) Gmail, 4) Calendario, 5) mi primera automatización.
+- Termina preguntándome si apruebo el plan o qué cambio.
+
+Si tienes AgenticOS conectado, cruza el plan con mi_contexto y mis_workflows.</pre></div>
+    </div>
+   </article>
+
+   <article class="step" id="f4">
+    <header><span class="big">4</span><div><h3>Conecta Instagram, Facebook, Gmail y Calendario</h3><span class="tag ok">Disponible</span></div><label class="chk"><input type="checkbox" data-k="f4"> Hecho</label></header>
+    <div class="body">
+     <div>
+      <ol>
+       <li>En Muse ve a <b>Ajustes → Conectores</b>.</li>
+       <li>Toca <b>Conectar</b> junto a cada servicio, lee los permisos y toca Continuar para autorizar.</li>
+       <li>Vuelve al chat y escribe "listo": Muse hace una prueba de solo lectura de cada conexión.</li>
+      </ol>
+      <p class="mute">Si usas Muse solo en WhatsApp y no ves los ajustes, abre la app Muse o muse.ai con la misma cuenta de Meta para conectar.</p>
+     </div>
+     <div class="prompt"><div class="ph"><b>Conexiones guiadas</b><button class="copy" type="button">Copiar</button></div>
+<pre>Vamos con el paso de conexiones del plan. Guíame uno por uno: Instagram, Facebook, Gmail y Calendario. Para cada uno:
+1. Dime exactamente dónde tocar para conectarlo (Ajustes → Conectores) y qué permisos voy a dar.
+2. Cuando te diga "listo", haz una prueba de solo lectura (por ejemplo: mis últimas 3 publicaciones, mis últimos 3 correos sin abrir, mis eventos de mañana) para confirmar que funciona.
+3. Explícame en una línea qué podrás hacer por mí con esa conexión.
+No hagas ninguna acción de escritura todavía.</pre></div>
+    </div>
+   </article>
+
+   <article class="step" id="f5">
+    <header><span class="big">5</span><div><h3>Crea tu primera automatización</h3><span class="tag ok">Disponible</span></div><label class="chk"><input type="checkbox" data-k="f5"> Hecho</label></header>
+    <div class="body">
+     <div>
+      <p>Elige una. Las tres trabajan solas en horario fijo, pero <b>nada sale sin tu aprobación</b>: Muse prepara, tú apruebas.</p>
+      <p><b>Radar de prospectos</b> es la recomendada para el taller: une tus redes con tu correo y se nota desde el primer día.</p>
+      <p>Pide siempre una prueba con datos reales de hoy antes de activarla.</p>
+     </div>
+     <div class="alts">
+      <div class="prompt"><div class="ph"><b>Radar de prospectos (Instagram y Facebook → Gmail)</b><button class="copy" type="button">Copiar</button></div>
+<pre>Crea mi primera automatización: cada mañana a las 8:00 revisa los mensajes y comentarios nuevos de mi Instagram y Facebook, detecta quién está preguntando por precios, citas o disponibilidad, y mándame a mi Gmail un resumen con: nombre, qué pidió, y un borrador de respuesta en mi tono. No respondas a nadie por tu cuenta: yo apruebo cada respuesta.
+Antes de activarla, muéstrame cómo va a quedar el primer resumen con datos reales de hoy y pregúntame si la activo.</pre></div>
+      <details><summary>Bandeja en orden (Gmail)</summary><div class="prompt"><div class="ph"><span></span><button class="copy" type="button">Copiar</button></div>
+<pre>Crea mi primera automatización en Gmail: cada día a las 18:00 revisa los correos del día, sepáralos en "requiere respuesta", "informativo" y "promoción", y prepárame borradores de respuesta para los de "requiere respuesta". No envíes nada sin mi "sí". Muéstrame una prueba con los correos de hoy antes de activarla.</pre></div></details>
+      <details><summary>Agenda que se cuida sola (Calendario + Gmail)</summary><div class="prompt"><div class="ph"><span></span><button class="copy" type="button">Copiar</button></div>
+<pre>Crea mi primera automatización: cada noche revisa mi calendario de mañana y, para cada cita con cliente, prepárame un borrador de correo de confirmación con hora y ubicación. Muéstrame los borradores a las 20:00 para aprobarlos. Haz una prueba con mi agenda de mañana antes de activarla.</pre></div></details>
+     </div>
+    </div>
+   </article>
+
+   <article class="step" id="f6">
+    <header><span class="big">6</span><div><h3>Entra al modo agéntico</h3><span class="tag ok">Disponible</span></div><label class="chk"><input type="checkbox" data-k="f6"> Hecho</label></header>
+    <div class="body">
+     <div>
+      <p><b>IA generativa:</b> tú preguntas, la IA contesta, tú haces el trabajo.</p>
+      <p><b>IA agéntica:</b> tú das la intención, la IA trabaja con tus herramientas y te trae resultados para aprobar.</p>
+      <p>El ciclo que usamos es <b>10/80/10</b>: tú pones el 10% de intención, la IA hace el 80% del trabajo y tú das el 10% de retroalimentación que la mejora para la siguiente vuelta.</p>
+     </div>
+     <div class="prompt"><div class="ph"><b>Cerrar el reto</b><button class="copy" type="button">Copiar</button></div>
+<pre>Ya tengo mi primera automatización. Ayúdame a cerrar el reto:
+1. Explícame con mi caso la diferencia entre lo que hacía al inicio (IA generativa) y lo que tengo ahora (IA agéntica).
+2. Aplica el ciclo 10/80/10: yo pongo el 10% de intención, tú haces el 80% de trabajo y yo doy 10% de retroalimentación. Dime qué retroalimentación necesitas de mí hoy para mejorar la automatización.
+3. Dame la evidencia del reto en una lista: conexiones activas, automatización creada, primera ejecución y qué aprobé.
+4. Propón las 3 siguientes automatizaciones que tienen más impacto según mi huella digital, ordenadas por esfuerzo.
+Termina preguntándome cuál hacemos la próxima semana.</pre></div>
+    </div>
+   </article>
+
+   <article class="step" id="mcp">
+    <header><span class="big">+</span><div><h3>Conecta AgenticOS dentro de Muse</h3><span class="tag bt">Beta</span></div><label class="chk"><input type="checkbox" data-k="mcp"> Hecho</label></header>
+    <div class="body">
+     <div>
+      <p>En la app, <b>Conecta tu Muse</b> genera un acceso personal de <b>solo lectura</b> para que Muse consulte tu contexto confirmado (<code>mi_contexto</code>) y tus workflows del Playground (<code>mis_workflows</code>). Todavía no envía mensajes ni tareas.</p>
+      <p>Muse puede crear conectores personalizados, pero conectarlo a un servidor MCP no está documentado oficialmente por Meta. Hazlo solo con el facilitador.</p>
+      <div class="note"><b>Nunca pegues el token en un mensaje de Muse ni de WhatsApp.</b> Si se filtra, en la app toca Revocar acceso y genera uno nuevo.</div>
+     </div>
+     <div class="prompt"><div class="ph"><b>Pedir el conector personalizado</b><button class="copy" type="button">Copiar</button></div>
+<pre>Quiero crear un conector personalizado para un servidor MCP remoto:
+Nombre: AgenticOS
+Transporte: HTTP streamable remoto
+URL: https://agenticapp.softvibes.cloud/api/mcp
+Autenticación: token Bearer
+No te voy a pegar el token en este chat. Si tienes un campo seguro para credenciales, ábremelo; si no, dime y lo dejamos para después.</pre></div>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="como">
+ <div class="wrap">
+  <h2>Cómo se conecta todo</h2>
+  <p class="answer">¿Script o workflow? Ni uno ni otro solo: una conversación guiada en Muse, un trabajo de fondo en Hermes y un contrato que los une.</p>
+  <div class="trio">
+   <div><b>Muse conversa</b>El prompt de arranque es el guion: pregunta, arma tu ficha, pide tu "sí" y usa tus conexiones de Instagram, Facebook, Gmail y Calendario.</div>
+   <div><b>Hermes investiga</b>El squad trabaja en segundo plano unos minutos: analiza tu presencia pública, verifica fugas con evidencia y arma el reporte.</div>
+   <div><b>Un contrato los une</b>La ida es la ficha <code>diagnostico.solicitud/v1</code> y la vuelta el reporte <code>huella_digital/v1</code>. El canal puede cambiar sin rehacer nada.</div>
+  </div>
+
+  <div class="modes">
+   <div class="mode"><div><h3>Hoy, en cualquier lugar</h3><span class="tag ok">Disponible</span></div><div><div class="flow"><span>Tú</span><em>⇄</em><span>Muse</span><em>→</em><span>Web pública</span><em>→</em><span>Huella hecha por Muse</span></div><p>Ruta B del paso 2. No depende de nadie; sirve para practicar en casa.</p></div></div>
+   <div class="mode"><div><h3>En el taller</h3><span class="tag ws">Modo taller</span></div><div><div class="flow"><span>Muse</span><em>→</em><span>Tu Gmail, con tu "sí"</span><em>→</em><span>Buzón del taller</span><em>→</em><span>Hermes · squad-analista</span><em>→</em><span>Respuesta [AgenticOS-HUELLA]</span><em>→</em><span>Muse arma tu plan</span></div><p>Un perfil de Hermes dedicado al taller, sin acceso a nada privado: solo lee información pública y responde al mismo correo.</p></div></div>
+   <div class="mode"><div><h3>Próximamente</h3><span class="tag bt">En desarrollo</span></div><div><div class="flow"><span>Muse</span><em>→</em><span>MCP de AgenticOS</span><em>→</em><span>Cola segura</span><em>→</em><span>Hermes</span><em>→</em><span>Tu bóveda en la app</span><em>→</em><span>Muse y la app</span></div><p>Muse pedirá el diagnóstico desde la conexión con AgenticOS y el reporte quedará guardado en Mi bóveda, donde el agente de la app te ayuda a validarlo.</p></div></div>
+  </div>
+
+  <div class="tblw">
+   <table class="stack">
+    <thead><tr><th>Herramienta de AgenticOS para Muse</th><th>Qué hace</th><th>Estado</th></tr></thead>
+    <tbody>
+     <tr><td><code>mi_contexto</code></td><td>Lee tu proyecto confirmado en la entrevista</td><td>Disponible (solo lectura)</td></tr>
+     <tr><td><code>mis_workflows</code></td><td>Lista tus workflows guardados en el Playground</td><td>Disponible (solo lectura)</td></tr>
+     <tr><td><code>solicitar_diagnostico</code></td><td>Pide la huella digital al squad de Hermes</td><td>Propuesta</td></tr>
+     <tr><td><code>obtener_huella</code></td><td>Trae tu reporte desde la bóveda</td><td>Propuesta</td></tr>
+     <tr><td><code>sugerencias_pendientes</code></td><td>Bandeja: ideas y resultados que Hermes dejó para ti</td><td>Propuesta</td></tr>
+     <tr><td><code>registrar_avance</code></td><td>Marca tu avance del reto en Mi ruta</td><td>Propuesta</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="two">
+   <details><summary>Ficha de ida: lo que Muse le manda a Hermes</summary><div class="prompt"><div class="ph"><span class="mute">agenticos.diagnostico.solicitud/v1 · ejemplo</span><button class="copy" type="button">Copiar</button></div>
+<pre>{
+  "contrato": "agenticos.diagnostico.solicitud/v1",
+  "origen": "muse",
+  "codigo_taller": "TALLER-DIC",
+  "tarea": "analisis_completo",
+  "idioma": "es",
+  "nivel_usuario": 1,
+  "participante": { "nombre_preferido": "Ana", "correo_respuesta": "ana@ejemplo.com" },
+  "input": {
+    "nombre": "Panadería La Espiga",
+    "descripcion_corta": "Pan artesanal y pasteles por encargo",
+    "ciudad": "Querétaro",
+    "web": "https://laespiga.ejemplo.com",
+    "redes": { "instagram": "@laespiga.ejemplo", "facebook": "", "tiktok": "", "maps": "", "linkedin": "", "youtube": "" },
+    "objetivo_90_dias": "Duplicar pedidos de pasteles por encargo",
+    "tarea_a_mejorar": "Contestar a mano los mensajes de precios"
+  },
+  "consentimiento": { "analisis_info_publica": true, "fecha": "2026-12-12" }
+}</pre><p class="mute" style="font-size:13px">Datos de ejemplo, no son un negocio real.</p></div></details>
+   <details><summary>Reporte de vuelta: lo que Hermes le regresa a Muse</summary><div class="prompt"><div class="ph"><span class="mute">agenticos.huella_digital/v1 · estructura</span><button class="copy" type="button">Copiar</button></div>
+<pre>{
+  "contrato": "agenticos.huella_digital/v1",
+  "estado": "borrador",
+  "nicho_detectado": "",
+  "resumen": "",
+  "gancho": "lo que ya hace bien, específico",
+  "activos": [
+    { "canal": "instagram", "url": "", "estado": "activo",
+      "cifras": [ { "dato": "seguidores", "valor": "", "fuente": "", "fecha": "" } ] }
+  ],
+  "fugas": [ { "titulo": "", "evidencia": "URL + qué se vio + fecha", "solucion": "", "gap_ref": "gap-001" } ],
+  "benchmark": [ { "nombre": "", "url": "", "cifra_comparable": "" } ],
+  "quick_wins": [ { "accion": "", "esfuerzo": "bajo", "impacto": "alto" } ],
+  "oportunidades_automatizacion": [ { "nombre": "", "conexiones": ["instagram", "gmail"] } ],
+  "preguntas_para_usuario": [],
+  "pendientes": ["[PENDIENTE] …"]
+}</pre></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="cierre">
+ <div class="wrap">
+  <h2>Reto cumplido cuando puedes mostrar esto</h2>
+  <div class="final">
+   <div class="evid" id="evid">
+    <label><input type="checkbox" data-k="e1"><span>AgenticOS instalada y tu proyecto confirmado en la entrevista</span></label>
+    <label><input type="checkbox" data-k="e2"><span>Tu ficha de diagnóstico revisada por ti</span></label>
+    <label><input type="checkbox" data-k="e3"><span>Tu reporte de huella digital con al menos 3 fugas y 3 quick wins</span></label>
+    <label><input type="checkbox" data-k="e4"><span>Plan de 7 días aprobado en Muse</span></label>
+    <label><input type="checkbox" data-k="e5"><span>Al menos 2 conexiones activas y probadas en Muse</span></label>
+    <label><input type="checkbox" data-k="e6"><span>Una automatización activa con aprobación humana</span></label>
+    <label><input type="checkbox" data-k="e7"><span>La lista de evidencia que te dio Muse en el paso 6</span></label>
+   </div>
+   <div>
+    <h3>Comparte tu evidencia</h3>
+    <p>Toma captura de la lista de evidencia que te dio Muse y compártela en el grupo del taller. Con eso el facilitador valida tu reto.</p>
+    <p class="mute">Lo que sigue: las 3 siguientes automatizaciones que te propuso Muse, una por semana. El ciclo 10/80/10 hace que cada una salga mejor que la anterior.</p>
+    <button class="copy" type="button" id="reset" style="margin-top:10px;border-color:var(--line);color:var(--mute)">Borrar mi avance en esta página</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ayuda" style="background:var(--panel)">
+ <div class="wrap two" style="margin-top:0">
+  <div>
+   <h2>Si algo falla</h2>
+   <div class="alts" style="margin-top:20px">
+    <details><summary>No me aparece el botón Instalar</summary><div><p>En Android abre el menú de Chrome (tres puntos) y toca Instalar app. En iPhone tiene que ser desde Safari: Compartir → Agregar a pantalla de inicio. Puedes seguir el taller desde el navegador sin instalar.</p></div></details>
+    <details><summary>Muse no ve mis conectores en WhatsApp</summary><div><p>Activa los conectores desde la app Muse o muse.ai con la misma cuenta de Meta, en Ajustes → Conectores. Luego vuelve a tu chat.</p></div></details>
+    <details><summary>No llega el reporte de Hermes</summary><div><p>El análisis tarda unos minutos. Pide a Muse que busque en tu Gmail asuntos que empiecen con [AgenticOS-HUELLA]. Si pasan 15 minutos, usa la Ruta B del paso 2 y avísale al facilitador.</p></div></details>
+    <details><summary>Muse dice que no tiene acceso a mi Instagram</summary><div><p>Revisa que la cuenta de Instagram esté vinculada a tu misma cuenta de Meta y vuelve a conectar desde Ajustes → Conectores. Mientras, Muse puede analizar tu perfil público por la web.</p></div></details>
+    <details><summary>No tengo página web ni redes</summary><div><p>Está bien. El reporte marcará esos canales como inexistentes y el plan empezará por crearlos. Tu ficha igual sirve con nombre y descripción.</p></div></details>
+    <details><summary>Muse intenta enviar algo sin preguntarme</summary><div><p>Escríbele: "Detente. Recuerda la regla 4: nada sale sin mi sí". Si ya conectaste algo que no quieres, desconéctalo en Ajustes → Conectores.</p></div></details>
+   </div>
+  </div>
+  <div>
+   <h2>Reglas del reto</h2>
+   <ul class="rules" style="margin-top:20px">
+    <li><b>Tu "sí" manda.</b> Ningún correo, publicación o respuesta sale sin que apruebes el borrador.</li>
+    <li><b>Solo información pública.</b> El squad no entra a tus cuentas; analiza lo que cualquiera puede ver.</li>
+    <li><b>Cero contraseñas y tokens en el chat.</b> Ni en Muse ni en WhatsApp. Las conexiones se autorizan en Ajustes.</li>
+    <li><b>Nada inventado.</b> Lo que no se puede verificar dice [PENDIENTE]. Toda cifra lleva fuente y fecha.</li>
+    <li><b>Tus datos son tuyos.</b> Puedes revocar el acceso de AgenticOS desde Conecta tu Muse y desconectar cualquier servicio en Muse.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">AgenticOS by Softvibes · Personas + IA, creando juntas · Kit del taller v1, diciembre 2026</div></footer>
+
+<script>
+{
+ const KEY='agenticos-taller-muse-v1';
+ let st={};
+ try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+ const boxes=[...document.querySelectorAll('input[data-k]')];
+ const steps=['f0','f1','f2','f3','f4','f5','f6'];
+ const render=()=>{
+  boxes.forEach(b=>{b.checked=!!st[b.dataset.k]});
+  document.querySelectorAll('#journey li').forEach(li=>li.classList.toggle('done',!!st[li.dataset.s]));
+  const done=steps.filter(s=>st[s]).length;
+  const pct=Math.round(done/steps.length*100);
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pbar').setAttribute('aria-valuenow',pct);
+ };
+ boxes.forEach(b=>b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;save();render()}));
+ document.getElementById('reset').addEventListener('click',()=>{st={};save();render()});
+ document.querySelectorAll('.prompt').forEach(p=>{
+  const btn=p.querySelector('.copy');const pre=p.querySelector('pre');
+  if(!btn||!pre)return;
+  btn.addEventListener('click',async()=>{
+   try{await navigator.clipboard.writeText(pre.textContent);btn.textContent='Copiado';btn.classList.add('ok')}
+   catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Seleccionado, copia con el menú'}
+   setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('ok')},2200);
+  });
+ });
+ render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agenticos.diagnostico.solicitud/v1",
+  "title": "Solicitud de diagnóstico de huella digital (Muse → Hermes squad-analista)",
+  "type": "object",
+  "required": ["contrato", "origen", "tarea", "idioma", "participante", "input", "consentimiento"],
+  "additionalProperties": false,
+  "properties": {
+    "contrato": { "const": "agenticos.diagnostico.solicitud/v1" },
+    "origen": { "enum": ["muse", "app", "facilitador"] },
+    "codigo_taller": { "type": "string", "maxLength": 80 },
+    "tarea": { "const": "analisis_completo" },
+    "idioma": { "enum": ["es", "en"] },
+    "nivel_usuario": { "type": "integer", "minimum": 1, "maximum": 4, "default": 1 },
+    "participante": {
+      "type": "object",
+      "required": ["nombre_preferido", "correo_respuesta"],
+      "additionalProperties": false,
+      "properties": {
+        "nombre_preferido": { "type": "string", "maxLength": 80 },
+        "correo_respuesta": { "type": "string", "format": "email" }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": ["nombre", "descripcion_corta"],
+      "additionalProperties": false,
+      "properties": {
+        "nombre": { "type": "string", "maxLength": 160 },
+        "descripcion_corta": { "type": "string", "maxLength": 500 },
+        "ciudad": { "type": "string", "maxLength": 120 },
+        "web": { "type": "string" },
+        "redes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "instagram": { "type": "string" }, "facebook": { "type": "string" }, "tiktok": { "type": "string" },
+            "maps": { "type": "string" }, "linkedin": { "type": "string" }, "youtube": { "type": "string" }
+          }
+        },
+        "objetivo_90_dias": { "type": "string", "maxLength": 1500 },
+        "tarea_a_mejorar": { "type": "string", "maxLength": 1500 }
+      }
+    },
+    "consentimiento": {
+      "type": "object",
+      "required": ["analisis_info_publica", "fecha"],
+      "properties": {
+        "analisis_info_publica": { "const": true },
+        "fecha": { "type": "string" }
+      }
+    }
+  }
+}
