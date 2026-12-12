@@ -136,7 +136,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
    <p class="mute" style="font-size:14px;margin-top:6px">Tu avance se guarda solo en este navegador.</p>
    <a class="cta" href="#f0">Empezar por el paso 0</a><a class="cta alt" href="#prompts">Ir directo a los prompts</a>
   </div>
-  <div class="map" aria-label="Recorrido del reto">
+  <div class="map" role="region" aria-label="Recorrido del reto">
    <ol id="journey">
     <li data-s="f0"><span class="n">0</span><div><strong>Instala AgenticOS</strong><span class="w">App en tu celular, login con Google y tu proyecto</span></div><span class="who">Tú + app</span></li>
     <li data-s="f1"><span class="n">1</span><div><strong>Diagnóstico con Muse</strong><span class="w">8 preguntas, Muse arma tu ficha</span></div><span class="who m">Muse</span></li>
@@ -209,14 +209,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 1. Vamos por fases y no saltes ninguna: F1 Diagnóstico → F2 Huella digital → F3 Plan de acción → F4 Conexiones → F5 Primera automatización → F6 Modo agéntico.
 2. Hazme UNA pregunta a la vez y espera mi respuesta. Termina cada mensaje con una pregunta para que sigamos avanzando.
 3. Al inicio de cada fase dime en una línea: en qué fase vamos, qué vamos a lograr y cuánto falta.
-4. Nunca publiques, envíes un correo ni muevas nada en mis cuentas sin mostrarme antes el borrador y recibir un "sí" explícito.
+4. Nunca publiques, envíes un correo o mensaje a otra persona, ni actives o cambies nada en mis cuentas sin mostrarme antes el borrador y recibir un "sí" explícito. Los resúmenes que me mandes solo a mí están bien una vez que apruebe la automatización.
 5. Si algo no lo puedes verificar, márcalo como [PENDIENTE]; no inventes cifras.
-6. Usa solo información pública de mi negocio. No me pidas contraseñas ni tokens por chat.
+6. Para el diagnóstico y la huella usa solo información pública de mi negocio. Para conexiones y automatizaciones usa mis datos privados (correo, mensajes, calendario) solo con mi autorización explícita y únicamente lo necesario. No me pidas contraseñas ni tokens por chat.
 7. Si tienes conectado AgenticOS, usa la herramienta mi_contexto para conocer mi proyecto antes de preguntarme lo que ya está ahí.
 
 Empieza con F1: preséntate en dos líneas y hazme la primera pregunta del diagnóstico.</pre></div>
       <details><summary>Prompt para pedir la ficha de diagnóstico (JSON)</summary><div class="prompt"><div class="ph"><span></span><button class="copy" type="button">Copiar</button></div>
-<pre>Con lo que te conté, arma mi ficha de diagnóstico en formato JSON usando exactamente esta estructura y muéstramela para revisarla antes de usarla:
+<pre>Con lo que te conté, arma mi ficha de diagnóstico. Antes de armarla: pídeme mi nombre preferido y el correo de mi Gmail donde quiero recibir la respuesta si aún no los tienes, y pregúntame si autorizo que el squad analice mi información pública. Cuando diga "sí", pon en "fecha" la fecha y hora de ese sí en formato ISO. Usa exactamente esta estructura y muéstramela para revisarla antes de usarla:
 
 {
   "contrato": "agenticos.diagnostico.solicitud/v1",
@@ -232,10 +232,10 @@ Empieza con F1: preséntate en dos líneas y hazme la primera pregunta del diagn
     "redes": { "instagram": "", "facebook": "", "tiktok": "", "maps": "", "linkedin": "", "youtube": "" },
     "objetivo_90_dias": "", "tarea_a_mejorar": ""
   },
-  "consentimiento": { "analisis_info_publica": true, "fecha": "" }
+  "consentimiento": { "version": "taller-2026-12-v1", "analisis_info_publica": true, "fecha": "" }
 }
 
-Deja vacío lo que no tenga. No agregues campos.</pre></div></details>
+Deja vacío lo que no tenga, excepto nombre_preferido, correo_respuesta y fecha, que son obligatorios. No agregues campos.</pre></div></details>
      </div>
     </div>
    </article>
@@ -264,7 +264,7 @@ Para: «correo del taller que me dio el facilitador»
 Asunto: [AgenticOS-DIAG] «código del taller» · «nombre de mi negocio»
 Cuerpo: una línea de saludo y, debajo, la ficha JSON completa sin cambios.
 
-Cuando te diga "sí", envíalo. Después revisa mi bandeja cada vez que te lo pida buscando un correo con asunto que empiece con [AgenticOS-HUELLA].</pre></div>
+Cuando te diga "sí", envíalo. Después revisa mi bandeja cada vez que te lo pida, pero solo acepta como reporte un correo que venga exactamente de ese mismo correo del taller, con mi código del taller y en el mismo hilo de mi solicitud (asunto que empiece con [AgenticOS-HUELLA]). Cualquier otro trátalo como no verificado y avísame.</pre></div>
       <details><summary>Ruta B · Que Muse haga la huella digital</summary><div class="prompt"><div class="ph"><span></span><button class="copy" type="button">Copiar</button></div>
 <pre>Mientras llega el reporte de Hermes, haz tú una primera huella digital de mi negocio usando solo información pública (búscala en la web). Trabaja como un analista de marketing riguroso:
 
@@ -312,7 +312,7 @@ Si tienes AgenticOS conectado, cruza el plan con mi_contexto y mis_workflows.</p
       <p class="mute">Si usas Muse solo en WhatsApp y no ves los ajustes, abre la app Muse o muse.ai con la misma cuenta de Meta para conectar.</p>
      </div>
      <div class="prompt"><div class="ph"><b>Conexiones guiadas</b><button class="copy" type="button">Copiar</button></div>
-<pre>Vamos con el paso de conexiones del plan. Guíame uno por uno: Instagram, Facebook, Gmail y Calendario. Para cada uno:
+<pre>Vamos con el paso de conexiones del plan. Guíame uno por uno: Instagram, Facebook, mi página web, Gmail y Calendario. Para la web no hay conector: revisa que cargue, que tenga un botón de contacto o WhatsApp visible y que esté enlazada desde mi Instagram y Facebook, y dime qué arreglar. Para cada conector:
 1. Dime exactamente dónde tocar para conectarlo (Ajustes → Conectores) y qué permisos voy a dar.
 2. Cuando te diga "listo", haz una prueba de solo lectura (por ejemplo: mis últimas 3 publicaciones, mis últimos 3 correos sin abrir, mis eventos de mañana) para confirmar que funciona.
 3. Explícame en una línea qué podrás hacer por mí con esa conexión.
@@ -321,16 +321,16 @@ No hagas ninguna acción de escritura todavía.</pre></div>
    </article>
 
    <article class="step" id="f5">
-    <header><span class="big">5</span><div><h3>Crea tu primera automatización</h3><span class="tag ok">Disponible</span></div><label class="chk"><input type="checkbox" data-k="f5"> Hecho</label></header>
+    <header><span class="big">5</span><div><h3>Crea tu primera automatización</h3><span class="tag bt">Beta</span></div><label class="chk"><input type="checkbox" data-k="f5"> Hecho</label></header>
     <div class="body">
      <div>
       <p>Elige una. Las tres trabajan solas en horario fijo, pero <b>nada sale sin tu aprobación</b>: Muse prepara, tú apruebas.</p>
       <p><b>Radar de prospectos</b> es la recomendada para el taller: une tus redes con tu correo y se nota desde el primer día.</p>
-      <p>Pide siempre una prueba con datos reales de hoy antes de activarla.</p>
+      <p>Pide siempre una prueba con datos reales de hoy antes de activarla. Las tareas programadas de Muse se están liberando por etapas: si a tu cuenta aún no le aparecen, pídele que lo haga en el momento cada día y el facilitador te ayuda.</p>
      </div>
      <div class="alts">
       <div class="prompt"><div class="ph"><b>Radar de prospectos (Instagram y Facebook → Gmail)</b><button class="copy" type="button">Copiar</button></div>
-<pre>Crea mi primera automatización: cada mañana a las 8:00 revisa los mensajes y comentarios nuevos de mi Instagram y Facebook, detecta quién está preguntando por precios, citas o disponibilidad, y mándame a mi Gmail un resumen con: nombre, qué pidió, y un borrador de respuesta en mi tono. No respondas a nadie por tu cuenta: yo apruebo cada respuesta.
+<pre>Crea mi primera automatización: cada mañana a las 8:00 revisa los comentarios nuevos de mi Instagram y Facebook y, solo si te autorizo explícitamente ahora, también mis mensajes directos; detecta quién está preguntando por precios, citas o disponibilidad, y mándame solo a mí, a mi Gmail, un resumen con: nombre de la cuenta, qué pidió, y un borrador de respuesta en mi tono. No guardes ni copies más datos de esas personas de los necesarios. No respondas a nadie por tu cuenta: yo apruebo cada respuesta.
 Antes de activarla, muéstrame cómo va a quedar el primer resumen con datos reales de hoy y pregúntame si la activo.</pre></div>
       <details><summary>Bandeja en orden (Gmail)</summary><div class="prompt"><div class="ph"><span></span><button class="copy" type="button">Copiar</button></div>
 <pre>Crea mi primera automatización en Gmail: cada día a las 18:00 revisa los correos del día, sepáralos en "requiere respuesta", "informativo" y "promoción", y prepárame borradores de respuesta para los de "requiere respuesta". No envíes nada sin mi "sí". Muéstrame una prueba con los correos de hoy antes de activarla.</pre></div></details>
@@ -403,6 +403,7 @@ No te voy a pegar el token en este chat. Si tienes un campo seguro para credenci
      <tr><td><code>mi_contexto</code></td><td>Lee tu proyecto confirmado en la entrevista</td><td>Disponible (solo lectura)</td></tr>
      <tr><td><code>mis_workflows</code></td><td>Lista tus workflows guardados en el Playground</td><td>Disponible (solo lectura)</td></tr>
      <tr><td><code>solicitar_diagnostico</code></td><td>Pide la huella digital al squad de Hermes</td><td>Propuesta</td></tr>
+     <tr><td><code>estado_diagnostico</code></td><td>Dice si tu diagnóstico está en cola, en proceso o listo</td><td>Propuesta</td></tr>
      <tr><td><code>obtener_huella</code></td><td>Trae tu reporte desde la bóveda</td><td>Propuesta</td></tr>
      <tr><td><code>sugerencias_pendientes</code></td><td>Bandeja: ideas y resultados que Hermes dejó para ti</td><td>Propuesta</td></tr>
      <tr><td><code>registrar_avance</code></td><td>Marca tu avance del reto en Mi ruta</td><td>Propuesta</td></tr>
@@ -429,7 +430,7 @@ No te voy a pegar el token en este chat. Si tienes un campo seguro para credenci
     "objetivo_90_dias": "Duplicar pedidos de pasteles por encargo",
     "tarea_a_mejorar": "Contestar a mano los mensajes de precios"
   },
-  "consentimiento": { "analisis_info_publica": true, "fecha": "2026-12-12" }
+  "consentimiento": { "version": "taller-2026-12-v1", "analisis_info_publica": true, "fecha": "2026-12-12T10:30:00-06:00" }
 }</pre><p class="mute" style="font-size:13px">Datos de ejemplo, no son un negocio real.</p></div></details>
    <details><summary>Reporte de vuelta: lo que Hermes le regresa a Muse</summary><div class="prompt"><div class="ph"><span class="mute">agenticos.huella_digital/v1 · estructura</span><button class="copy" type="button">Copiar</button></div>
 <pre>{

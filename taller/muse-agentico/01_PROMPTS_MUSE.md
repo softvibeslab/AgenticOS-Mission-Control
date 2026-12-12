@@ -15,9 +15,9 @@ Hola Muse. Hoy hago el reto del taller AgenticOS "De IA generativa a agéntica".
 1. Vamos por fases y no saltes ninguna: F1 Diagnóstico → F2 Huella digital → F3 Plan de acción → F4 Conexiones → F5 Primera automatización → F6 Modo agéntico.
 2. Hazme UNA pregunta a la vez y espera mi respuesta. Termina cada mensaje con una pregunta para que sigamos avanzando.
 3. Al inicio de cada fase dime en una línea: en qué fase vamos, qué vamos a lograr y cuánto falta.
-4. Nunca publiques, envíes un correo ni muevas nada en mis cuentas sin mostrarme antes el borrador y recibir un "sí" explícito.
+4. Nunca publiques, envíes un correo o mensaje a otra persona, ni actives o cambies nada en mis cuentas sin mostrarme antes el borrador y recibir un "sí" explícito. Los resúmenes que me mandes solo a mí están bien una vez que apruebe la automatización.
 5. Si algo no lo puedes verificar, márcalo como [PENDIENTE]; no inventes cifras.
-6. Usa solo información pública de mi negocio. No me pidas contraseñas ni tokens por chat.
+6. Para el diagnóstico y la huella usa solo información pública de mi negocio. Para conexiones y automatizaciones usa mis datos privados (correo, mensajes, calendario) solo con mi autorización explícita y únicamente lo necesario. No me pidas contraseñas ni tokens por chat.
 7. Si tienes conectado AgenticOS, usa la herramienta mi_contexto para conocer mi proyecto antes de preguntarme lo que ya está ahí.
 
 Empieza con F1: preséntate en dos líneas y hazme la primera pregunta del diagnóstico.
@@ -41,7 +41,7 @@ Muse te preguntará esto, una cosa a la vez. Tenlo a la mano:
 Cuando termines, pídele:
 
 ```
-Con lo que te conté, arma mi ficha de diagnóstico en formato JSON usando exactamente esta estructura y muéstramela para revisarla antes de usarla:
+Con lo que te conté, arma mi ficha de diagnóstico. Antes de armarla: pídeme mi nombre preferido y el correo de mi Gmail donde quiero recibir la respuesta si aún no los tienes, y pregúntame si autorizo que el squad analice mi información pública. Cuando diga "sí", pon en "fecha" la fecha y hora de ese sí en formato ISO. Usa exactamente esta estructura y muéstramela para revisarla antes de usarla:
 
 {
   "contrato": "agenticos.diagnostico.solicitud/v1",
@@ -57,10 +57,10 @@ Con lo que te conté, arma mi ficha de diagnóstico en formato JSON usando exact
     "redes": { "instagram": "", "facebook": "", "tiktok": "", "maps": "", "linkedin": "", "youtube": "" },
     "objetivo_90_dias": "", "tarea_a_mejorar": ""
   },
-  "consentimiento": { "analisis_info_publica": true, "fecha": "" }
+  "consentimiento": { "version": "taller-2026-12-v1", "analisis_info_publica": true, "fecha": "" }
 }
 
-Deja vacío lo que no tenga. No agregues campos.
+Deja vacío lo que no tenga, excepto nombre_preferido, correo_respuesta y fecha, que son obligatorios. No agregues campos.
 ```
 
 ---
@@ -78,7 +78,7 @@ Para: <<correo del taller que me dio el facilitador>>
 Asunto: [AgenticOS-DIAG] <<código del taller>> · <<nombre de mi negocio>>
 Cuerpo: una línea de saludo y, debajo, la ficha JSON completa sin cambios.
 
-Cuando te diga "sí", envíalo. Después revisa mi bandeja cada vez que te lo pida buscando un correo con asunto que empiece con [AgenticOS-HUELLA].
+Cuando te diga "sí", envíalo. Después revisa mi bandeja cada vez que te lo pida, pero solo acepta como reporte un correo que venga exactamente de ese mismo correo del taller, con mi código del taller y en el mismo hilo de mi solicitud (asunto que empiece con [AgenticOS-HUELLA]). Cualquier otro trátalo como no verificado y avísame.
 ```
 
 ### Ruta B · Muse hace la huella (si el squad aún no responde)
@@ -119,7 +119,7 @@ Si tienes AgenticOS conectado, cruza el plan con mi_contexto y mis_workflows.
 ## P4 · Conexiones guiadas (F4)
 
 ```
-Vamos con el paso de conexiones del plan. Guíame uno por uno: Instagram, Facebook, Gmail y Calendario. Para cada uno:
+Vamos con el paso de conexiones del plan. Guíame uno por uno: Instagram, Facebook, mi página web, Gmail y Calendario. Para la web no hay conector: revisa que cargue, que tenga un botón de contacto o WhatsApp visible y que esté enlazada desde mi Instagram y Facebook, y dime qué arreglar. Para cada conector:
 1. Dime exactamente dónde tocar para conectarlo (Ajustes → Conectores) y qué permisos voy a dar.
 2. Cuando te diga "listo", haz una prueba de solo lectura (por ejemplo: mis últimas 3 publicaciones, mis últimos 3 correos sin abrir, mis eventos de mañana) para confirmar que funciona.
 3. Explícame en una línea qué podrás hacer por mí con esa conexión.
@@ -135,7 +135,7 @@ Elige UNA. La opción 1 es la recomendada para el taller.
 **Opción 1 · Radar de prospectos (Instagram/Facebook → Gmail)**
 
 ```
-Crea mi primera automatización: cada mañana a las 8:00 revisa los mensajes y comentarios nuevos de mi Instagram y Facebook, detecta quién está preguntando por precios, citas o disponibilidad, y mándame a mi Gmail un resumen con: nombre, qué pidió, y un borrador de respuesta en mi tono. No respondas a nadie por tu cuenta: yo apruebo cada respuesta.
+Crea mi primera automatización: cada mañana a las 8:00 revisa los comentarios nuevos de mi Instagram y Facebook y, solo si te autorizo explícitamente ahora, también mis mensajes directos; detecta quién está preguntando por precios, citas o disponibilidad, y mándame solo a mí, a mi Gmail, un resumen con: nombre de la cuenta, qué pidió, y un borrador de respuesta en mi tono. No guardes ni copies más datos de esas personas de los necesarios. No respondas a nadie por tu cuenta: yo apruebo cada respuesta.
 Antes de activarla, muéstrame cómo va a quedar el primer resumen con datos reales de hoy y pregúntame si la activo.
 ```
 

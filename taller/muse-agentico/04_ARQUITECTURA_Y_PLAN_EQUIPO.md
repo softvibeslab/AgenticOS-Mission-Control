@@ -8,7 +8,7 @@
 Ninguno de los dos por separado. La integración son **tres piezas unidas por un contrato**:
 
 1. **Guion conversacional en Muse** (prompt de arranque P0): Muse lleva al usuario fase por fase, pregunta, arma la ficha y pide aprobación. No necesita código.
-2. **Trabajo pesado asíncrono en Hermes** (perfil `squad-analista` en Modo A, con los SOULs de los consejeros inyectados): investiga, verifica fugas y arma el reporte. Tarda minutos, por eso no puede ser una respuesta en línea.
+2. **Trabajo pesado asíncrono en Hermes** (perfil `squad-analista` con los SOULs de los consejeros inyectados, el "Modo A" de delegación del plan del squad; en el taller, su copia `taller-diagnostico`): investiga, verifica fugas y arma el reporte. Tarda minutos, por eso no puede ser una respuesta en línea.
 3. **Contrato JSON** entre ambos: `agenticos.diagnostico.solicitud/v1` (ida) y `agenticos.huella_digital/v1` (vuelta). El canal de transporte puede cambiar (correo hoy, MCP mañana) sin tocar el guion ni el squad.
 
 ## 2. Qué existe hoy (verificado en el repo, rama main, commit 40f0dad)
@@ -53,24 +53,30 @@ MODO C · Nativo vía MCP AgenticOS (objetivo)
 
 1. Crear un buzón dedicado al taller (no el personal del operador).
 2. Crear un **perfil Hermes nuevo** `taller-diagnostico` (copia de `squad-analista`), con gateway de correo apuntando a ese buzón y **sin** terminal, archivos ni MCPs privados: solo búsqueda/lectura web. Esto respeta el criterio del fix 0c55ebc: ningún miembro llega a un perfil con privilegios de operador.
-3. Filtro de entrada: procesar solo asuntos `[AgenticOS-DIAG] <código_taller> · …` con un código válido del día; el resto se ignora.
-4. Límite: 1 diagnóstico por correo remitente por día; tamaño máximo 64 KB.
+3. Autenticación del participante: el código de taller **no** autentica (se comparte en la sala). Se procesa solo si el remitente está en la **lista de registro del taller** (correos que los asistentes dieron al inscribirse) **y** el mensaje pasa SPF/DKIM de su dominio. `correo_respuesta` debe ser igual al remitente; si difiere, se ignora. Asunto esperado: `[AgenticOS-DIAG] <código_taller> · …`.
+4. Límite: 1 diagnóstico por correo registrado por día; tamaño máximo 64 KB.
 5. Instrucción del perfil (añadir al SOUL):
    - Valida el JSON contra `agenticos.diagnostico.solicitud/v1`; si no valida, responde pidiendo corrección.
    - Ejecuta los pasos 1-6 del proceso del analista (clasifica, captura, verifica fugas, benchmark, gancho, estrategia). Omite la parrilla en el taller para responder en menos de 10 min.
    - Responde **al mismo hilo** con asunto `[AgenticOS-HUELLA] <código_taller> · <negocio>`: arriba un resumen legible (resumen, gancho, 3 fugas, 3 quick wins, preguntas) y abajo el JSON `agenticos.huella_digital/v1`.
-   - Nunca envía correos a otra dirección que no sea el remitente; nunca incluye datos de terceros.
-6. Ensayo: 3 casos reales (uno sin web, uno sin redes, uno completo) antes del taller.
+   - Nunca envía correos a otra dirección que no sea el remitente verificado.
+   - Datos de terceros: puede usar datos **empresariales públicos** de competidores (nombre comercial, cifras visibles, URL) con fuente y fecha para el benchmark; nunca datos personales de personas (clientes, empleados, reseñadores).
+6. Privacidad y retención (requisito antes de casos reales):
+   - Aviso versionado `taller-2026-12-v1` leído en sala y enlazado desde la guía: qué se envía (ficha), a quién (buzón Softvibes y Hermes en el VPS), para qué (diagnóstico), cuánto tiempo y cómo pedir borrado (derechos ARCO, LFPDPPP). La ficha lleva `consentimiento.version` y la fecha-hora del sí.
+   - Acceso al buzón: solo el perfil `taller-diagnostico` y un operador nombrado.
+   - Retención: correos y reportes se borran del buzón y de la memoria del perfil a los 30 días; si el asistente crea cuenta en la app y lo pide, el reporte se migra a su bóveda.
+   - Borrado bajo solicitud en 72 h con registro de auditoría.
+7. Ensayo: 3 casos reales (uno sin web, uno sin redes, uno completo) antes del taller.
 
 ### Modo C · especificación propuesta de herramientas MCP
 
 | Tool | Entrada | Salida | Notas |
 |---|---|---|---|
-| `solicitar_diagnostico` | `input` del contrato de solicitud | `{ job_id, estado: "en_cola" }` | `user_id` sale del token, nunca del payload. Máx. 2 por día. Exige consentimiento versionado. |
-| `estado_diagnostico` | `{ job_id }` | `{ estado: en_cola / trabajando / listo / error, avance }` | |
-| `obtener_huella` | `{ job_id }` o vacío (= el último) | `agenticos.huella_digital/v1` | Estado `borrador` hasta validación en la app. |
+| `solicitar_diagnostico` | solicitud completa `agenticos.diagnostico.solicitud/v1` (con `consentimiento` versionado) | `{ job_id, estado: "en_cola" }` | `user_id` sale del token, nunca del payload. Máx. 2 por día. |
+| `estado_diagnostico` | `{ job_id }` | `{ estado: en_cola / trabajando / listo / error, avance }` | Busca por `job_id` **y** `user_id` del token; un trabajo ajeno responde igual que uno inexistente. |
+| `obtener_huella` | `{ job_id }` o vacío (= el último) | `agenticos.huella_digital/v1` | Misma regla de pertenencia. Estado `borrador` hasta validación en la app. |
 | `sugerencias_pendientes` | vacío | lista de mensajes de la bandeja | Patrón bandeja (ARQ-05): Muse la consulta al inicio de cada conversación. |
-| `registrar_avance` | `{ fase, evidencia }` | `{ ok }` | Alimenta "Mi ruta" con el progreso del reto. |
+| `registrar_avance` | `{ fase, evidencia, idempotency_key }` | `{ ok, event_id }` | Alimenta "Mi ruta"; un reintento con la misma clave no duplica el avance. |
 
 Implementación: tabla `diagnostico_job` (user_id, input, estado, resultado, timestamps), un worker que toma trabajos y llama a un perfil Hermes **sin privilegios**, y escritura del resultado en la bóveda. Reutiliza la verificación de token, límites de tamaño y respuestas `no-store` de `api/mcp/route.ts`.
 

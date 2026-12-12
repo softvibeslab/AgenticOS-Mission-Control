@@ -4,40 +4,254 @@
   "title": "Reporte de huella digital (Hermes squad-analista → Muse / bóveda AgenticOS)",
   "description": "Versión resumida y legible del paquete analisis/v1 + estrategia/v1 del squad. Nace en estado borrador; solo el usuario lo valida.",
   "type": "object",
-  "required": ["contrato", "estado", "resumen", "gancho", "activos", "fugas", "quick_wins", "preguntas_para_usuario"],
+  "required": [
+    "contrato",
+    "estado",
+    "resumen",
+    "gancho",
+    "activos",
+    "fugas",
+    "quick_wins",
+    "preguntas_para_usuario"
+  ],
   "properties": {
-    "contrato": { "const": "agenticos.huella_digital/v1" },
-    "solicitud_ref": { "type": "string", "description": "Asunto o id de la solicitud original" },
-    "estado": { "enum": ["borrador", "validado"] },
-    "generado": { "type": "string", "description": "Fecha ISO de generación" },
-    "nicho_detectado": { "type": "string" },
-    "avatar_probable": { "type": "string" },
-    "resumen": { "type": "string", "maxLength": 600 },
-    "gancho": { "type": "string", "description": "Una observación específica y honesta que reconoce lo que ya hace bien" },
+    "contrato": {
+      "const": "agenticos.huella_digital/v1"
+    },
+    "solicitud_ref": {
+      "type": "string",
+      "description": "Asunto o id de la solicitud original"
+    },
+    "estado": {
+      "enum": [
+        "borrador",
+        "validado"
+      ]
+    },
+    "generado": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fecha ISO de generación"
+    },
+    "nicho_detectado": {
+      "type": "string"
+    },
+    "avatar_probable": {
+      "type": "string"
+    },
+    "resumen": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "gancho": {
+      "type": "string",
+      "description": "Una observación específica y honesta que reconoce lo que ya hace bien"
+    },
     "activos": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["canal", "estado"],
+        "required": [
+          "canal",
+          "estado"
+        ],
         "properties": {
-          "canal": { "enum": ["web", "instagram", "facebook", "tiktok", "maps", "linkedin", "youtube", "whatsapp", "otro"] },
-          "url": { "type": "string" },
-          "estado": { "enum": ["activo", "abandonado", "rentado", "inexistente", "roto", "pendiente"] },
-          "cifras": { "type": "array", "items": { "type": "object", "required": ["dato", "valor", "fuente", "fecha"],
-            "properties": { "dato": { "type": "string" }, "valor": { "type": "string" }, "fuente": { "type": "string" }, "fecha": { "type": "string" } } } }
-        }
+          "canal": {
+            "enum": [
+              "web",
+              "instagram",
+              "facebook",
+              "tiktok",
+              "maps",
+              "linkedin",
+              "youtube",
+              "whatsapp",
+              "otro"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "estado": {
+            "enum": [
+              "activo",
+              "abandonado",
+              "rentado",
+              "inexistente",
+              "roto",
+              "pendiente"
+            ]
+          },
+          "cifras": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "dato",
+                "valor",
+                "fuente",
+                "fecha"
+              ],
+              "properties": {
+                "dato": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "valor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fuente": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fecha": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
       }
     },
     "fugas": {
-      "type": "array", "minItems": 3,
-      "items": { "type": "object", "required": ["titulo", "evidencia", "solucion"],
-        "properties": { "titulo": { "type": "string" }, "detalle": { "type": "string" }, "evidencia": { "type": "string", "description": "URL + qué se observó + fecha" },
-          "solucion": { "type": "string" }, "gap_ref": { "type": "string", "description": "gap-001 … gap-007 del catálogo AgenticOS" } } }
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "evidencia",
+          "solucion"
+        ],
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detalle": {
+            "type": "string"
+          },
+          "evidencia": {
+            "type": "string",
+            "minLength": 1,
+            "description": "URL + qué se observó + fecha"
+          },
+          "solucion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gap_ref": {
+            "type": "string",
+            "pattern": "^gap-00[1-7]$",
+            "description": "gap-001 … gap-007 del catálogo AgenticOS"
+          }
+        },
+        "additionalProperties": false
+      }
     },
-    "benchmark": { "type": "array", "items": { "type": "object", "properties": { "nombre": { "type": "string" }, "url": { "type": "string" }, "cifra_comparable": { "type": "string" } } } },
-    "quick_wins": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "object", "properties": { "accion": { "type": "string" }, "esfuerzo": { "enum": ["bajo", "medio", "alto"] }, "impacto": { "enum": ["bajo", "medio", "alto"] } } } },
-    "oportunidades_automatizacion": { "type": "array", "items": { "type": "object", "properties": { "nombre": { "type": "string" }, "conexiones": { "type": "array", "items": { "type": "string" } }, "gap_ref": { "type": "string" } } } },
-    "preguntas_para_usuario": { "type": "array", "items": { "type": "string" } },
-    "pendientes": { "type": "array", "items": { "type": "string" } }
-  }
+    "benchmark": {
+      "type": "array",
+      "maxItems": 5,
+      "description": "3-5 competidores reales; si no se encuentran, se explica en pendientes",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nombre",
+          "cifra_comparable"
+        ],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string"
+          },
+          "cifra_comparable": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "quick_wins": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "accion",
+          "esfuerzo",
+          "impacto"
+        ],
+        "properties": {
+          "accion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "esfuerzo": {
+            "enum": [
+              "bajo",
+              "medio",
+              "alto"
+            ]
+          },
+          "impacto": {
+            "enum": [
+              "bajo",
+              "medio",
+              "alto"
+            ]
+          }
+        }
+      }
+    },
+    "oportunidades_automatizacion": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conexiones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gap_ref": {
+            "type": "string",
+            "pattern": "^gap-00[1-7]$",
+            "description": "gap-001 … gap-007 del catálogo AgenticOS"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "nombre"
+        ]
+      }
+    },
+    "preguntas_para_usuario": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pendientes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
 }
