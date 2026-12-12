@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agenticos.diagnostico.solicitud/v1",
+  "title": "Solicitud de diagnóstico de huella digital (Muse → Hermes squad-analista)",
+  "type": "object",
+  "required": [
+    "contrato",
+    "origen",
+    "tarea",
+    "idioma",
+    "participante",
+    "input",
+    "consentimiento"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contrato": {
+      "const": "agenticos.diagnostico.solicitud/v1"
+    },
+    "origen": {
+      "enum": [
+        "muse",
+        "app",
+        "facilitador"
+      ]
+    },
+    "codigo_taller": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "tarea": {
+      "const": "analisis_completo"
+    },
+    "idioma": {
+      "enum": [
+        "es",
+        "en"
+      ]
+    },
+    "nivel_usuario": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "default": 1
+    },
+    "participante": {
+      "type": "object",
+      "required": [
+        "nombre_preferido",
+        "correo_respuesta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nombre_preferido": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "correo_respuesta": {
+          "type": "string",
+          "format": "email"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "nombre",
+        "descripcion_corta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "maxLength": 160,
+          "minLength": 1
+        },
+        "descripcion_corta": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "ciudad": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "web": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^(|https?://\\S+)$"
+        },
+        "redes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "instagram": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "facebook": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "tiktok": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "maps": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "linkedin": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "youtube": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        },
+        "objetivo_90_dias": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "tarea_a_mejorar": {
+          "type": "string",
+          "maxLength": 1500
+        }
+      }
+    },
+    "consentimiento": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "analisis_info_publica",
+        "fecha"
+      ],
+      "properties": {
+        "version": {
+          "enum": [
+            "taller-2026-12-v1"
+          ]
+        },
+        "analisis_info_publica": {
+          "const": true
+        },
+        "fecha": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
