@@ -13,7 +13,7 @@ export const legal = {
   /** Razón social o nombre completo de la persona responsable de los datos. */
   responsable: "Jose Rogelio Garcia Vital" as string | null,
   /** Domicilio para oír y recibir notificaciones (obligatorio en el aviso de privacidad). */
-  domicilio: "Olivino 125, Punta Azul, Pachuca de Soto, Hidalgo, México, C.P. 42039" as string | null,
+  domicilio: "Blvrd Luis Donaldo Colosio 110, Valle de San Javier, 42086 Pachuca de Soto, Hgo." as string | null,
   /** Correo para solicitudes de privacidad / derechos ARCO (sugerido: privacidad@agenticos.club). */
   privacyEmail: "rgarciavital@softvibes.pro" as string | null,
   /** Correo de soporte general. */
