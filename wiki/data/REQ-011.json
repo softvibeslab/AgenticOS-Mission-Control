@@ -1,0 +1,619 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "pwa-e-intro",
+    "codigo": "listo",
+    "area": "FE"
+  },
+  "story": {
+    "id": "REQ-011",
+    "title": "Instalación PWA e intro",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Franja, guía /instalar, manifiesto e /intro implementados",
+    "designNote": "El worker es solo de red. No hay copia offline de páginas privadas.",
+    "decision_po": "Pendiente",
+    "summary": "La app se puede instalar: manifiesto, iconos, franja en portada, acceso e Inicio, y guía en /instalar. Un cierre oculta la franja; una instalación detectada también oculta la tarjeta de Perfil. Safari no tiene detección universal. /intro compara escenas y no es la bienvenida de cada visita. El service worker no intercepta /api ni guarda páginas privadas (PWA.md, manifest.ts, public/sw.js).",
+    "statement": "Como miembro quiero instalar AgenticOS en mi dispositivo para abrirla como app, sin quedar una copia privada sin conexión.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Instalación",
+      "EP-02 Arranque de marca"
+    ],
+    "excluded": [
+      "Modo offline de pantallas privadas",
+      "Caché de /api",
+      "Detección universal en Safari"
+    ],
+    "integrations": [
+      {
+        "Elemento": "Manifiesto",
+        "Tipo": "PWA",
+        "Cambio esperado": "standalone y iconos de marca",
+        "Responsable": "FE"
+      },
+      {
+        "Elemento": "Service worker",
+        "Tipo": "Red",
+        "Cambio esperado": "Sin Cache Storage de páginas privadas",
+        "Responsable": "SE"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Visitante o miembro",
+        "Que puede hacer": "Ver la franja, cerrarla y abrir /instalar.",
+        "Que no puede hacer": "Consultar su contexto sin red ni sin sesión."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "La franja sigue en portada, acceso e Inicio hasta la X o una instalación detectada.",
+        "Fuente": "App/web/PWA.md",
+        "Ejemplo": "Un cierre no equivale a una instalación."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "Perfil muestra su tarjeta solo si no se detecta instalación o modo app.",
+        "Fuente": "App/web/PWA.md",
+        "Ejemplo": "Es independiente del cierre de la bienvenida."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "El manifiesto pide standalone, español de México y abre /inicio.",
+        "Fuente": "App/web/src/app/manifest.ts:9-13",
+        "Ejemplo": "El nombre visible es AgenticOS by Softvibes."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "El worker no debe interceptar /api ni conservar páginas privadas.",
+        "Fuente": "App/web/PWA.md",
+        "Ejemplo": "La app requiere internet."
+      },
+      {
+        "ID": "BR-05",
+        "Regla": "Las preferencias de instalación viven en el navegador y no se envían al servidor.",
+        "Fuente": "App/web/PWA.md",
+        "Ejemplo": "Borrar datos del sitio las elimina."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Privacidad",
+        "Requisito medible": "Sin Cache Storage de páginas privadas, según PWA.md."
+      },
+      {
+        "ID": "NFR-02",
+        "Atributo": "Marca",
+        "Requisito medible": "Lema Personas + IA, creando juntas en portada, login y metadatos (PWA.md)."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "Safari no permite comprobar desde una pestaña si la app ya está instalada.",
+        "Mitigacion": "No prometer detección absoluta.",
+        "Responsable": "FE"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "Un dominio nuevo es otra instalación.",
+        "Mitigacion": "Decirlo en la guía antes de cambiar el host.",
+        "Responsable": "IN"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el manifiesto, cuando se lee manifest.ts, entonces display es standalone, lang es es-MX y start_url es /inicio.",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un cierre de la franja, cuando la persona vuelve, entonces la franja no reaparece y la tarjeta de Perfil sí puede verse (PWA.md).",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el service worker descrito en PWA.md, cuando se revisa su alcance, entonces no cachea /api ni páginas privadas.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado Safari, cuando no hay señal universal de instalación, entonces la guía no promete esa detección (PWA.md).",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Manifiesto",
+        "Resultado esperado": "Campos de instalación esperados.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Cierre",
+        "Resultado esperado": "Franja oculta y Perfil todavía puede ofrecer instalar.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Worker",
+        "Resultado esperado": "Sin caché de API ni de páginas privadas.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Safari",
+        "Resultado esperado": "La guía explica el límite.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Navegador simulado con beforeinstallprompt y otro que solo cierra la franja.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Request simulado a /api/health que el worker no debe guardar.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/pwa.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/pwa-browser.mjs"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/pwa.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/pwa-browser.mjs"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Intro",
+        "Pregunta o supuesto": "¿El laboratorio /intro sigue público como comparación de marca o se retira del piloto?",
+        "Recomendacion IA": "Dejarlo público y fuera del arranque obligatorio. No es el flujo de instalación.",
+        "Impacto si se decide mal": "Hacerlo obligatorio alarga la entrada sin guardar contexto.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "No",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Offline",
+        "Pregunta o supuesto": "¿Se mantiene la prohibición de copiar páginas privadas en el dispositivo?",
+        "Recomendacion IA": "Sí, como está escrito en PWA.md.",
+        "Impacto si se decide mal": "Cachear contexto guardaría datos del miembro fuera de la cuenta.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "UX",
+        "why": "/intro habla de cuatro formas y PWA.md de tres escenas."
+      },
+      "Q-02": {
+        "area": "SE",
+        "why": "Un worker con caché privada cambiaría el modelo de seguridad."
+      }
+    },
+    "flow": {
+      "main": [
+        "La persona ve la franja.",
+        "Abre /instalar o acepta el aviso nativo.",
+        "El sistema instala la app.",
+        "La franja y la tarjeta se ocultan al detectar instalación."
+      ],
+      "alt": [
+        "Cerrar solo oculta la franja.",
+        "Safari sigue la guía manual.",
+        "Sin red no hay contexto.",
+        "/intro no sustituye ese flujo."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "Franja de instalación",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Portada, login e Inicio."
+      },
+      {
+        "Pantalla / componente": "/instalar",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Guía pública."
+      },
+      {
+        "Pantalla / componente": "/intro",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Laboratorio de escenas."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Describir la instalación que ya existe y el límite de no guardar páginas privadas."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Instalación PWA e intro — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Frontend",
+        "role": "R"
+      }
+    ],
+    "layers": [
+      "Preferencias locales, no de cuenta.",
+      "Manifiesto estático.",
+      "Worker de red, no de contenido privado."
+    ],
+    "fields": [
+      {
+        "field": "display",
+        "type": "texto",
+        "required": "Sí",
+        "description": "standalone en el manifiesto",
+        "rule": "BR-03"
+      },
+      {
+        "field": "preferencia local",
+        "type": "navegador",
+        "required": "No",
+        "description": "Cierre o instalación recordados en el dispositivo",
+        "rule": "BR-05"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Comportamiento vigente.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-011"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Límite offline.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-011"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Regresión de la suite.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-011"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Recorrido de franja y guía.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-011"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-01",
+      "Tarea": "Conservar el caso de manifiesto en tests/pwa.test.mts."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-01",
+      "Tarea": "No cambiar start_url sin decisión."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-03",
+      "Tarea": "Assert de que el worker no cachea /api."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-03",
+      "Tarea": "Mantener el alcance descrito en PWA.md."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "1",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Leer instalación e intro",
+      "area": "FE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Citar manifiesto, franja y límite de Safari",
+      "area": "FE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "1.2",
+      "task": "Separar /intro del flujo de instalar",
+      "area": "UX",
+      "phase": "F0",
+      "dep": "1.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "1"
+    },
+    {
+      "id": "2",
+      "task": "Reafirmar el worker de solo red",
+      "area": "SE",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Dejar Q-02 como prohibición propuesta",
+      "area": "SE",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "1"
+    },
+    {
+      "id": "3",
+      "task": "Sostener tests/pwa.test.mts",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Correr la suite de PWA",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "4",
+      "task": "Revisar franja y guía",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Comprobar cierre, Perfil y ausencia de caché de API",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Offline:",
+      "text": "mantener páginas privadas fuera del worker."
+    },
+    {
+      "strong": "Intro:",
+      "text": "no convertir el laboratorio en un paso obligatorio."
+    }
+  ],
+  "sources": [
+    "App/web/PWA.md | completa",
+    "App/web/src/app/manifest.ts | completa",
+    "App/web/src/app/instalar/page.tsx | completa",
+    "App/web/src/app/intro/page.tsx | completa",
+    "App/web/public/sw.js | completa"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

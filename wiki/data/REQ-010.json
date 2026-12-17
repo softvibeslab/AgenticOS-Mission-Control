@@ -1,0 +1,701 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "vinculo-muse-y-mcp",
+    "codigo": "listo",
+    "area": "BE"
+  },
+  "story": {
+    "id": "REQ-010",
+    "title": "Vínculo Muse y MCP de solo lectura",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Página /conecta-muse y POST /api/mcp implementados",
+    "designNote": "Sigue el SampleBadge y el paso 4 de 5. DEPLOYMENT.md nombra enviar_a_hermes; el código no publica esa herramienta.",
+    "decision_po": "Pendiente",
+    "summary": "Con consentimiento, el miembro crea un token personal que se muestra una vez y se guarda solo como hash SHA-256. POST /api/mcp exige Bearer, rechaza lotes y ofrece mi_contexto y mis_workflows. No hay enviar_a_hermes en TOOLS. El aviso dice que el token no vincula la sesión de Muse ni permite enviar tareas a Hermes. GET /api/mcp responde 405 (api/mcp/route.ts, muse-link-store.ts, conecta-muse/page.tsx).",
+    "statement": "Como miembro quiero entregar a mi cliente MCP un token revocable para que lea mi contexto confirmado y mis flujos, sin darle el puente de operadores.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Token personal",
+      "EP-02 MCP de lectura"
+    ],
+    "excluded": [
+      "Enviar tareas a Hermes",
+      "Vincular la sesión de Muse",
+      "Herramientas administrativas del operador"
+    ],
+    "integrations": [
+      {
+        "Elemento": "POST /api/mcp",
+        "Tipo": "MCP JSON-RPC",
+        "Cambio esperado": "initialize, tools/list y tools/call",
+        "Responsable": "BE"
+      },
+      {
+        "Elemento": "muse_link",
+        "Tipo": "Tabla",
+        "Cambio esperado": "Hash, consentimiento y revocación",
+        "Responsable": "SE"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Crear, ver el estado y revocar su token.",
+        "Que no puede hacer": "Leer el token otra vez después de crearlo ni llamar herramientas de otro miembro."
+      },
+      {
+        "Rol": "Cliente MCP",
+        "Que puede hacer": "Leer contexto confirmado y la lista de workflows con el Bearer vigente.",
+        "Que no puede hacer": "Enviar tareas al gateway de operadores."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "Crear el token exige consent true y noticeVersion muse-link-readonly-2026-12-08-v2.",
+        "Fuente": "App/web/src/app/api/muse/link/route.ts:28-30",
+        "Ejemplo": "Sin eso responde 400."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "El token en claro se devuelve una vez; la tabla guarda SHA-256.",
+        "Fuente": "App/web/src/lib/muse-link-store.ts:56-60",
+        "Ejemplo": "Regenerar anula el anterior y limpia la última llamada."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "Sin Bearer válido la RPC responde 401.",
+        "Fuente": "App/web/src/app/api/mcp/route.ts:69-71",
+        "Ejemplo": "Un token revocado no entra."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "Las únicas herramientas publicadas son mi_contexto y mis_workflows.",
+        "Fuente": "App/web/src/app/api/mcp/route.ts:15-26",
+        "Ejemplo": "enviar_a_hermes no está en TOOLS."
+      },
+      {
+        "ID": "BR-05",
+        "Regla": "Sin contexto confirmado, mi_contexto pide completar la entrevista y no inventa pilares.",
+        "Fuente": "App/web/src/app/api/mcp/route.ts:49-51",
+        "Ejemplo": "El texto lo dice al cliente."
+      },
+      {
+        "ID": "BR-06",
+        "Regla": "GET y DELETE de /api/mcp responden 405.",
+        "Fuente": "App/web/src/app/api/mcp/route.ts:117-122",
+        "Ejemplo": "No hay stream que reanudar."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Secreto",
+        "Requisito medible": "El hash se compara en tiempo constante y el prefijo exigido es agos_mcp_ (muse-link-store.ts:75-79)."
+      },
+      {
+        "ID": "NFR-02",
+        "Atributo": "Tamaño",
+        "Requisito medible": "El cuerpo RPC mayor a 65536 bytes responde 413 (mcp/route.ts:76)."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "DEPLOYMENT.md todavía lista enviar_a_hermes entre las herramientas, y route.ts no.",
+        "Mitigacion": "Corregir el documento o el código solo después de Q-01. No reactivar la herramienta en silencio.",
+        "Responsable": "BE"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "verificar el token recorre todos los hash vigentes (muse-link-store.ts:78).",
+        "Mitigacion": "Revisar ese costo antes de un cupo grande.",
+        "Responsable": "SE"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un POST /api/muse/link sin el aviso vigente, cuando corre route.ts:30, entonces responde 400.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un consentimiento válido, cuando se crea el vínculo, entonces la respuesta trae el token una vez y el estado linked (muse-link-store.ts:56-66).",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un Bearer ausente o revocado, cuando POST /api/mcp corre, entonces responde 401 (mcp/route.ts:71).",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado tools/list con token vigente, cuando responde, entonces solo aparecen mi_contexto y mis_workflows (mcp/route.ts:15-26).",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-05",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un miembro sin contexto confirmado, cuando se llama mi_contexto, entonces el texto pide la entrevista y no rellena datos (mcp/route.ts:49-51).",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-06",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un arreglo JSON-RPC, cuando se valida el cuerpo (mcp/route.ts:81), entonces se rechaza el lote.",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Sin aviso",
+        "Resultado esperado": "400.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Alta",
+        "Resultado esperado": "Token de un solo uso y hash guardado.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Anónimo",
+        "Resultado esperado": "401.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Catálogo",
+        "Resultado esperado": "Dos herramientas, sin envío a Hermes.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-05",
+        "AC cubiertos": "AC-05",
+        "Tipo": "Sin contexto",
+        "Resultado esperado": "Texto de entrevista pendiente.",
+        "Datos": "DS-03",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-06",
+        "AC cubiertos": "AC-06",
+        "Tipo": "Lote",
+        "Resultado esperado": "Solicitud no válida.",
+        "Datos": "DS-03",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Cuenta simulada miembro.mcp@example.test que autoriza el aviso v2.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Token simulado revocado y token simulado vigente, sin imprimir un secreto real.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-03",
+        "Descripcion": "Miembro simulado sin member_context y un cuerpo por lote.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-05",
+        "Escenarios": "ESC-05",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-06",
+        "Escenarios": "ESC-06",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/muse-link.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/muse-link.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/muse-mcp.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/muse-mcp.test.mts"
+      },
+      {
+        "Escenario": "ESC-05",
+        "Prueba automatizada prevista": "tests/muse-mcp.test.mts"
+      },
+      {
+        "Escenario": "ESC-06",
+        "Prueba automatizada prevista": "tests/muse-mcp.test.mts"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Contrato",
+        "Pregunta o supuesto": "¿enviar_a_hermes queda fuera del MCP de miembros, como dice el código actual?",
+        "Recomendacion IA": "Sí. Actualizar DEPLOYMENT.md para que no lo liste. No reimplementarlo aquí.",
+        "Impacto si se decide mal": "Reactivarla daría un camino al gateway de operadores que el código acaba de cerrar.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Interfaz",
+        "Pregunta o supuesto": "¿Se quita la insignia de ejemplo ahora que el token es real?",
+        "Recomendacion IA": "Sí, porque el flujo ya escribe muse_link. Conservar el texto de que la sesión de Muse no queda vinculada.",
+        "Impacto si se decide mal": "Dejar la insignia hace dudar de un token que sí funciona.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "No",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "BE",
+        "why": "DEPLOYMENT.md y route.ts no listan las mismas herramientas."
+      },
+      "Q-02": {
+        "area": "UX",
+        "why": "La página sigue con SampleBadge y el rótulo Paso 4 de 5."
+      }
+    },
+    "flow": {
+      "main": [
+        "El miembro abre /conecta-muse.",
+        "Acepta el aviso.",
+        "Recibe el token una vez.",
+        "Su cliente llama /api/mcp.",
+        "Puede revocar el vínculo."
+      ],
+      "alt": [
+        "Sin aviso, 400.",
+        "Sin Bearer, 401.",
+        "Sin contexto, la herramienta lo dice.",
+        "GET al MCP responde 405."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "/conecta-muse",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Todavía muestra SampleBadge."
+      },
+      {
+        "Pantalla / componente": "Respuesta tools/list",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Dos herramientas."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Fijar el MCP de miembros como lectura y registrar la contradicción documental."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Vínculo Muse y MCP de solo lectura — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Backend",
+        "role": "R"
+      },
+      {
+        "who": "Seguridad",
+        "role": "C"
+      }
+    ],
+    "layers": [
+      "El token no es sesión de Muse.",
+      "No se reenvía el secreto del operador al navegador.",
+      "verifyToken no acepta un user id escrito por el cliente."
+    ],
+    "fields": [
+      {
+        "field": "token_hash",
+        "type": "hex",
+        "required": "Sí",
+        "description": "SHA-256 del token, nunca el claro",
+        "rule": "BR-02"
+      },
+      {
+        "field": "consent_version",
+        "type": "texto",
+        "required": "Sí",
+        "description": "Aviso v2 de solo lectura",
+        "rule": "BR-01"
+      },
+      {
+        "field": "revoked_at",
+        "type": "fecha",
+        "required": "No",
+        "description": "Marca de revocación",
+        "rule": "BR-03"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Contrato de lectura.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-010"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Contradicción con DEPLOYMENT.md.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-010"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Ajuste de insignia.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-010"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Pruebas del token simulado.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-010"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-04",
+      "Tarea": "Assert de los nombres publicados en tools/list."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-04",
+      "Tarea": "No agregar herramientas sin una versión nueva."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-03",
+      "Tarea": "Conservar el 401 anónimo."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-03",
+      "Tarea": "Seguir exigiendo Bearer."
+    },
+    {
+      "ID": "T03-test",
+      "AC / REQ": "AC-02",
+      "Tarea": "Assert de que el claro no se vuelve a leer de la tabla."
+    },
+    {
+      "ID": "T03-impl",
+      "AC / REQ": "AC-02",
+      "Tarea": "Guardar solo el hash."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "4",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Contrastar documento y código",
+      "area": "BE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Citar TOOLS y el párrafo de DEPLOYMENT.md",
+      "area": "BE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "1.2",
+      "task": "Releer el aviso de solo lectura",
+      "area": "SE",
+      "phase": "F0",
+      "dep": "1.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "1"
+    },
+    {
+      "id": "2",
+      "task": "Cerrar la contradicción de la herramienta",
+      "area": "BE",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Proponer el ajuste documental de Q-01",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "3",
+      "task": "Aclarar la página si se aprueba",
+      "area": "UX",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Quitar SampleBadge sin cambiar el alcance de lectura",
+      "area": "UX",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "4",
+      "task": "Probar 401, catálogo y revocación",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Extender tests/muse-link.test.mts al catálogo de dos tools",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "4"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Herramienta:",
+      "text": "resolver la mención de enviar_a_hermes en DEPLOYMENT.md."
+    },
+    {
+      "strong": "Insignia:",
+      "text": "decidir si SampleBadge sale de /conecta-muse."
+    }
+  ],
+  "sources": [
+    "App/web/src/app/api/mcp/route.ts | completa",
+    "App/web/src/app/api/muse/link/route.ts | completa",
+    "App/web/src/lib/muse-link-store.ts | completa",
+    "App/web/src/app/conecta-muse/page.tsx | completa",
+    "App/web/DEPLOYMENT.md | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}
