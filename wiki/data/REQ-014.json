@@ -1,0 +1,594 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "shell-navegacion-y-marca",
+    "codigo": "listo",
+    "area": "UX"
+  },
+  "story": {
+    "id": "REQ-014",
+    "title": "Shell, navegación y marca",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Layout con barra y sidebar implementado",
+    "designNote": "El chip del encabezado dice sincronización pendiente de forma fija.",
+    "decision_po": "Pendiente",
+    "summary": "El shell autentica, muestra sidebar en escritorio y barra inferior en móvil con Inicio, Mi ruta, Mi bóveda, Playground, Marketplace y Perfil. El encabezado saluda con el primer nombre de la cuenta y un chip fijo de sincronización pendiente. La marca usa los tokens del Brand Book y prohíbe los colores alternos del export de Stitch (layout.tsx, nav-items.ts, README.md).",
+    "statement": "Como miembro quiero moverme entre las secciones con la marca de AgenticOS para reconocer en qué parte de mi cuenta estoy.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Navegación",
+      "EP-02 Identidad visual"
+    ],
+    "excluded": [
+      "Redibujar el isotipo",
+      "Sincronización real en el chip",
+      "Tema claro de producto"
+    ],
+    "integrations": [
+      {
+        "Elemento": "nav-items.ts",
+        "Tipo": "Lista",
+        "Cambio esperado": "Seis destinos del shell",
+        "Responsable": "UX"
+      },
+      {
+        "Elemento": "globals.css",
+        "Tipo": "Tokens",
+        "Cambio esperado": "Colores del Brand Book",
+        "Responsable": "UX"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Ir a las seis secciones y a su perfil desde el encabezado.",
+        "Que no puede hacer": "Tomar el chip como una sincronización comprobada."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "Los seis destinos están fijos en nav-items.ts.",
+        "Fuente": "App/web/src/components/shell/nav-items.ts:4-10",
+        "Ejemplo": "Playground está en la barra."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "El chip del encabezado dice sincronización pendiente aunque no consulta un conector.",
+        "Fuente": "App/web/src/app/(app)/layout.tsx:23-24",
+        "Ejemplo": "El comentario admite que no hay bóveda de servidor sincronizada."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "El saludo del escritorio usa el primer nombre de la sesión, no el preferredName.",
+        "Fuente": "App/web/src/app/(app)/layout.tsx:21",
+        "Ejemplo": "Inicio sí puede usar el nombre confirmado."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "No se usan los colores del export de Stitch que no están en el Brand Book.",
+        "Fuente": "App/web/README.md",
+        "Ejemplo": "Verdes y negros de ese export quedan fuera."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Navegación",
+        "Requisito medible": "Seis enlaces con destino real, no href # (nav-items.ts)."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "El chip fijo contradice un vínculo Muse que sí puede existir.",
+        "Mitigacion": "Alinearlo con la decisión de Inicio y Perfil.",
+        "Responsable": "UX"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "La marca depende del Brand Book citado por README, no reimpreso en este reporte.",
+        "Mitigacion": "No introducir colores nuevos en las pantallas de este trabajo.",
+        "Responsable": "UX"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el shell, cuando se lee nav-items.ts, entonces hay enlaces a inicio, ruta, boveda, playground, marketplace y perfil.",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado cualquier sesión, cuando se pinta el encabezado, entonces el chip dice sincronización pendiente sin leer muse_link (layout.tsx:24).",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un nombre de cuenta, cuando el sidebar saluda, entonces usa firstName de la sesión (layout.tsx:10 y 21).",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado App/web/README.md, cuando se revisan los tokens de marca, entonces los colores ajenos al Brand Book no se adoptan.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Menú",
+        "Resultado esperado": "Seis destinos.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Chip",
+        "Resultado esperado": "Texto fijo.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Saludo",
+        "Resultado esperado": "Primer nombre de la sesión.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Marca",
+        "Resultado esperado": "Sin los hex citados como ajenos en README.md.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Sesión simulada con nombre Nube Ensayo.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "La misma sesión con preferredName distinto, para ver qué saludo usa cada pantalla.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/shell-nav.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/shell-nav.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/shell-nav.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/shell-nav.test.mts"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Chip",
+        "Pregunta o supuesto": "¿El chip de sincronización sigue fijo o pasa a leer el estado del vínculo y de Hermes?",
+        "Recomendacion IA": "Dejarlo en pendiente de Hermes y no usarlo como estado del token MCP.",
+        "Impacto si se decide mal": "Un chip verde prematuro diría que la bóveda ya vive en Hermes.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Nombre",
+        "Pregunta o supuesto": "¿El saludo del shell debe usar preferredName cuando exista?",
+        "Recomendacion IA": "Sí, para no presentar dos nombres.",
+        "Impacto si se decide mal": "Dejarlo así confunde a quien confirmó otro nombre.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "No",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "UX",
+        "why": "El comentario del layout y el vínculo Muse no dicen lo mismo."
+      },
+      "Q-02": {
+        "area": "UX",
+        "why": "Inicio y el shell no usan el mismo nombre."
+      }
+    },
+    "flow": {
+      "main": [
+        "La sesión entra al layout.",
+        "Se pintan sidebar o barra.",
+        "El miembro cambia de sección.",
+        "El perfil sigue a un toque."
+      ],
+      "alt": [
+        "Sin sesión no hay shell.",
+        "El chip no consulta Hermes.",
+        "El saludo puede diferir del de Inicio."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "Sidebar",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Escritorio."
+      },
+      {
+        "Pantalla / componente": "Barra inferior",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Móvil."
+      },
+      {
+        "Pantalla / componente": "Chip de sincronización",
+        "Existe en el diseno": "Sí, texto fijo",
+        "Observaciones": "layout.tsx:24."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Describir la cáscara de la app y el chip que todavía no mide una sincronización."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Shell, navegación y marca — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "UX",
+        "role": "R"
+      }
+    ],
+    "layers": [
+      "La navegación no decide autorización.",
+      "Los tokens de color viven en globals.css.",
+      "El isotipo no se redibuja."
+    ],
+    "fields": [
+      {
+        "field": "href",
+        "type": "ruta",
+        "required": "Sí",
+        "description": "Destino de cada ítem",
+        "rule": "BR-01"
+      },
+      {
+        "field": "firstName",
+        "type": "texto",
+        "required": "Sí",
+        "description": "Saludo del shell",
+        "rule": "BR-03"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Shell actual.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-014"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Chip y nombre.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-014"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Ajuste de saludo.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-014"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Recorrido responsive.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-014"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-01",
+      "Tarea": "Assert de los seis href."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-01",
+      "Tarea": "No quitar Playground de la barra."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-02",
+      "Tarea": "Caracterizar el chip fijo."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-02",
+      "Tarea": "No ponerlo en verde sin una fuente real."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Leer navegación y chip",
+      "area": "UX",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Citar los seis enlaces y el texto fijo",
+      "area": "UX",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "2",
+      "task": "Proponer un solo criterio de saludo y de chip",
+      "area": "UX",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Alinear Q-01 y Q-02 con Inicio",
+      "area": "UX",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "3",
+      "task": "Unificar el saludo si se aprueba",
+      "area": "FE",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Usar preferredName en el shell cuando exista",
+      "area": "FE",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "4",
+      "task": "Recorrer la barra en ancho móvil y de escritorio",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Comprobar los seis destinos y el chip",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Chip:",
+      "text": "no presentarlo como sincronización hecha."
+    },
+    {
+      "strong": "Saludo:",
+      "text": "decidir si usa el nombre confirmado."
+    }
+  ],
+  "sources": [
+    "App/web/src/app/(app)/layout.tsx | completa",
+    "App/web/src/components/shell/nav-items.ts | completa",
+    "App/web/README.md | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

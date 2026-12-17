@@ -1,0 +1,677 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "playground-de-borradores",
+    "codigo": "listo",
+    "area": "FE"
+  },
+  "story": {
+    "id": "REQ-007",
+    "title": "Playground de borradores",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Editor React Flow implementado",
+    "designNote": "Guardar no ejecuta. Ejecutar permanece deshabilitado según PLAYGROUND.md.",
+    "decision_po": "Pendiente",
+    "summary": "El miembro crea y retoma borradores privados, parte de plantillas del catálogo y los edita con disparador, diez tipos de paso y conexiones. SQLite guarda por cuenta, con versión optimista, tope de 80 pasos y 160 conexiones, y cuerpo de 256 KB. El JSON exportado no es un contrato de ejecución. Copiloto, Hermes, Composio y Skills siguen pendientes (PLAYGROUND.md, workflow-schema.ts, workflows/route.ts).",
+    "statement": "Como miembro quiero dibujar y guardar flujos de mi cuenta para preparar automatizaciones sin ejecutarlas todavía.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Borradores privados",
+      "EP-02 Catálogo de plantillas"
+    ],
+    "excluded": [
+      "Ejecutar un flujo",
+      "Horarios activos",
+      "Conexiones Composio por usuario"
+    ],
+    "integrations": [
+      {
+        "Elemento": "SQLite member_workflows",
+        "Tipo": "Tabla",
+        "Cambio esperado": "Borrador JSON por user_id",
+        "Responsable": "BE"
+      },
+      {
+        "Elemento": "Catálogo wf/ec",
+        "Tipo": "Artefacto",
+        "Cambio esperado": "Plantillas de solo partida",
+        "Responsable": "FE"
+      },
+      {
+        "Elemento": "React Flow",
+        "Tipo": "UI",
+        "Cambio esperado": "Edición, deshacer y conexiones",
+        "Responsable": "FE"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Crear, editar, exportar y reabrir sus borradores.",
+        "Que no puede hacer": "Activar un flujo o leer el de otra cuenta."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "Guardar un borrador nunca programa ni ejecuta.",
+        "Fuente": "App/web/src/lib/workflow-schema.ts:1",
+        "Ejemplo": "estado queda en borrador."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "Hay como máximo 80 pasos y 160 conexiones.",
+        "Fuente": "App/web/src/lib/workflow-schema.ts:85-86",
+        "Ejemplo": "Pasar el tope rechaza el JSON."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "Los identificadores de paso son únicos y __trigger__ está reservado.",
+        "Fuente": "App/web/src/lib/workflow-schema.ts:91",
+        "Ejemplo": "Un id repetido no se guarda."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "El propietario sale de la sesión; otra cuenta recibe 404.",
+        "Fuente": "App/web/PLAYGROUND.md",
+        "Ejemplo": "El cliente no fija el dueño."
+      },
+      {
+        "ID": "BR-05",
+        "Regla": "La escritura exige Origin y X-Workflow-Account igual a la sesión.",
+        "Fuente": "App/web/src/app/api/workflows/route.ts:19",
+        "Ejemplo": "El header no autoriza por sí solo."
+      },
+      {
+        "ID": "BR-06",
+        "Regla": "El catálogo generado no se edita a mano; la fuente es catalogo/catalogo.json cuando existe.",
+        "Fuente": "App/web/PLAYGROUND.md",
+        "Ejemplo": "sync-workflow-catalog.mjs corre antes de dev y build."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Tamaño",
+        "Requisito medible": "Cuerpo acotado a 256 KB según PLAYGROUND.md."
+      },
+      {
+        "ID": "NFR-02",
+        "Atributo": "Aislamiento",
+        "Requisito medible": "Las consultas filtran por usuario e id y responden 404 si el flujo es de otra cuenta."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "Un borrador con nodos de aprobación puede leerse como un permiso ya concedido.",
+        "Mitigacion": "PLAYGROUND.md pide no presentarlos como barrera de ejecución.",
+        "Responsable": "UX"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "La ejecución real está en REQ-016 y hoy el botón sigue deshabilitado.",
+        "Mitigacion": "No habilitar Ejecutar en este requerimiento.",
+        "Responsable": "BE"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un borrador válido de la sesión, cuando POST /api/workflows guarda, entonces responde 201 y el estado es borrador (workflow-schema.ts:20).",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un grafo con más de 80 pasos, cuando parseWorkflowDraft corre (workflow-schema.ts:85), entonces lo rechaza.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el id de otra cuenta, cuando se pide GET /api/workflows/[id], entonces la respuesta es 404 según PLAYGROUND.md.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un conflicto de versión o un fallo de red, cuando el editor guarda, entonces conserva los cambios en pantalla (PLAYGROUND.md).",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-05",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el botón Ejecutar, cuando se abre un borrador, entonces permanece deshabilitado (PLAYGROUND.md).",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Alta",
+        "Resultado esperado": "201 y estado borrador.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Tope",
+        "Resultado esperado": "Error de validación.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Aislamiento",
+        "Resultado esperado": "404 cruzado.",
+        "Datos": "DS-03",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Conflicto",
+        "Resultado esperado": "La pantalla no pierde el grafo local.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-05",
+        "AC cubiertos": "AC-05",
+        "Tipo": "Ejecución",
+        "Resultado esperado": "Control deshabilitado.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Borrador simulado de dos pasos con disparador manual, sin URLs reales.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Grafo simulado de 81 pasos.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-03",
+        "Descripcion": "Dos cuentas simuladas dueno.a@example.test y dueno.b@example.test.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-05",
+        "Escenarios": "ESC-05",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/workflows-http.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/workflows.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/workflows-http.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/workflows-browser.mjs"
+      },
+      {
+        "Escenario": "ESC-05",
+        "Prueba automatizada prevista": "tests/workflows-browser.mjs"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Ejecución",
+        "Pregunta o supuesto": "¿Este corte sigue prohibiendo cualquier ejecución, incluida una simulación local?",
+        "Recomendacion IA": "Sí. La ejecución se diseña en REQ-016, con aislamiento.",
+        "Impacto si se decide mal": "Encender Ejecutar ahora dispararía acciones que el validador no interpreta.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Catálogo",
+        "Pregunta o supuesto": "¿Las 25 plantillas siguen siendo solo punto de partida, sin convertirse solas en acciones de apps?",
+        "Recomendacion IA": "Sí, como dice PLAYGROUND.md: no convierten una receta completa en acciones.",
+        "Impacto si se decide mal": "Convertirlas solas prometería accesos que el miembro no dio.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "No",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "BE",
+        "why": "El editor ya guarda, pero Ejecutar está apagado a propósito."
+      },
+      "Q-02": {
+        "area": "PM",
+        "why": "PLAYGROUND.md fija 25 plantillas publicadas."
+      }
+    },
+    "flow": {
+      "main": [
+        "El miembro abre /playground.",
+        "Elige una plantilla o un borrador vacío.",
+        "Edita pasos y conexiones.",
+        "Guarda con su versión.",
+        "Puede exportar el JSON."
+      ],
+      "alt": [
+        "Grafo inválido no se guarda.",
+        "Versión vieja conserva la pantalla.",
+        "Otra cuenta no lee el flujo.",
+        "Ejecutar no corre."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "/playground",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Lista y plantillas."
+      },
+      {
+        "Pantalla / componente": "/playground/[id]",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Editor. Ejecutar deshabilitado."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Describir el playground que ya guarda y lo que todavía no corre."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Playground de borradores — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Frontend",
+        "role": "R"
+      },
+      {
+        "who": "Backend",
+        "role": "C"
+      }
+    ],
+    "layers": [
+      "El cliente no elige propietario.",
+      "No se evalúan código, URLs ni condiciones al guardar (PLAYGROUND.md).",
+      "La exportación es un borrador, no un contrato de Hermes."
+    ],
+    "fields": [
+      {
+        "field": "nombre",
+        "type": "texto",
+        "required": "Sí",
+        "description": "Hasta 160 caracteres",
+        "rule": "BR-02"
+      },
+      {
+        "field": "nodes",
+        "type": "lista",
+        "required": "No",
+        "description": "Máximo 80 pasos",
+        "rule": "BR-02"
+      },
+      {
+        "field": "version",
+        "type": "entero",
+        "required": "Sí al actualizar",
+        "description": "Control optimista",
+        "rule": "BR-05"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Contrato del borrador.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-007"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Frontera con la ejecución.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-007"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Regresión de suites.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-007"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Smoke de dos cuentas.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-007"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-02",
+      "Tarea": "Conservar el tope de 80 en tests/workflows.test.mts."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-02",
+      "Tarea": "No subir el tope sin decisión."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-03",
+      "Tarea": "Conservar el 404 cruzado en tests/workflows-http.test.mts."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-03",
+      "Tarea": "Seguir filtrando por sesión."
+    },
+    {
+      "ID": "T03-test",
+      "AC / REQ": "AC-05",
+      "Tarea": "Assert de Ejecutar deshabilitado en el smoke de navegador."
+    },
+    {
+      "ID": "T03-impl",
+      "AC / REQ": "AC-05",
+      "Tarea": "No enlazar el botón a un runner."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "1",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Leer el alcance publicado",
+      "area": "FE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Contrastar PLAYGROUND.md con workflow-schema.ts",
+      "area": "FE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "1.2",
+      "task": "Listar lo que el botón Ejecutar no hace",
+      "area": "BE",
+      "phase": "F0",
+      "dep": "1.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "1"
+    },
+    {
+      "id": "2",
+      "task": "Mantener el contrato de no ejecución",
+      "area": "BE",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Dejar escrito el rechazo de Q-01 en el expediente",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "1"
+    },
+    {
+      "id": "3",
+      "task": "Sostener las suites actuales",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Correr tests/workflows.test.mts y workflows-http.test.mts",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "4",
+      "task": "Smoke de aislamiento y botón",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Revisar 404 cruzado y Ejecutar deshabilitado",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Ejecución:",
+      "text": "mantener Ejecutar apagado hasta REQ-016."
+    },
+    {
+      "strong": "Plantillas:",
+      "text": "no convertirlas solas en acciones de apps."
+    }
+  ],
+  "sources": [
+    "App/web/PLAYGROUND.md | completa",
+    "App/web/src/lib/workflow-schema.ts | completa",
+    "App/web/src/app/api/workflows/route.ts | completa",
+    "App/web/README.md | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

@@ -1,0 +1,252 @@
+/** Fichas REQ-001 a REQ-009. Hechos citados del repositorio; el resto queda en preguntas Abiertas. */
+export const specsA = [
+  {
+    id: "REQ-001",
+    slug: "autenticacion-google-y-enlace-magico",
+    codigo: "listo",
+    area: "SE",
+    title: "Autenticación con Google y enlace mágico",
+    design: "Pantalla /login implementada en código",
+    designNote: "La pantalla de acceso está en App/web/src/app/login/LoginForm.tsx. No hay maqueta firmada en este expediente.",
+    summary: "El miembro entra a AgenticOS con Google (solo si hay cliente OAuth) o con un enlace de un solo uso que vence en 15 minutos. Better Auth guarda la sesión 14 días, cifra tokens de proveedor y solo enlaza cuentas de Google con el mismo correo verificado. Sin Resend, el desarrollo escribe el enlace en la terminal y en .data/dev-mail.log; en producción el envío falla a propósito (App/web/src/lib/auth.ts, App/web/src/lib/email.ts, App/web/README.md).",
+    statement: "Como miembro quiero entrar con Google o con un enlace a mi correo para usar mi cuenta sin compartir una contraseña de AgenticOS.",
+    role: "Miembro",
+    epics: ["EP-01 Acceso del miembro", "EP-02 Identidad verificada"],
+    excluded: ["Facebook, WhatsApp, LinkedIn, Apple y ChatGPT, mostrados como Próximamente en LoginForm.tsx", "Scopes de Gmail, Drive o Calendar", "Contraseña propia de AgenticOS"],
+    integrations: [
+      { Elemento: "Google OAuth", Tipo: "OIDC", "Cambio esperado": "Identidad openid email profile", Responsable: "SE" },
+      { Elemento: "Resend", Tipo: "Correo transaccional", "Cambio esperado": "Entrega del enlace mágico", Responsable: "IN" },
+      { Elemento: "Better Auth", Tipo: "Librería", "Cambio esperado": "Sesión, magic link y callback", Responsable: "BE" },
+    ],
+    roles: [
+      { Rol: "Miembro", "Que puede hacer": "Entrar con Google o pedir un enlace a su correo.", "Que no puede hacer": "Elegir la ruta next hacia un sitio externo." },
+      { Rol: "Visitante", "Que puede hacer": "Ver /login.", "Que no puede hacer": "Abrir el shell de la app sin sesión." },
+    ],
+    rules: [
+      { ID: "BR-01", Regla: "Google solo se ofrece si existen GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET.", Fuente: "App/web/src/lib/auth-config.ts:4", Ejemplo: "Sin esas variables el botón queda deshabilitado." },
+      { ID: "BR-02", Regla: "El enlace mágico vence en 15 minutos y el token se guarda hasheado.", Fuente: "App/web/src/lib/auth.ts:44-46", Ejemplo: "Un enlace usado o vencido no abre sesión." },
+      { ID: "BR-03", Regla: "La sesión dura 14 días y se renueva al día.", Fuente: "App/web/src/lib/auth.ts:19-21", Ejemplo: "El comentario del código marca esa duración como propuesta por confirmar." },
+      { ID: "BR-04", Regla: "El enlace automático de cuentas solo confía en Google y exige el mismo correo verificado.", Fuente: "App/web/src/lib/auth.ts:26-29", Ejemplo: "Otro proveedor no se une solo por coincidir el texto del correo." },
+      { ID: "BR-05", Regla: "Sin Resend, producción no envía el enlace; desarrollo lo anota en consola y en .data/dev-mail.log.", Fuente: "App/web/src/lib/email.ts:43-51", Ejemplo: "NODE_ENV=production y sin API key lanza error." },
+      { ID: "BR-06", Regla: "La redirección next solo acepta una ruta interna que empiece con / y no con //.", Fuente: "App/web/src/app/login/page.tsx:64-66", Ejemplo: "next=https://otro.example se ignora y va a /inicio." },
+    ],
+    nfr: [
+      { ID: "NFR-01", Atributo: "Confidencialidad", "Requisito medible": "encryptOAuthTokens está activo en App/web/src/lib/auth.ts:25." },
+      { ID: "NFR-02", Atributo: "Disponibilidad del correo", "Requisito medible": "El botón de enlace se deshabilita en producción si no hay entrega (LoginForm.tsx:99)." },
+    ],
+    risks: [
+      { Tipo: "Riesgo", Descripcion: "La duración de 14 días está comentada como propuesta por confirmar en auth.ts:20.", Mitigacion: "El PO fija la vigencia antes de tratarla como política cerrada.", Responsable: "SE" },
+      { Tipo: "Dependencia", Descripcion: "Google y Resend dependen de variables que no viven en el repositorio.", Mitigacion: "El entorno sin llaves degrada el botón o el envío, no inventa un acceso.", Responsable: "IN" },
+      { Tipo: "Riesgo", Descripcion: "DEPLOYMENT.md registra que el login completo con Google en el dominio temporal aún requería prueba del usuario.", Mitigacion: "Repetir el recorrido con una cuenta de ensayo antes de salir de modo prueba.", Responsable: "QA" },
+    ],
+    ac: [
+      { id: "AC-01", tipo: "Funcional", text: "Dado un entorno con GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET (auth-config.ts:4), cuando la persona pulsa Continuar con Google en LoginForm.tsx:74, entonces el cliente pide el proveedor google y conserva la ruta interna next." },
+      { id: "AC-02", tipo: "Negativo", text: "Dado un entorno sin esas variables, cuando se pinta /login, entonces el botón de Google queda deshabilitado y se muestra el aviso de LoginForm.tsx:82." },
+      { id: "AC-03", tipo: "Funcional", text: "Dado un correo válido y Resend configurado, cuando se pide el enlace, entonces el mensaje dice que es de un solo uso y vence en 15 minutos (email.ts:18 y auth.ts:45)." },
+      { id: "AC-04", tipo: "Negativo", text: "Dado NODE_ENV=production sin RESEND_API_KEY o EMAIL_FROM, cuando se intenta enviar el enlace, entonces sendMagicLinkEmail lanza error (email.ts:43-44) y el botón permanece deshabilitado (LoginForm.tsx:99)." },
+      { id: "AC-05", tipo: "Borde", text: "Dado next con esquema externo o doble diagonal, cuando safeNext evalúa el parámetro (login/page.tsx:64-66), entonces el destino es /inicio." },
+      { id: "AC-06", tipo: "Negativo", text: "Dado un segundo proveedor que no es google, cuando Better Auth evalúa accountLinking (auth.ts:26-29), entonces no se une la cuenta solo por el texto del correo." },
+    ],
+    esc: [
+      { id: "ESC-01", ac: "AC-01", tipo: "Feliz", result: "La llamada social usa provider google y callbackURL interno.", ds: "DS-01", nivel: "UI", test: "tests/auth-google.test.mts" },
+      { id: "ESC-02", ac: "AC-02", tipo: "Configuración ausente", result: "Botón deshabilitado y texto de variables faltantes.", ds: "DS-02", nivel: "UI", test: "tests/auth-google.test.mts" },
+      { id: "ESC-03", ac: "AC-03", tipo: "Feliz", result: "El HTML del correo anuncia un solo uso y 15 minutos.", ds: "DS-01", nivel: "Unitaria", test: "tests/auth-magic-link.test.mts" },
+      { id: "ESC-04", ac: "AC-04", tipo: "Producción sin correo", result: "La función lanza y no escribe el enlace en el log de desarrollo.", ds: "DS-02", nivel: "Unitaria", test: "tests/auth-magic-link.test.mts" },
+      { id: "ESC-05", ac: "AC-05", tipo: "Open redirect", result: "Destino forzado a /inicio.", ds: "DS-03", nivel: "Unitaria", test: "tests/auth-next.test.mts" },
+      { id: "ESC-06", ac: "AC-06", tipo: "Vinculación", result: "trustedProviders permanece solo google.", ds: "DS-03", nivel: "Unitaria", test: "tests/auth-linking.test.mts" },
+    ],
+    ds: [
+      { id: "DS-01", text: "Cuenta simulada persona.ensayo@example.test con cliente OAuth de laboratorio y buzón simulado.", n: 1 },
+      { id: "DS-02", text: "Entorno simulado sin variables de Google ni de Resend.", n: 1 },
+      { id: "DS-03", text: "Valores next simulados: /inicio, //example.test y https://example.test/robo.", n: 3 },
+    ],
+    questions: [
+      { id: "Q-01", cat: "Sesión", area: "SE", bloquea: "Sí", who: "PO", why: "La vigencia está marcada como propuesta en el propio código.", q: "¿La sesión de 14 días con renovación diaria de auth.ts:19-21 queda como política?", rec: "Mantener 14 días en el piloto y registrarla como decisión, no como comentario.", impacto: "Una vigencia distinta cambia el riesgo de sesión robada y los criterios de prueba.", },
+      { id: "Q-02", cat: "Correo", area: "IN", bloquea: "Sí", who: "PO", why: "Producción hoy rechaza el envío si falta Resend.", q: "¿El piloto debe entregar enlaces con Resend antes de abrir el acceso por correo?", rec: "No anunciar el enlace por correo hasta tener dominio verificado y EMAIL_FROM.", impacto: "Sin eso, el botón sigue apagado en producción o el equipo cae en el log de desarrollo.", },
+      { id: "Q-03", cat: "Vinculación", area: "SE", bloquea: "Sí", who: "PO", why: "El enlace mágico verifica correo, pero trustedProviders solo lista google.", q: "¿Un correo verificado por enlace mágico puede unirse a una cuenta Google ya existente?", rec: "No ampliar trustedProviders hasta una prueba de las dos direcciones con cuentas simuladas.", impacto: "Unir de más fusiona bóvedas; no unir deja a la misma persona con dos cuentas.", },
+      { id: "Q-04", cat: "Alcance", area: "PM", bloquea: "No", who: "PO", why: "La interfaz ya muestra proveedores que el código no conecta.", q: "¿Facebook, WhatsApp, LinkedIn, Apple y ChatGPT salen del MVP o siguen como Próximamente?", rec: "Dejarlos visibles como Próximamente, sin implementarlos en este corte.", impacto: "Implementarlos ahora abre scopes y revisiones que este código no cubre.", },
+    ],
+    groups: [
+      { phase: "F0", area: "SE", task: "Confirmar el contrato de acceso ya escrito", leaves: [
+        { task: "Contrastar README de acceso con auth.ts y LoginForm.tsx", hours: 2 },
+        { task: "Listar variables de Google y Resend sin copiar sus valores", hours: 1, area: "IN" },
+      ] },
+      { phase: "F1", area: "SE", task: "Cerrar decisiones de sesión y vinculación", leaves: [
+        { task: "Documentar la vigencia que el PO confirme", hours: 2 },
+        { task: "Definir si el enlace mágico entra a trustedProviders", hours: 3 },
+      ] },
+      { phase: "F2", area: "QA", task: "Cubrir los huecos de prueba del acceso", leaves: [
+        { task: "Agregar la prueba prevista de safeNext", hours: 3 },
+        { task: "Agregar la prueba prevista de envío ausente en producción", hours: 3 },
+      ] },
+      { phase: "F3", area: "QA", task: "Verificar el recorrido de acceso", leaves: [
+        { task: "Recorrer Google deshabilitado y enlace de desarrollo con buzón simulado", hours: 3 },
+        { task: "Revisar que el callback no pida scopes de Gmail, Drive ni Calendar", hours: 2, area: "SE" },
+      ] },
+    ],
+    phases: [
+      { Fase: "F0 Descubrimiento", Contenido: "Lectura del acceso ya implementado.", Salida: "Contrato citado y huecos listados." },
+      { Fase: "F1 Contrato", Contenido: "Decisiones de vigencia, correo y vinculación.", Salida: "Respuestas del PO registradas en una versión nueva." },
+      { Fase: "F2 Construcción", Contenido: "Pruebas que hoy no existen para next y producción sin Resend.", Salida: "Pruebas previstas en rojo y luego en verde." },
+      { Fase: "F3 Verificación", Contenido: "Recorrido de /login sin datos reales.", Salida: "Evidencia de botones, aviso y destino interno." },
+    ],
+    tdd: [
+      { ac: "AC-05", test: "Escribir tests/auth-next.test.mts con destinos externos simulados.", impl: "Ajustar safeNext solo si un caso simulado no cae en /inicio." },
+      { ac: "AC-04", test: "Escribir el caso de producción sin Resend en tests/auth-magic-link.test.mts.", impl: "Conservar el throw de email.ts:43 y el botón deshabilitado." },
+      { ac: "AC-02", test: "Escribir el caso de Google ausente en tests/auth-google.test.mts.", impl: "Mantener googleEnabled en false cuando falten las dos variables." },
+      { ac: "AC-06", test: "Fijar trustedProviders en una prueba de configuración.", impl: "No agregar proveedores hasta que Q-03 se responda." },
+    ],
+    flow: {
+      main: ["La persona abre /login.", "Elige Google o escribe su correo.", "Google devuelve identidad o el correo entrega el enlace.", "Better Auth abre la sesión.", "safeNext lleva a una ruta interna."],
+      alt: ["Sin cliente Google, el botón no se pulsa.", "Sin Resend en producción, el envío falla.", "next externo se sustituye por /inicio.", "El enlace vence a los 15 minutos."],
+    },
+    screens: [
+      { "Pantalla / componente": "/login", "Existe en el diseno": "Sí, en código", Observaciones: "LoginForm.tsx muestra Google, correo y la lista Próximamente." },
+      { "Pantalla / componente": "Correo del enlace", "Existe en el diseno": "Sí, en código", Observaciones: "email.ts arma HTML de AgenticOS sin adjuntar secretos." },
+    ],
+    layers: [
+      "Better Auth vive en el servidor; el cliente solo llama authClient (auth-client.ts).",
+      "Los tokens de proveedor se cifran y no se agregan scopes de buzón o calendario (auth.ts:37-38).",
+      "El log de desarrollo del enlace no debe existir en producción (email.ts:43).",
+    ],
+    fields: [
+      { field: "email", type: "texto", required: "Sí para el enlace", description: "Correo que pide el formulario", rule: "BR-05" },
+      { field: "next", type: "ruta", required: "No", description: "Destino interno posterior al acceso", rule: "BR-06" },
+      { field: "session.expiresIn", type: "segundos", required: "Sí", description: "Vigencia propuesta de 14 días", rule: "BR-03" },
+    ],
+    raci: [{ who: "PO", role: "A" }, { who: "Seguridad", role: "C" }, { who: "Backend", role: "R" }],
+    todo: [
+      { strong: "Vigencia:", text: "el PO confirma o cambia los 14 días de auth.ts:20." },
+      { strong: "Correo:", text: "decidir si Resend entra al piloto (README.md, tabla de acceso)." },
+      { strong: "Vinculación:", text: "responder si el enlace mágico puede unirse a Google." },
+    ],
+    sources: [
+      "App/web/src/lib/auth.ts | completa",
+      "App/web/src/lib/auth-config.ts | completa",
+      "App/web/src/lib/email.ts | completa",
+      "App/web/src/app/login/LoginForm.tsx | completa",
+      "App/web/src/app/login/page.tsx | completa",
+      "App/web/README.md | completa",
+      "App/web/DEPLOYMENT.md | parcial",
+    ],
+    motivo: "Primer inventario del acceso ya implementado en la app.",
+  },
+  {
+    id: "REQ-002",
+    slug: "sesion-y-rutas-protegidas",
+    codigo: "listo",
+    area: "SE",
+    title: "Sesión de servidor y rutas protegidas",
+    design: "Shell (app) y proxy implementados",
+    designNote: "El layout App/web/src/app/(app)/layout.tsx exige sesión. El proxy solo mira la cookie.",
+    summary: "Las rutas del shell, onboarding, playground y conecta-muse exigen sesión. proxy.ts solo redirige si falta la cookie y no autoriza. requireSession() en el servidor manda a /login si Better Auth no devuelve sesión. Las APIs privadas responden 401 en JSON. Quedan públicas la portada, legales, instalar, intro y probar-muse (App/web/src/proxy.ts, App/web/src/lib/session.ts).",
+    statement: "Como miembro quiero que mis pantallas privadas solo abran con mi sesión para que otra persona no vea mi contexto.",
+    role: "Miembro",
+    epics: ["EP-01 Autorización del shell", "EP-02 APIs con sesión"],
+    excluded: ["Autorización por el código de taller", "Organizaciones compartidas", "Row Level Security de PostgreSQL"],
+    integrations: [
+      { Elemento: "Better Auth getSession", Tipo: "Sesión", "Cambio esperado": "Identidad del miembro en el servidor", Responsable: "BE" },
+      { Elemento: "Cookie de sesión", Tipo: "Navegador", "Cambio esperado": "Redirección optimista del proxy", Responsable: "SE" },
+    ],
+    roles: [
+      { Rol: "Miembro con sesión", "Que puede hacer": "Abrir /inicio, /ruta, /boveda, /playground, /marketplace, /perfil, /onboarding y /conecta-muse.", "Que no puede hacer": "Autorizar una API solo con la cookie vista por el proxy." },
+      { Rol: "Visitante", "Que puede hacer": "Abrir portada, legales, /instalar, /intro y /probar-muse.", "Que no puede hacer": "Leer /api/context, /api/workflows o /api/muse/link." },
+    ],
+    rules: [
+      { ID: "BR-01", Regla: "El proxy redirige a /login?next= si no hay cookie y no es la autorización real.", Fuente: "App/web/src/proxy.ts:5-14", Ejemplo: "Una cookie inválida todavía debe caer en requireSession." },
+      { ID: "BR-02", Regla: "requireSession redirige a /login cuando getSession no devuelve sesión.", Fuente: "App/web/src/lib/session.ts:11-14", Ejemplo: "El layout del shell llama requireSession antes de pintar." },
+      { ID: "BR-03", Regla: "El matcher cubre inicio, ruta, boveda, marketplace, perfil, conecta-muse, onboarding y playground.", Fuente: "App/web/src/proxy.ts:17-18", Ejemplo: "/intro no está en el matcher." },
+      { ID: "BR-04", Regla: "GET /api/context sin sesión responde 401 y no redirige.", Fuente: "App/web/src/app/api/context/route.ts:11-12", Ejemplo: "El cuerpo avisa que hay que iniciar sesión." },
+      { ID: "BR-05", Regla: "La identidad de escritura del contexto sale de la sesión, no del cuerpo.", Fuente: "App/web/src/app/api/context/route.ts:21-22", Ejemplo: "X-Context-Account distinto de la sesión responde 409." },
+    ],
+    nfr: [
+      { ID: "NFR-01", Atributo: "Autorización", "Requisito medible": "Cada página protegida del layout llama requireSession (layout.tsx:9)." },
+      { ID: "NFR-02", Atributo: "Caché", "Requisito medible": "Las respuestas de /api/context llevan Cache-Control private, no-store (context/route.ts:7)." },
+    ],
+    risks: [
+      { Tipo: "Riesgo", Descripcion: "Confiar solo en proxy.ts dejaría pasar una cookie presente pero inválida.", Mitigacion: "Mantener requireSession y el 401 de cada API.", Responsable: "SE" },
+      { Tipo: "Dependencia", Descripcion: "Marketplace y Mi ruta no llaman requireSession en su página; dependen del layout.", Mitigacion: "No mover esas páginas fuera de (app) sin repetir la verificación.", Responsable: "FE" },
+    ],
+    ac: [
+      { id: "AC-01", tipo: "Negativo", text: "Dado un request sin cookie a /inicio, cuando corre proxy.ts:8-13, entonces redirige a /login con next=/inicio." },
+      { id: "AC-02", tipo: "Negativo", text: "Dado un layout de app sin sesión de Better Auth, cuando requireSession corre (session.ts:11-14), entonces redirige a /login." },
+      { id: "AC-03", tipo: "Negativo", text: "Dado un GET /api/context sin sesión, cuando corre route.ts:11-12, entonces la respuesta es 401 JSON y no un redirect." },
+      { id: "AC-04", tipo: "Funcional", text: "Dado un visitante, cuando abre /privacidad, /instalar, /intro o /probar-muse, entonces el matcher de proxy.ts:18 no las intercepta." },
+      { id: "AC-05", tipo: "Borde", text: "Dado un PUT /api/context con X-Context-Account distinto al user id de la sesión, cuando corre route.ts:22, entonces responde 409 y no guarda." },
+    ],
+    esc: [
+      { id: "ESC-01", ac: "AC-01", tipo: "Sin cookie", result: "Redirect a /login con next interno.", ds: "DS-01", nivel: "API", test: "tests/session-proxy.test.mts" },
+      { id: "ESC-02", ac: "AC-02", tipo: "Cookie inválida", result: "requireSession redirige aunque el proxy haya dejado pasar.", ds: "DS-01", nivel: "Unitaria", test: "tests/session-proxy.test.mts" },
+      { id: "ESC-03", ac: "AC-03", tipo: "API anónima", result: "401 y Cache-Control private, no-store.", ds: "DS-02", nivel: "API", test: "tests/context-http.test.mts" },
+      { id: "ESC-04", ac: "AC-04", tipo: "Rutas públicas", result: "Esas rutas no están en el matcher.", ds: "DS-02", nivel: "Unitaria", test: "tests/session-proxy.test.mts" },
+      { id: "ESC-05", ac: "AC-05", tipo: "Pestaña vieja", result: "409 sin escritura.", ds: "DS-03", nivel: "API", test: "tests/context-http.test.mts" },
+    ],
+    ds: [
+      { id: "DS-01", text: "Request simulado sin cookie y request con cookie de sesión inválida hacia /inicio.", n: 2 },
+      { id: "DS-02", text: "GET simulado a /api/context y a /intro sin sesión.", n: 2 },
+      { id: "DS-03", text: "Dos cuentas simuladas cuenta.a@example.test y cuenta.b@example.test con header de cuenta cruzado.", n: 2 },
+    ],
+    questions: [
+      { id: "Q-01", cat: "Superficie", area: "SE", bloquea: "Sí", who: "PO", why: "probar-muse explica el vínculo, pero es pública.", q: "¿/probar-muse debe seguir pública o pasar detrás de sesión?", rec: "Dejarla pública: el archivo no llama requireSession y se presenta como guía.", impacto: "Ponerla privada esconde la guía; dejar datos de cuenta ahí filtraría contexto. Hoy no lee la bóveda." },
+      { id: "Q-02", cat: "Defensa", area: "SE", bloquea: "No", who: "PO", why: "El propio proxy documenta que no autoriza.", q: "¿Se agrega una prueba automática que una cookie inválida no baste para pintar /inicio?", rec: "Sí, como regresión de session.ts y del layout.", impacto: "Sin esa prueba, un cambio futuro puede volver a confiar en la cookie." },
+    ],
+    groups: [
+      { phase: "F0", area: "SE", task: "Inventariar la frontera de sesión", leaves: [
+        { task: "Cruzar el matcher de proxy.ts con las páginas públicas", hours: 2 },
+        { task: "Anotar qué APIs responden 401 en vez de redirigir", hours: 2, area: "BE" },
+      ] },
+      { phase: "F1", area: "SE", task: "Cerrar la duda de la guía pública", leaves: [
+        { task: "Registrar la decisión de Q-01 sobre /probar-muse", hours: 1, area: "PM" },
+      ] },
+      { phase: "F2", area: "QA", task: "Agregar la regresión de cookie inválida", leaves: [
+        { task: "Escribir tests/session-proxy.test.mts para matcher y safe redirect", hours: 4 },
+      ] },
+      { phase: "F3", area: "QA", task: "Repetir el rechazo anónimo ya cubierto en contexto", leaves: [
+        { task: "Ejecutar tests/context-http.test.mts en base temporal", hours: 2 },
+        { task: "Comprobar 401 de /api/workflows y /api/muse/link sin sesión", hours: 2, area: "BE" },
+      ] },
+    ],
+    phases: [
+      { Fase: "F0 Descubrimiento", Contenido: "Mapa de rutas con y sin sesión.", Salida: "Lista citada de matcher y excepciones." },
+      { Fase: "F1 Contrato", Contenido: "Decisión sobre la guía pública.", Salida: "Q-01 respondida en una versión nueva." },
+      { Fase: "F2 Construcción", Contenido: "Prueba de proxy y cookie inválida.", Salida: "Prueba prevista en verde sin tocar producción a ciegas." },
+      { Fase: "F3 Verificación", Contenido: "Suites HTTP ya existentes más un smoke de 401.", Salida: "Evidencia de aislamiento anónimo." },
+    ],
+    tdd: [
+      { ac: "AC-01", test: "Redactar el caso sin cookie en tests/session-proxy.test.mts.", impl: "Conservar el redirect de proxy.ts." },
+      { ac: "AC-04", test: "Assert de que /intro y /probar-muse no entran al matcher.", impl: "Cambiar el matcher solo si el PO responde Q-01." },
+      { ac: "AC-05", test: "Reusar el caso de cuenta cruzada de tests/context-http.test.mts.", impl: "Mantener el 409 de route.ts:22." },
+    ],
+    flow: {
+      main: ["La persona pide una ruta del shell.", "El proxy mira la cookie.", "La página llama requireSession.", "Better Auth confirma la sesión.", "La pantalla pinta solo datos de ese user id."],
+      alt: ["Sin cookie, redirect a /login.", "Sin sesión real, redirect aunque haya cookie.", "API sin sesión responde 401.", "Header de otra cuenta responde 409."],
+    },
+    screens: [
+      { "Pantalla / componente": "Shell (app)", "Existe en el diseno": "Sí, en código", Observaciones: "layout.tsx:9 llama requireSession." },
+      { "Pantalla / componente": "/login", "Existe en el diseno": "Sí, en código", Observaciones: "Destino del proxy y de requireSession." },
+    ],
+    layers: [
+      "La cookie es una pista; la sesión de servidor es la fuente (session.ts:6).",
+      "Las APIs no usan el redirect del proxy: responden JSON con estado.",
+      "El header de cuenta no sustituye al propietario (context/route.ts:21).",
+    ],
+    fields: [
+      { field: "cookie de sesión", type: "cookie", required: "No", description: "Presencia usada solo por el proxy", rule: "BR-01" },
+      { field: "session.user.id", type: "texto", required: "Sí en rutas privadas", description: "Propietario derivado en servidor", rule: "BR-05" },
+    ],
+    raci: [{ who: "PO", role: "A" }, { who: "Seguridad", role: "R" }],
+    todo: [
+      { strong: "Guía pública:", text: "responder si /probar-muse sigue fuera del matcher." },
+      { strong: "Regresión:", text: "agregar la prueba de cookie inválida que hoy no está en tests/." },
+    ],
+    sources: [
+      "App/web/src/proxy.ts | completa",
+      "App/web/src/lib/session.ts | completa",
+      "App/web/src/app/(app)/layout.tsx | completa",
+      "App/web/src/app/api/context/route.ts | completa",
+      "App/web/src/app/probar-muse/page.tsx | completa",
+      "App/web/README.md | completa",
+    ],
+    motivo: "Separar la redirección optimista de la autorización real.",
+  },
+];
