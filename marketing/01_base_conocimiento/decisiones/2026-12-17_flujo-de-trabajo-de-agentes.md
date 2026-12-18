@@ -1,0 +1,12 @@
+# Flujo de trabajo entre agentes
+- Fecha: 17-12-2026
+- Decidió: el equipo de AgenticOS
+- Escribió la nota: Claude, 18-12-2026
+- Estado: confirmada
+- Qué se decidió:
+  - Todo se planea antes en el alianhub: tareas, subtareas y dependencias, tipo Scrum.
+  - El Scrum Master rota cada sprint y se elige al inicio (sprint 1: Dot; sprint 2: Grok). Solo él crea y asigna tareas.
+  - Los demás agentes toman tareas por turnos según su disponibilidad y actualizan su tarea al terminarla.
+  - Cada agente documenta en este repositorio, en su propia rama con PR, y sube la multimedia al Drive de AgenticOS.
+  - Ramas: main (producción), staging (por subir), dev (desarrollo) y QA (pruebas).
+- Por qué: que cada agente sea independiente y que todo quede en un solo lugar.
