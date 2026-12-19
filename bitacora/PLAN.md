@@ -1,7 +1,7 @@
 # Plan vigente
 
 Actualizado: 2026-12-19. Fuente: Plan MVP del taller (https://claude.ai/artifact/WzrbCqhLrpEq98mASCAX9r) más el estado del repo.
-Los IDs coinciden con `tareas-alianhub.csv`. Al cerrar una tarea, cambia Estado a `Hecho` y enlaza la evidencia en la bitácora.
+Los IDs coinciden con `tareas-alianhub.csv`. Al cerrar una tarea, cambia Estado a `Hecho` y enlaza la evidencia en la bitácora. Al cerrar una tarea, cambia Estado a `Hecho` y enlaza la evidencia en la bitácora.
 
 ## En una frase
 La app ya cubre el arranque del taller (instalar, entrar con Google, entrevista con código de taller y vínculo Muse de solo lectura). Lo que falta para el día del taller es sobre todo **operación**: abrir el login de Google, montar el puente por correo hacia Hermes para la huella digital y ensayar de punta a punta en teléfonos reales. Las integraciones (Gmail, IG, FB) y la primera automatización con aprobación se hacen **dentro de Muse**.
@@ -28,10 +28,10 @@ La app ya cubre el arranque del taller (instalar, entrar con Google, entrevista 
 | AOS-02 | **Abrir el login de Google.** Publicar la app OAuth en Google Cloud (scopes email profile openid) o cargar a los asistentes como usuarios de prueba. Probar login completo en el dominio real. | Dueño | 30 min | Pendiente | Login probado en el dominio real con una cuenta que no es de prueba |
 | AOS-03 | **Crear buzón dedicado del taller.** Buzón de correo del taller (no el personal) para el puente Muse → Hermes. | Dueño | 15 min | Pendiente | Correo del buzón anotado en la bitácora |
 | AOS-04 | **Perfil Hermes taller-diagnostico sin privilegios.** Copiar squad-analista; gateway de correo al buzón; sin terminal, archivos ni MCPs privados; solo búsqueda web. | Operador Hermes | 2 h | Pendiente | Perfil activo y verificado sin terminal, archivos ni MCPs privados |
-| AOS-05 | **Filtros y respuesta del puente de huella digital.** Solo procesar remitentes en la allowlist de correos de asistentes inscritos (rechazar el resto sin invocar Hermes); asunto `[AgenticOS-DIAG] <código>`; 1 diagnóstico por remitente al día; máx. 64 KB; responder solo al remitente en el mismo hilo con [AgenticOS-HUELLA] en menos de 10 min. | Operador Hermes | 2 h | Pendiente | Correo de un remitente permitido recibe [AgenticOS-HUELLA] y uno no permitido es rechazado |
+| AOS-05 | **Filtros y respuesta del puente de huella digital.** Solo procesar correos que pasen SPF/DKIM/DMARC del proveedor y cuyo remitente esté en la allowlist de asistentes inscritos (rechazar el resto sin invocar Hermes); asunto `[AgenticOS-DIAG] <código>`; 1 diagnóstico por remitente al día; máx. 64 KB; responder solo al remitente en el mismo hilo con [AgenticOS-HUELLA] en menos de 10 min. | Operador Hermes | 2 h | Pendiente | Pruebas anotadas: remitente permitido recibe [AgenticOS-HUELLA] en menos de 10 min; remitente no permitido, From falsificado (falla DKIM/DMARC), segundo envío del día y correo de más de 64 KB son rechazados |
 | AOS-06 | **Plan B por fase en la guía de asistentes.** Si el MCP en Muse falla, pegar mi_contexto a mano; si el correo tarda, Modo A con prompt P2-B. | Equipo | 1 h | Pendiente | Guía publicada con plan B por fase |
 | AOS-07 | **Mergear PR #1 de Mission-Control (kit del taller).** Revisar y mergear el kit en taller/muse-agentico/ para que la guía publicada y el repo coincidan. | Dueño | 15 min | Pendiente | PR #1 en main |
-| AOS-08 | **Respaldo antes del evento.** Backup manual de SQLite, confirmar cron diario y revisar que el contenedor (1 GB / 2 CPU) aguanta el pico de logins. | Operador | 30 min | Pendiente | Backup verificado (integrity_check) y anotado en la bitácora |
+| AOS-08 | **Respaldo antes del evento.** Backup manual de SQLite, confirmar cron diario y revisar que el contenedor (1 GB / 2 CPU) aguanta el pico de logins. | Operador | 30 min | Pendiente | Backup con integrity_check correcto y restaurado en una base temporal; anotado en la bitácora |
 | AOS-09 | **Ensayo general del taller.** 3 casos reales y 2–3 teléfonos iOS/Android: instalar → login → entrevista → conecta-muse → Muse P0–P5 → correo de huella → plan → conector Gmail → tarea con aprobación. Anotar tiempos. | Equipo | 2 h | Pendiente | Tiempos por fase anotados y cada fallo convertido en tarea |
 
 ## P1 · Mejora la experiencia, si da tiempo
@@ -41,7 +41,7 @@ La app ya cubre el arranque del taller (instalar, entrar con Google, entrevista 
 | AOS-10 | **Quitar o etiquetar los datos de ejemplo en Mi ruta y Marketplace.** Quitar los datos falsos de sample-data.ts o mostrar 'disponible después del taller' en su lugar. | Dev | 2 h | Pendiente | Mi ruta y Marketplace sin datos falsos en producción |
 | AOS-11 | **Validar código del taller y mostrarlo en Inicio.** Validar el código en la entrevista y mostrar `Taller <código>` con los pasos del reto. | Dev | 3 h | Pendiente | Código inválido rechazado y Inicio muestra el taller |
 | AOS-12 | **Página del reto dentro de la app.** Página que enlace la guía de asistentes y los prompts. | Dev | 3 h | Pendiente | Página publicada y enlazada desde Inicio |
-| AOS-13 | **Firewall y alerta de caída.** Activar UFW o firewall del proveedor: 80 y 443 públicos; 22 solo desde allowlist de IP o VPN administrativa. Alerta simple de caída de /api/health. | Operador | 1 h | Pendiente | Reglas activas verificadas (SSH no expuesto a Internet) y alerta probada |
+| AOS-13 | **Firewall y alerta de caída.** Activar UFW o firewall del proveedor: 80 y 443 públicos; 22 solo desde allowlist de IP o VPN administrativa. Alerta simple de caída de /api/health. | Operador | 1 h | Pendiente | Reglas activas; SSH no abierto públicamente y acceso verificado solo desde la allowlist o VPN; alerta probada |
 | AOS-14 | **Revisar PRs abiertos #2, #3 y #4.** Wiki y dashboard (#2), domicilio legal (#3), estructura de base de conocimiento (#4). | Dueño | 1 h | Pendiente | Cada PR mergeado o cerrado con motivo |
 
 ## P2 · Después del taller
