@@ -11,7 +11,7 @@ Esta carpeta es la memoria de trabajo del proyecto dentro del repo. Regla del eq
 
 ## Cómo registrar trabajo nuevo
 
-1. Agrega una entrada al inicio de `BITACORA.md` con fecha, qué se hizo, dónde quedó (commit, PR, release, enlace) y qué queda pendiente.
+1. Agrega una entrada al inicio de `BITACORA.md` con fecha, qué se hizo, dónde quedó (commit, PR, release, enlace) y qué queda pendiente, en el mismo PR que el trabajo.
 2. Si cambia una prioridad o aparece trabajo nuevo, actualiza `PLAN.md` y `tareas-alianhub.csv` en el mismo PR (mismo ID de tarea en ambos).
 3. Al cerrar una tarea, cambia su estado a `Hecho` en el CSV y en el plan, y enlaza la evidencia. Una tarea solo está hecha si tiene entregable visible (ver `PLAN.md` raíz, "Definición de hecho").
 
