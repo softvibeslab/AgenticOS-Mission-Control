@@ -1,0 +1,582 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "marketplace-de-demostracion",
+    "codigo": "demo",
+    "area": "FE"
+  },
+  "story": {
+    "id": "REQ-008",
+    "title": "Marketplace de demostración",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Pantalla /marketplace con fixture",
+    "designNote": "Cuatro fichas fijas. Premium no cobra. Usar template no abre un flujo.",
+    "decision_po": "Pendiente",
+    "summary": "Marketplace filtra y busca cuatro fichas de sample-data.ts: dos templates de comunidad y dos integraciones Premium. Explorar Premium solo muestra que no hay cobro ni planes en el piloto. Usar template no crea un borrador. La página es cliente y no marca Datos de ejemplo, aunque el fixture lo pide (marketplace/page.tsx, sample-data.ts).",
+    "statement": "Como miembro quiero entender qué hay en el marketplace sin que una ficha de ejemplo cobre o instale una integración.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Catálogo demostrado",
+      "EP-02 Monetización futura"
+    ],
+    "excluded": [
+      "Cobro",
+      "Instalación de integraciones",
+      "Recomendación de cuatro casos según el contexto"
+    ],
+    "integrations": [
+      {
+        "Elemento": "sample-data.marketplace",
+        "Tipo": "Fixture",
+        "Cambio esperado": "Ninguno en este corte",
+        "Responsable": "FE"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Buscar y filtrar las fichas de ejemplo.",
+        "Que no puede hacer": "Comprar Premium ni instalar un conector."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "El catálogo visible es el arreglo marketplace de cuatro elementos.",
+        "Fuente": "App/web/src/lib/sample-data.ts:67-72",
+        "Ejemplo": "No hay alta ni baja desde la UI."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "Premium no abre un plan: el texto dice que no hay cobro ni planes activos.",
+        "Fuente": "App/web/src/app/(app)/marketplace/page.tsx:89",
+        "Ejemplo": "Explorar muestra ese aviso."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "Usar template no tiene manejador de navegación ni de alta.",
+        "Fuente": "App/web/src/app/(app)/marketplace/page.tsx:94",
+        "Ejemplo": "El botón no crea un workflow."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "La búsqueda es local sobre título y descripción.",
+        "Fuente": "App/web/src/app/(app)/marketplace/page.tsx:15-23",
+        "Ejemplo": "Sin coincidencias hay estado vacío."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Honestidad",
+        "Requisito medible": "El aviso de Premium niega cobro en el piloto (marketplace/page.tsx:89)."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "La página no muestra SampleBadge aunque usa sample-data.ts.",
+        "Mitigacion": "Agregar la insignia si el PO confirma Q-01.",
+        "Responsable": "UX"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "App/spec.md habla de cuatro casos elegidos por el grafo; esta pantalla no los calcula.",
+        "Mitigacion": "No presentar estas fichas como la cereza personal.",
+        "Responsable": "PM"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el filtro Premium, cuando se aplica en marketplace/page.tsx:20, entonces solo quedan fichas con plan Premium.",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado Explorar en una ficha Premium, cuando se abre el aviso, entonces dice que no hay cobro ni planes (marketplace/page.tsx:89).",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado Usar template, cuando se inspecciona el botón (marketplace/page.tsx:94), entonces no crea un borrador ni llama a /api/workflows.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un texto que no está en las cuatro fichas, cuando se busca, entonces aparece Sin resultados (marketplace/page.tsx:59-62).",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Filtro",
+        "Resultado esperado": "Solo Premium.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Cobro",
+        "Resultado esperado": "Aviso de piloto sin planes.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Template",
+        "Resultado esperado": "Sin POST.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Vacío",
+        "Resultado esperado": "Estado sin resultados.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Las cuatro fichas fijas del fixture, tratadas como demostración.",
+        "Registros": 4,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Búsqueda simulada zzz-sin-ficha y clic en Usar template.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/marketplace-demo.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/marketplace-demo.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/marketplace-demo.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/marketplace-demo.test.mts"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Honestidad",
+        "Pregunta o supuesto": "¿Marketplace muestra Datos de ejemplo hasta que el catálogo deje de ser fijo?",
+        "Recomendacion IA": "Sí.",
+        "Impacto si se decide mal": "Sin insignia parece una tienda operable.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Monetización",
+        "Pregunta o supuesto": "¿Premium sigue sin cobro hasta una decisión de suscripción?",
+        "Recomendacion IA": "Sí. No agregar pasarela en este corte.",
+        "Impacto si se decide mal": "Cobrar ahora no tiene plan, precio ni proveedor en el código.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "UX",
+        "why": "El fixture pide insignia y esta página no la pone."
+      },
+      "Q-02": {
+        "area": "PM",
+        "why": "SPEC-12 en App/spec.md deja el precio fuera del piloto."
+      }
+    },
+    "flow": {
+      "main": [
+        "El miembro abre /marketplace.",
+        "Filtra o busca.",
+        "Ve las fichas del fixture."
+      ],
+      "alt": [
+        "Premium explica que no hay cobro.",
+        "Usar template no crea nada.",
+        "Sin coincidencias hay vacío."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "/marketplace",
+        "Existe en el diseno": "Sí, como demostración",
+        "Observaciones": "Sin SampleBadge."
+      },
+      {
+        "Pantalla / componente": "Aviso Premium",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Niega cobro y planes."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Dejar claro que el marketplace visible es una demostración."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Marketplace de demostración — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Frontend",
+        "role": "R"
+      }
+    ],
+    "layers": [
+      "No hay API de catálogo.",
+      "No hay precio en el código de la página.",
+      "No hay enlace con el playground."
+    ],
+    "fields": [
+      {
+        "field": "plan",
+        "type": "texto",
+        "required": "Sí en el fixture",
+        "description": "Gratis · Comunidad o Premium",
+        "rule": "BR-02"
+      },
+      {
+        "field": "kind",
+        "type": "texto",
+        "required": "Sí en el fixture",
+        "description": "Template o Integración",
+        "rule": "BR-01"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Catálogo fijo.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-008"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Frontera con cobro y con la cereza.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-008"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Insignia propuesta.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-008"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Recorrido de filtros.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-008"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-02",
+      "Tarea": "Assert del texto sin cobro."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-02",
+      "Tarea": "No agregar un checkout."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-03",
+      "Tarea": "Assert de que Usar template no llama a la API."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-03",
+      "Tarea": "Dejar el botón sin alta hasta un diseño."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Describir el fixture",
+      "area": "FE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Citar las cuatro fichas y los botones sin efecto",
+      "area": "FE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "2",
+      "task": "Separar tienda de recomendación personal",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Registrar que no son los cuatro casos del grafo",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "3",
+      "task": "Marcar la demostración si se aprueba",
+      "area": "FE",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Agregar SampleBadge",
+      "area": "UX",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "4",
+      "task": "Probar filtros y ausencia de cobro",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Recorrer Premium, vacío y Usar template",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Insignia:",
+      "text": "marcar la pantalla como ejemplo."
+    },
+    {
+      "strong": "Cobro:",
+      "text": "no abrir pasarela sin una decisión de suscripción."
+    }
+  ],
+  "sources": [
+    "App/web/src/app/(app)/marketplace/page.tsx | completa",
+    "App/web/src/lib/sample-data.ts | completa",
+    "App/spec.md | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

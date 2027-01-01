@@ -1,0 +1,593 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "ejecucion-de-flujos",
+    "codigo": "pendiente",
+    "area": "BE"
+  },
+  "story": {
+    "id": "REQ-016",
+    "title": "Ejecución de flujos y copiloto",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "No implementado: Ejecutar está deshabilitado",
+    "designNote": "PLAYGROUND.md lista Copiloto, runner, aprobaciones efectivas, Composio y Skills como pendientes.",
+    "decision_po": "Pendiente",
+    "summary": "El playground guarda borradores y deja Ejecutar deshabilitado. No hay runner, cola, aprobaciones que bloqueen una acción ni conexión por miembro a apps externas. El MCP de miembros no publica envío a Hermes. Este requerimiento existe para no tratar ese botón como una capacidad lista (PLAYGROUND.md, mcp/route.ts).",
+    "statement": "Como miembro quiero ejecutar un flujo solo cuando yo lo apruebe y quede aislado de otras cuentas.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Runner ausente",
+      "EP-02 Aprobación antes de actuar"
+    ],
+    "excluded": [
+      "Activar Ejecutar en el corte actual",
+      "Evaluar código guardado en el nodo",
+      "Usar el token MCP para disparar al operador"
+    ],
+    "integrations": [
+      {
+        "Elemento": "Botón Ejecutar",
+        "Tipo": "UI deshabilitada",
+        "Cambio esperado": "Sigue sin efecto",
+        "Responsable": "FE"
+      },
+      {
+        "Elemento": "Gateway Hermes",
+        "Tipo": "No conectado al miembro",
+        "Cambio esperado": "Ningún envío desde el borrador",
+        "Responsable": "BE"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Diseñar y guardar el borrador.",
+        "Que no puede hacer": "Disparar acciones, horarios o apps desde el editor."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "Guardar no programa ni ejecuta.",
+        "Fuente": "App/web/src/lib/workflow-schema.ts:1",
+        "Ejemplo": "El estado del tipo es borrador."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "Ejecutar permanece deshabilitado.",
+        "Fuente": "App/web/PLAYGROUND.md",
+        "Ejemplo": "La interfaz explica el límite."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "Un nodo de aprobación del borrador no es un permiso concedido.",
+        "Fuente": "App/web/PLAYGROUND.md",
+        "Ejemplo": "No se presenta como barrera ya implementada."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "El MCP de miembros no incluye una herramienta de envío.",
+        "Fuente": "App/web/src/app/api/mcp/route.ts:15-26",
+        "Ejemplo": "TOOLS tiene dos nombres."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Aislamiento",
+        "Requisito medible": "Ningún borrador se ejecuta con credencial de otro miembro ni del operador."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "Habilitar el botón sin runner aislado ejecutaría parámetros que el guardado no evalúa.",
+        "Mitigacion": "Mantener el botón apagado.",
+        "Responsable": "SE"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "Composio y Skills no tienen contrato en este código.",
+        "Mitigacion": "No estimarlos como listos.",
+        "Responsable": "BE"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un borrador guardado, cuando se revisa su tipo, entonces estado es borrador y no hay fecha de ejecución (workflow-schema.ts:20).",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el editor, cuando PLAYGROUND.md describe Ejecutar, entonces el control sigue deshabilitado.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado tools/list, cuando se lee mcp/route.ts, entonces no aparece una herramienta que envíe el flujo a Hermes.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un nodo aprobacion dentro del JSON, cuando se guarda, entonces no concede un permiso de ejecución (PLAYGROUND.md).",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Estado",
+        "Resultado esperado": "Solo borrador.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Botón",
+        "Resultado esperado": "Deshabilitado.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "MCP",
+        "Resultado esperado": "Sin herramienta de envío.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Aprobación dibujada",
+        "Resultado esperado": "El guardado no cambia permisos.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Borrador simulado con un nodo de aprobación y disparador manual.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Llamada simulada a tools/list con token de laboratorio, sin secreto real.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/workflows.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/workflows-browser.mjs"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/muse-mcp.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/workflows-http.test.mts"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Runner",
+        "Pregunta o supuesto": "¿La primera ejecución será una simulación sin efectos externos o sigue prohibida?",
+        "Recomendacion IA": "Sigue prohibida hasta definir cola, identidad y aprobaciones.",
+        "Impacto si se decide mal": "Simular con efectos reales puede escribir en apps del miembro.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Copiloto",
+        "Pregunta o supuesto": "¿El copiloto entra en el mismo corte que el runner o después?",
+        "Recomendacion IA": "Después. No mezclar sugerencias con ejecución.",
+        "Impacto si se decide mal": "Un copiloto que aplique cambios solos saltaría la revisión del miembro.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "No",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "BE",
+        "why": "No hay diseño de aislamiento para ejecutar."
+      },
+      "Q-02": {
+        "area": "PM",
+        "why": "PLAYGROUND.md lo nombra pendiente, sin contrato en código."
+      }
+    },
+    "flow": {
+      "main": [
+        "El miembro guarda un borrador.",
+        "Pulsa o ve Ejecutar.",
+        "No hay runner.",
+        "No se crea una corrida."
+      ],
+      "alt": [
+        "El nodo de aprobación no autoriza.",
+        "El MCP no reenvía el flujo.",
+        "Un horario del borrador no se agenda."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "Ejecutar",
+        "Existe en el diseno": "Control deshabilitado",
+        "Observaciones": "PLAYGROUND.md."
+      },
+      {
+        "Pantalla / componente": "Nodo de aprobación",
+        "Existe en el diseno": "Solo dibujo",
+        "Observaciones": "No es una barrera viva."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Dejar la ejecución como capacidad nombrada y no construida."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Ejecución de flujos y copiloto — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Backend",
+        "role": "R"
+      },
+      {
+        "who": "Seguridad",
+        "role": "C"
+      }
+    ],
+    "layers": [
+      "No hay tabla de ejecuciones en el alcance leído.",
+      "No se interpretan parámetros de apps al guardar.",
+      "El operador y el miembro no comparten herramienta."
+    ],
+    "fields": [
+      {
+        "field": "estado",
+        "type": "literal",
+        "required": "Sí",
+        "description": "Siempre borrador en el tipo Workflow",
+        "rule": "BR-01"
+      },
+      {
+        "field": "ejecuciones",
+        "type": "ausente",
+        "required": "No",
+        "description": "No hay corridas que consultar",
+        "rule": "BR-02"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Límite actual.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-016"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Condiciones para un futuro runner.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-016"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Pruebas de no ejecución.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-016"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Ausencia de corridas.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-016"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-02",
+      "Tarea": "El smoke exige Ejecutar deshabilitado."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-02",
+      "Tarea": "No quitar disabled."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-03",
+      "Tarea": "tools/list no incluye envío."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-03",
+      "Tarea": "No agregar la herramienta en este corte."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Marcar la capacidad como ausente",
+      "area": "BE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Citar botón, estado borrador y TOOLS",
+      "area": "BE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "2",
+      "task": "Condiciones mínimas antes de un runner",
+      "area": "SE",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Listar aislamiento, aprobación y ausencia de efectos",
+      "area": "SE",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "3",
+      "task": "Fijar pruebas que impiden encender el botón",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Assert de deshabilitado y de tools/list",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "4",
+      "task": "Revisar que guardar no crea una corrida",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Buscar ausencia de tabla de ejecuciones en las migraciones",
+      "area": "DA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Runner:",
+      "text": "no existe y no se enciende aquí."
+    },
+    {
+      "strong": "Aprobación:",
+      "text": "definir qué debe aceptar el miembro antes de cualquier efecto."
+    }
+  ],
+  "sources": [
+    "App/web/PLAYGROUND.md | completa",
+    "App/web/src/lib/workflow-schema.ts | completa",
+    "App/web/src/app/api/mcp/route.ts | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

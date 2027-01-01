@@ -1,0 +1,591 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "diagnostico-y-ruta-real",
+    "codigo": "pendiente",
+    "area": "DA"
+  },
+  "story": {
+    "id": "REQ-015",
+    "title": "Diagnóstico y ruta con evidencia",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "No hay motor de diagnóstico en el código",
+    "designNote": "Inicio lo declara no generado. Mi ruta es fixture. App/spec.md trae otra rúbrica.",
+    "decision_po": "Pendiente",
+    "summary": "No existe una función que calcule nivel, misiones ni siguiente paso desde el contexto confirmado. Inicio dice que el diagnóstico no está generado y que guardar contexto no verifica un nivel. Mi ruta muestra constantes. App/spec.md documenta un choque entre un puntaje de la web y la rúbrica del MVP, y nombres de niveles distintos. Este requerimiento no elige una rúbrica: la deja abierta.",
+    "statement": "Como miembro quiero un nivel explicado con mi propia evidencia para saber cuál es mi siguiente paso real.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Rúbrica única",
+      "EP-02 Ruta sin datos ficticios"
+    ],
+    "excluded": [
+      "Promover a un nivel alto solo por actividad en redes",
+      "Barras de sample-data como avance real",
+      "Ejecutar la misión desde el botón actual"
+    ],
+    "integrations": [
+      {
+        "Elemento": "Contexto confirmado",
+        "Tipo": "Entrada posible",
+        "Cambio esperado": "Todavía no alimenta un diagnóstico",
+        "Responsable": "DA"
+      },
+      {
+        "Elemento": "sample-data.levels",
+        "Tipo": "Fixture a retirar",
+        "Cambio esperado": "Dejar de presentarlo como avance",
+        "Responsable": "FE"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Ver hoy la demostración marcada como tal cuando Q de REQ-005 se resuelva.",
+        "Que no puede hacer": "Recibir un nivel verificado que el código no calcula."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "Guardar contexto no completa una misión ni verifica un nivel.",
+        "Fuente": "App/web/src/app/(app)/inicio/page.tsx:50",
+        "Ejemplo": "El texto de Inicio lo dice."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "Perfil muestra Nivel: sin diagnóstico.",
+        "Fuente": "App/web/src/app/(app)/perfil/page.tsx:54",
+        "Ejemplo": "No hay cifra."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "La ruta visible no lee el contexto del miembro.",
+        "Fuente": "App/web/src/app/(app)/ruta/page.tsx:4",
+        "Ejemplo": "Importa sample-data."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "App/spec.md registra puntajes y catálogos de niveles que no coinciden.",
+        "Fuente": "App/spec.md",
+        "Ejemplo": "El informe pide una sola función y una rúbrica versionada."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Explicabilidad",
+        "Requisito medible": "Sin rúbrica versionada no se publica un nivel numérico."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "Elegir en silencio entre los dos catálogos de App/spec.md y de sample-data.ts.",
+        "Mitigacion": "Q-01 bloquea la implementación.",
+        "Responsable": "PM"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "No hay evidencia de flujos ejecutados que pueda subir de nivel.",
+        "Mitigacion": "Un nivel sin evidencia se etiqueta provisional o no se muestra.",
+        "Responsable": "DA"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el código actual de /ruta, cuando se busca un cálculo de nivel, entonces no existe: los números salen de sample-data.ts.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un contexto recién confirmado, cuando se abre Perfil, entonces el nivel sigue en sin diagnóstico (perfil/page.tsx:54).",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado que App/spec.md y sample-data.ts nominan niveles distintos, cuando se documenta el requerimiento, entonces no se elige uno.",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado que perfil/page.tsx no calcula un nivel, cuando alguien pida un diagnóstico, entonces la respuesta prevista es no calcularlo.",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Ausencia",
+        "Resultado esperado": "No hay módulo de diagnóstico en src/lib.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Perfil",
+        "Resultado esperado": "Chip sin diagnóstico después de confirmar contexto.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Catálogo",
+        "Resultado esperado": "La prueba no afirma un nombre de nivel oficial.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Sin rúbrica",
+        "Resultado esperado": "No se escribe un nivel.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Contexto simulado completo que no debe producir un nivel.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Lista simulada de nombres en conflicto, sin marcar uno como ganador.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/diagnostico-ausente.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/diagnostico-ausente.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/diagnostico-ausente.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/diagnostico-ausente.test.mts"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Rúbrica",
+        "Pregunta o supuesto": "¿Qué nombres de nivel y qué puntaje máximo quedan vigentes?",
+        "Recomendacion IA": "No implementar hasta publicar una rúbrica versionada. Mientras, Perfil sigue en sin diagnóstico.",
+        "Impacto si se decide mal": "Elegir uno en el código contradice la otra fuente.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Evidencia",
+        "Pregunta o supuesto": "¿Qué evidencia mínima sube un nivel y cuál solo lo deja provisional?",
+        "Recomendacion IA": "Sin flujos ejecutados, no hay nivel verificado.",
+        "Impacto si se decide mal": "Subir de nivel por la entrevista sola contradice inicio/page.tsx:50.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "PM",
+        "why": "Hay dos catálogos y dos puntajes en las fuentes."
+      },
+      "Q-02": {
+        "area": "DA",
+        "why": "App/spec.md distingue nivel provisional y verificado."
+      }
+    },
+    "flow": {
+      "main": [
+        "El miembro confirma su entrevista.",
+        "Ningún módulo calcula nivel.",
+        "Perfil dice sin diagnóstico.",
+        "Mi ruta, si sigue en demo, no es su evidencia."
+      ],
+      "alt": [
+        "Sin rúbrica no hay número.",
+        "Dos catálogos siguen abiertos.",
+        "No se escribe XP."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "/ruta",
+        "Existe en el diseno": "Solo demostración",
+        "Observaciones": "No es el diagnóstico."
+      },
+      {
+        "Pantalla / componente": "Chip de nivel en Perfil",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Texto fijo sin diagnóstico."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Nombrar el diagnóstico como pendiente y no elegir una rúbrica que las fuentes contradicen."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Diagnóstico y ruta con evidencia — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Data",
+        "role": "R"
+      }
+    ],
+    "layers": [
+      "No hay tabla de misiones.",
+      "No hay rúbrica en código.",
+      "La ruta real no se construye hasta cerrar las preguntas."
+    ],
+    "fields": [
+      {
+        "field": "nivel",
+        "type": "no existe",
+        "required": "No",
+        "description": "No hay columna de nivel en member_context",
+        "rule": "BR-02"
+      },
+      {
+        "field": "rubrica",
+        "type": "pendiente",
+        "required": "Sí para construir",
+        "description": "Versión que el PO todavía no fija",
+        "rule": "BR-04"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Conflicto documentado.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-015"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Decisión de rúbrica.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-015"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Prueba de ausencia.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-015"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Recorrido que no inventa nivel.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-015"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-01",
+      "Tarea": "Fallar si aparece un cálculo de nivel no citado."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-01",
+      "Tarea": "No agregar el cálculo en este corte."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-02",
+      "Tarea": "El chip de perfil permanece sin diagnóstico."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-02",
+      "Tarea": "No leer sample-data.member.level."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Juntar las fuentes en conflicto",
+      "area": "DA",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Citar Inicio, Perfil, sample-data y App/spec.md",
+      "area": "PM",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "2",
+      "task": "Esperar la rúbrica",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "No escribir un calculador antes de Q-01",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "3",
+      "task": "Dejar el hueco cubierto por pruebas de ausencia",
+      "area": "DA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Agregar tests/diagnostico-ausente.test.mts",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "4",
+      "task": "Comprobar que confirmar contexto no cambia el chip",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Recorrer entrevista simulada y abrir Perfil",
+      "area": "FE",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Rúbrica:",
+      "text": "hace falta una sola escala antes de escribir código."
+    },
+    {
+      "strong": "Evidencia:",
+      "text": "definir qué cuenta como nivel verificado."
+    }
+  ],
+  "sources": [
+    "App/web/src/app/(app)/inicio/page.tsx | completa",
+    "App/web/src/app/(app)/perfil/page.tsx | parcial",
+    "App/web/src/app/(app)/ruta/page.tsx | completa",
+    "App/web/src/lib/sample-data.ts | parcial",
+    "App/spec.md | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

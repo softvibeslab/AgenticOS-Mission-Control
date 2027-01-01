@@ -1,0 +1,590 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "portada-y-paginas-legales",
+    "codigo": "listo",
+    "area": "PM"
+  },
+  "story": {
+    "id": "REQ-012",
+    "title": "Portada, aviso y términos",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Portada y documentos legales publicados como borrador",
+    "designNote": "legalReviewed es false. Los valores concretos viven en legal.ts y no se copian en este reporte.",
+    "decision_po": "Pendiente",
+    "summary": "La portada pública explica bóveda, ruta y asistente, y lleva el lema de la marca. Privacidad, términos y eliminar datos se renderizan con los campos de legal.ts. Mientras legalReviewed sea false, las páginas muestran que el aviso es un borrador pendiente de revisión. No hay en el código un dictamen que cierre ese borrador (legal.ts, README.md, page.tsx).",
+    "statement": "Como visitante quiero leer quién opera AgenticOS y cómo pido mis datos para decidir si entro.",
+    "role": "Visitante",
+    "epics": [
+      "EP-01 Portada",
+      "EP-02 Aviso en borrador"
+    ],
+    "excluded": [
+      "Dictamen legal",
+      "Publicar la app de Google fuera de modo prueba",
+      "Copiar datos personales del aviso a otros documentos"
+    ],
+    "integrations": [
+      {
+        "Elemento": "legal.ts",
+        "Tipo": "Fuente única",
+        "Cambio esperado": "Textos de aviso y términos",
+        "Responsable": "PM"
+      },
+      {
+        "Elemento": "Google OAuth",
+        "Tipo": "Requisito de publicación",
+        "Cambio esperado": "Páginas públicas que el consentimiento exige",
+        "Responsable": "SE"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Visitante",
+        "Que puede hacer": "Leer portada, aviso, términos y la vía para eliminar datos.",
+        "Que no puede hacer": "Tomar el borrador como aviso ya revisado."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "legalReviewed en false mantiene el aviso como borrador.",
+        "Fuente": "App/web/src/lib/legal.ts:31-32",
+        "Ejemplo": "isDraft es true mientras ese flag no cambie."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "No se inventan campos legales: null se muestra como pendiente.",
+        "Fuente": "App/web/src/lib/legal.ts:4-6",
+        "Ejemplo": "El comentario prohíbe rellenar sin confirmación."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "Portada, privacidad, términos, eliminar datos y login son públicas.",
+        "Fuente": "App/web/README.md",
+        "Ejemplo": "Google las exige para publicar el acceso."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "La portada describe la ruta por niveles y la conexión con el asistente como parte del producto.",
+        "Fuente": "App/web/src/app/page.tsx:23-29",
+        "Ejemplo": "Esas frases conviven con pantallas que aún son demo o parciales."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Transparencia",
+        "Requisito medible": "El banner de borrador permanece mientras legalReviewed sea false (legal.ts:50-51)."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "La portada promete una ruta y un asistente conectado que otras pantallas todavía no cumplen del todo.",
+        "Mitigacion": "Ajustar la portada solo cuando Q-01 se responda.",
+        "Responsable": "PM"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "La revisión legal no está hecha en el repositorio.",
+        "Mitigacion": "No poner legalReviewed en true desde este expediente.",
+        "Responsable": "PM"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado legalReviewed false, cuando se llama isDraft (legal.ts:50), entonces el aviso se trata como borrador.",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un campo legal en null, cuando pendingFields corre (legal.ts:46-47), entonces ese campo se lista como pendiente y no se inventa.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un visitante, cuando abre /privacidad, /terminos o /eliminar-datos, entonces no pasa por el matcher de proxy.ts.",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el texto de la portada (page.tsx:23-29), cuando se compara con /ruta y con el MCP, entonces la promesa es más amplia que el comportamiento verificado y queda en Q-01.",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Borrador",
+        "Resultado esperado": "isDraft true.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Campo vacío",
+        "Resultado esperado": "El campo entra a pendingFields.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Público",
+        "Resultado esperado": "200 sin sesión en esas rutas.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Promesa",
+        "Resultado esperado": "La diferencia con la ruta demo queda registrada, no corregida en silencio.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Copia simulada del flag de borrador, sin repetir domicilio ni correos del archivo legal.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Visita anónima simulada a portada y a las tres páginas legales.",
+        "Registros": 4,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/legal-draft.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/legal-draft.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/legal-draft.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/legal-draft.test.mts"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Mensaje",
+        "Pregunta o supuesto": "¿La portada debe decir que la ruta y la conexión del asistente están en avance, no listas por completo?",
+        "Recomendacion IA": "Sí, alinear el texto con Inicio, con la ruta de ejemplo y con el MCP de solo lectura.",
+        "Impacto si se decide mal": "Dejar la frase actual puede leerse como una promesa ya cumplida.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Legal",
+        "Pregunta o supuesto": "¿Quién cierra el aviso y en qué fecha deja de mostrarse el banner de borrador?",
+        "Recomendacion IA": "No cambiar el flag en código hasta una revisión humana fuera de este reporte.",
+        "Impacto si se decide mal": "Marcarlo true sin revisión presenta un borrador como definitivo.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "PM",
+        "why": "La portada y las pantallas internas no cuentan lo mismo."
+      },
+      "Q-02": {
+        "area": "PM",
+        "why": "legalReviewed sigue en false."
+      }
+    },
+    "flow": {
+      "main": [
+        "El visitante abre la portada.",
+        "Puede leer aviso y términos.",
+        "Ve el banner de borrador.",
+        "Puede pasar a entrar."
+      ],
+      "alt": [
+        "Un campo vacío se marca pendiente.",
+        "Eliminar datos explica el correo.",
+        "La portada puede prometer de más hasta Q-01."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "/",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Tres pilares y cuatro pasos."
+      },
+      {
+        "Pantalla / componente": "/privacidad",
+        "Existe en el diseno": "Sí, como borrador",
+        "Observaciones": "Depende de legalReviewed."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Registrar la portada pública y que el aviso sigue en borrador."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Portada, aviso y términos — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Revisión legal",
+        "role": "C"
+      }
+    ],
+    "layers": [
+      "legal.ts es la única fuente de los datos del aviso.",
+      "Este reporte no copia esos valores.",
+      "Las páginas legales no exigen sesión."
+    ],
+    "fields": [
+      {
+        "field": "legalReviewed",
+        "type": "booleano",
+        "required": "Sí",
+        "description": "false mantiene el borrador",
+        "rule": "BR-01"
+      },
+      {
+        "field": "lastUpdated",
+        "type": "fecha",
+        "required": "Sí",
+        "description": "Fecha visible declarada en legal.ts",
+        "rule": "BR-02"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Estado legal y portada.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-012"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Decisiones de copia y de revisión.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-012"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Texto de portada.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-012"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Comprobación pública.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-012"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-01",
+      "Tarea": "Assert de isDraft con legalReviewed false."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-01",
+      "Tarea": "No poner el flag en true desde este trabajo."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-03",
+      "Tarea": "Smoke anónimo de las tres rutas legales."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-03",
+      "Tarea": "No meterlas al matcher."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Leer portada y bandera legal",
+      "area": "PM",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Citar isDraft y el bloque de la portada",
+      "area": "PM",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "2",
+      "task": "Proponer el ajuste de promesa",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Redactar la alternativa de Q-01 sin publicar el aviso",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "3",
+      "task": "Aplicar el texto solo si se aprueba",
+      "area": "FE",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Actualizar los párrafos de page.tsx",
+      "area": "FE",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "4",
+      "task": "Comprobar el banner de borrador",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Abrir privacidad sin sesión y ver el aviso de borrador",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Portada:",
+      "text": "decidir si se matizan ruta y asistente."
+    },
+    {
+      "strong": "Aviso:",
+      "text": "no marcar el borrador como revisado desde aquí."
+    }
+  ],
+  "sources": [
+    "App/web/src/lib/legal.ts | completa",
+    "App/web/src/app/page.tsx | completa",
+    "App/web/README.md | completa",
+    "App/web/src/app/eliminar-datos/page.tsx | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

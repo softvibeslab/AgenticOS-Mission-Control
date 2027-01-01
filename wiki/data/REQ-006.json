@@ -1,0 +1,607 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "boveda-de-contexto-confirmado",
+    "codigo": "listo",
+    "area": "DA"
+  },
+  "story": {
+    "id": "REQ-006",
+    "title": "Bóveda del contexto confirmado",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Pantalla /boveda implementada para el contexto",
+    "designNote": "Muestra la entrevista confirmada. Archivos y sincronización con Hermes siguen anunciados como pendientes.",
+    "decision_po": "Pendiente",
+    "summary": "Mi bóveda muestra el contexto confirmado en ocho pilares definidos en context-schema.ts. Si hay borrador, conserva a la vista la última versión confirmada. Indica que no comparte datos con asistentes externos y que la carga de archivos es próximamente. No usa el fixture vault de sample-data.ts ni inventa documentos (boveda/page.tsx).",
+    "statement": "Como miembro quiero ver mi contexto confirmado, organizado en pilares, para saber qué quedó guardado en mi cuenta.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Bóveda de contexto",
+      "EP-02 Fuentes futuras"
+    ],
+    "excluded": [
+      "Carga de archivos",
+      "Grafo en Hermes",
+      "Métricas de fuentes de ejemplo"
+    ],
+    "integrations": [
+      {
+        "Elemento": "member_context",
+        "Tipo": "Lectura",
+        "Cambio esperado": "Solo confirmed llega a la bóveda",
+        "Responsable": "DA"
+      },
+      {
+        "Elemento": "Ocho pilares",
+        "Tipo": "Esquema fijo",
+        "Cambio esperado": "Conteo de pilares con algún dato",
+        "Responsable": "DA"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Ver su confirmado y abrir la entrevista para corregirlo.",
+        "Que no puede hacer": "Subir un archivo desde esta pantalla."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "Sin confirmado, la bóveda dice que está vacía y no muestra documentos de ejemplo.",
+        "Fuente": "App/web/src/app/(app)/boveda/page.tsx:22-37",
+        "Ejemplo": "El texto niega métricas inventadas."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "El conteo usa pilares con alguna respuesta, sobre los ocho de context-schema.ts.",
+        "Fuente": "App/web/src/app/(app)/boveda/page.tsx:13",
+        "Ejemplo": "Un pilar sin texto no suma."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "Un borrador pendiente no sustituye la versión confirmada en esta pantalla.",
+        "Fuente": "App/web/src/app/(app)/boveda/page.tsx:14-26",
+        "Ejemplo": "El aviso lo dice de forma explícita."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "La fuente citada es la entrevista y la versión confirmedVersion.",
+        "Fuente": "App/web/src/app/(app)/boveda/page.tsx:34-35",
+        "Ejemplo": "No se marca como verificada por un tercero."
+      },
+      {
+        "ID": "BR-05",
+        "Regla": "La sincronización con Hermes o Muse se anuncia pendiente.",
+        "Fuente": "App/web/src/app/(app)/boveda/page.tsx:27",
+        "Ejemplo": "El guardado no comparte datos con asistentes externos."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Minimización",
+        "Requisito medible": "La pantalla no lista archivos porque esa carga no existe (boveda/page.tsx:38)."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "sample-data.ts todavía trae un vault con archivos de ejemplo que esta página ya no usa.",
+        "Mitigacion": "No volver a conectar ese fixture a /boveda.",
+        "Responsable": "FE"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "La bóveda de documentos descrita en App/spec.md no está en esta pantalla.",
+        "Mitigacion": "Tratarla como REQ-017, no como ya entregada.",
+        "Responsable": "DA"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un contexto confirmado, cuando se abre /boveda, entonces se ven los ocho pilares y la versión confirmedVersion (boveda/page.tsx:30-34).",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado que no hay confirmado, cuando se abre /boveda, entonces el vacío no lista archivos de sample-data.ts (boveda/page.tsx:37).",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un borrador distinto, cuando se pinta la bóveda, entonces sigue el confirmado y aparece el aviso (boveda/page.tsx:26).",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el pie de la página, cuando se busca carga de archivos, entonces el texto dice próximamente (boveda/page.tsx:38).",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Con datos",
+        "Resultado esperado": "Pilares y versión visibles.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Vacío",
+        "Resultado esperado": "Sin documentos de ejemplo.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Borrador",
+        "Resultado esperado": "El confirmado no cambia.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Archivos",
+        "Resultado esperado": "No hay input de archivo.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Contexto simulado con tres pilares llenos y un borrador distinto.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Cuenta simulada sin confirmado.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/boveda-context.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/boveda-context.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/boveda-context.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/boveda-context.test.mts"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Alcance",
+        "Pregunta o supuesto": "¿La bóveda del piloto es solo el contexto confirmado o incluye archivos?",
+        "Recomendacion IA": "Dejar los archivos en REQ-017. Esta pantalla sigue siendo el contexto.",
+        "Impacto si se decide mal": "Mezclarlas haría pasar la entrevista por un repositorio de documentos.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Fixture",
+        "Pregunta o supuesto": "¿Se retira el fixture vault para que nadie lo vuelva a conectar?",
+        "Recomendacion IA": "Sí, en un cambio aparte, cuando se confirme que ninguna pantalla lo importa.",
+        "Impacto si se decide mal": "Dejarlo facilita reintroducir archivos ficticios.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "No",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "DA",
+        "why": "La página y App/spec.md no describen la misma bóveda."
+      },
+      "Q-02": {
+        "area": "FE",
+        "why": "El vault de sample-data.ts sigue en el repo sin usarse aquí."
+      }
+    },
+    "flow": {
+      "main": [
+        "El miembro abre /boveda.",
+        "Se lee su contexto.",
+        "Si hay confirmado, se pintan los pilares.",
+        "Puede volver a la entrevista."
+      ],
+      "alt": [
+        "Sin confirmado, estado vacío.",
+        "Con borrador, se conserva lo ya confirmado.",
+        "No hay carga de archivo."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "/boveda",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Contexto real, no el fixture."
+      },
+      {
+        "Pantalla / componente": "Carga de archivos",
+        "Existe en el diseno": "No",
+        "Observaciones": "Texto próximamente en la línea 38."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Fijar que la bóveda viva hoy es el contexto confirmado."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Bóveda del contexto confirmado — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Data",
+        "role": "R"
+      }
+    ],
+    "layers": [
+      "La fuente es la entrevista confirmada.",
+      "No hay objetos de archivo en esta tabla.",
+      "El aviso de sincronización es texto, no un conector."
+    ],
+    "fields": [
+      {
+        "field": "confirmedVersion",
+        "type": "entero",
+        "required": "Sí si hay confirmado",
+        "description": "Número que muestra la bóveda",
+        "rule": "BR-04"
+      },
+      {
+        "field": "pillars",
+        "type": "lista",
+        "required": "Sí",
+        "description": "Ocho grupos de context-schema.ts",
+        "rule": "BR-02"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Bóveda actual de contexto.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-006"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Frontera con archivos.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-006"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Pruebas de vacío y borrador.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-006"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Recorrido de la pantalla.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-006"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-02",
+      "Tarea": "Assert de que el vacío no contiene nombres de sample-data.vault."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-02",
+      "Tarea": "No importar vault en boveda/page.tsx."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-03",
+      "Tarea": "Borrador distinto conserva confirmed."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-03",
+      "Tarea": "Mantener la rama de boveda/page.tsx:26."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "1",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "4",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Describir la bóveda real",
+      "area": "DA",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Citar pilares y el vacío de boveda/page.tsx",
+      "area": "DA",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "1.2",
+      "task": "Confirmar que sample-data.vault no se importa",
+      "area": "FE",
+      "phase": "F0",
+      "dep": "1.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "1"
+    },
+    {
+      "id": "2",
+      "task": "Separar archivos de esta entrega",
+      "area": "DA",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Dejar REQ-017 como único lugar de la carga",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "1"
+    },
+    {
+      "id": "3",
+      "task": "Cubrir vacío y borrador",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Escribir tests/boveda-context.test.mts",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "4"
+    },
+    {
+      "id": "4",
+      "task": "Revisar la pantalla con una cuenta simulada",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Comprobar versión, aviso y ausencia de input file",
+      "area": "FE",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Frontera:",
+      "text": "confirmar que archivos no entran en esta pantalla."
+    },
+    {
+      "strong": "Fixture:",
+      "text": "decidir si vault de sample-data.ts se retira."
+    }
+  ],
+  "sources": [
+    "App/web/src/app/(app)/boveda/page.tsx | completa",
+    "App/web/src/lib/context-schema.ts | completa",
+    "App/web/src/lib/sample-data.ts | parcial",
+    "App/web/ONBOARDING.md | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

@@ -1,0 +1,792 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "autenticacion-google-y-enlace-magico",
+    "codigo": "listo",
+    "area": "SE"
+  },
+  "story": {
+    "id": "REQ-001",
+    "title": "Autenticación con Google y enlace mágico",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Pantalla /login implementada en código",
+    "designNote": "La pantalla de acceso está en App/web/src/app/login/LoginForm.tsx. No hay maqueta firmada en este expediente.",
+    "decision_po": "Pendiente",
+    "summary": "El miembro entra a AgenticOS con Google (solo si hay cliente OAuth) o con un enlace de un solo uso que vence en 15 minutos. Better Auth guarda la sesión 14 días, cifra tokens de proveedor y solo enlaza cuentas de Google con el mismo correo verificado. Sin Resend, el desarrollo escribe el enlace en la terminal y en .data/dev-mail.log; en producción el envío falla a propósito (App/web/src/lib/auth.ts, App/web/src/lib/email.ts, App/web/README.md).",
+    "statement": "Como miembro quiero entrar con Google o con un enlace a mi correo para usar mi cuenta sin compartir una contraseña de AgenticOS.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Acceso del miembro",
+      "EP-02 Identidad verificada"
+    ],
+    "excluded": [
+      "Facebook, WhatsApp, LinkedIn, Apple y ChatGPT, mostrados como Próximamente en LoginForm.tsx",
+      "Scopes de Gmail, Drive o Calendar",
+      "Contraseña propia de AgenticOS"
+    ],
+    "integrations": [
+      {
+        "Elemento": "Google OAuth",
+        "Tipo": "OIDC",
+        "Cambio esperado": "Identidad openid email profile",
+        "Responsable": "SE"
+      },
+      {
+        "Elemento": "Resend",
+        "Tipo": "Correo transaccional",
+        "Cambio esperado": "Entrega del enlace mágico",
+        "Responsable": "IN"
+      },
+      {
+        "Elemento": "Better Auth",
+        "Tipo": "Librería",
+        "Cambio esperado": "Sesión, magic link y callback",
+        "Responsable": "BE"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Entrar con Google o pedir un enlace a su correo.",
+        "Que no puede hacer": "Elegir la ruta next hacia un sitio externo."
+      },
+      {
+        "Rol": "Visitante",
+        "Que puede hacer": "Ver /login.",
+        "Que no puede hacer": "Abrir el shell de la app sin sesión."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "Google solo se ofrece si existen GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET.",
+        "Fuente": "App/web/src/lib/auth-config.ts:4",
+        "Ejemplo": "Sin esas variables el botón queda deshabilitado."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "El enlace mágico vence en 15 minutos y el token se guarda hasheado.",
+        "Fuente": "App/web/src/lib/auth.ts:44-46",
+        "Ejemplo": "Un enlace usado o vencido no abre sesión."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "La sesión dura 14 días y se renueva al día.",
+        "Fuente": "App/web/src/lib/auth.ts:19-21",
+        "Ejemplo": "El comentario del código marca esa duración como propuesta por confirmar."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "El enlace automático de cuentas solo confía en Google y exige el mismo correo verificado.",
+        "Fuente": "App/web/src/lib/auth.ts:26-29",
+        "Ejemplo": "Otro proveedor no se une solo por coincidir el texto del correo."
+      },
+      {
+        "ID": "BR-05",
+        "Regla": "Sin Resend, producción no envía el enlace; desarrollo lo anota en consola y en .data/dev-mail.log.",
+        "Fuente": "App/web/src/lib/email.ts:43-51",
+        "Ejemplo": "NODE_ENV=production y sin API key lanza error."
+      },
+      {
+        "ID": "BR-06",
+        "Regla": "La redirección next solo acepta una ruta interna que empiece con / y no con //.",
+        "Fuente": "App/web/src/app/login/page.tsx:64-66",
+        "Ejemplo": "next=https://otro.example se ignora y va a /inicio."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Confidencialidad",
+        "Requisito medible": "encryptOAuthTokens está activo en App/web/src/lib/auth.ts:25."
+      },
+      {
+        "ID": "NFR-02",
+        "Atributo": "Disponibilidad del correo",
+        "Requisito medible": "El botón de enlace se deshabilita en producción si no hay entrega (LoginForm.tsx:99)."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "La duración de 14 días está comentada como propuesta por confirmar en auth.ts:20.",
+        "Mitigacion": "El PO fija la vigencia antes de tratarla como política cerrada.",
+        "Responsable": "SE"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "Google y Resend dependen de variables que no viven en el repositorio.",
+        "Mitigacion": "El entorno sin llaves degrada el botón o el envío, no inventa un acceso.",
+        "Responsable": "IN"
+      },
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "DEPLOYMENT.md registra que el login completo con Google en el dominio temporal aún requería prueba del usuario.",
+        "Mitigacion": "Repetir el recorrido con una cuenta de ensayo antes de salir de modo prueba.",
+        "Responsable": "QA"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un entorno con GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET (auth-config.ts:4), cuando la persona pulsa Continuar con Google en LoginForm.tsx:74, entonces el cliente pide el proveedor google y conserva la ruta interna next.",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un entorno sin esas variables, cuando se pinta /login, entonces el botón de Google queda deshabilitado y se muestra el aviso de LoginForm.tsx:82.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un correo válido y Resend configurado, cuando se pide el enlace, entonces el mensaje dice que es de un solo uso y vence en 15 minutos (email.ts:18 y auth.ts:45).",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado NODE_ENV=production sin RESEND_API_KEY o EMAIL_FROM, cuando se intenta enviar el enlace, entonces sendMagicLinkEmail lanza error (email.ts:43-44) y el botón permanece deshabilitado (LoginForm.tsx:99).",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-05",
+        "Criterio (Dado / Cuando / Entonces)": "Dado next con esquema externo o doble diagonal, cuando safeNext evalúa el parámetro (login/page.tsx:64-66), entonces el destino es /inicio.",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-06",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un segundo proveedor que no es google, cuando Better Auth evalúa accountLinking (auth.ts:26-29), entonces no se une la cuenta solo por el texto del correo.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Feliz",
+        "Resultado esperado": "La llamada social usa provider google y callbackURL interno.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Configuración ausente",
+        "Resultado esperado": "Botón deshabilitado y texto de variables faltantes.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Feliz",
+        "Resultado esperado": "El HTML del correo anuncia un solo uso y 15 minutos.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Producción sin correo",
+        "Resultado esperado": "La función lanza y no escribe el enlace en el log de desarrollo.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-05",
+        "AC cubiertos": "AC-05",
+        "Tipo": "Open redirect",
+        "Resultado esperado": "Destino forzado a /inicio.",
+        "Datos": "DS-03",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-06",
+        "AC cubiertos": "AC-06",
+        "Tipo": "Vinculación",
+        "Resultado esperado": "trustedProviders permanece solo google.",
+        "Datos": "DS-03",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Cuenta simulada persona.ensayo@example.test con cliente OAuth de laboratorio y buzón simulado.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Entorno simulado sin variables de Google ni de Resend.",
+        "Registros": 1,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-03",
+        "Descripcion": "Valores next simulados: /inicio, //example.test y https://example.test/robo.",
+        "Registros": 3,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-05",
+        "Escenarios": "ESC-05",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-06",
+        "Escenarios": "ESC-06",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/auth-google.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/auth-google.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/auth-magic-link.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/auth-magic-link.test.mts"
+      },
+      {
+        "Escenario": "ESC-05",
+        "Prueba automatizada prevista": "tests/auth-next.test.mts"
+      },
+      {
+        "Escenario": "ESC-06",
+        "Prueba automatizada prevista": "tests/auth-linking.test.mts"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Sesión",
+        "Pregunta o supuesto": "¿La sesión de 14 días con renovación diaria de auth.ts:19-21 queda como política?",
+        "Recomendacion IA": "Mantener 14 días en el piloto y registrarla como decisión, no como comentario.",
+        "Impacto si se decide mal": "Una vigencia distinta cambia el riesgo de sesión robada y los criterios de prueba.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Correo",
+        "Pregunta o supuesto": "¿El piloto debe entregar enlaces con Resend antes de abrir el acceso por correo?",
+        "Recomendacion IA": "No anunciar el enlace por correo hasta tener dominio verificado y EMAIL_FROM.",
+        "Impacto si se decide mal": "Sin eso, el botón sigue apagado en producción o el equipo cae en el log de desarrollo.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-03",
+        "Categoria": "Vinculación",
+        "Pregunta o supuesto": "¿Un correo verificado por enlace mágico puede unirse a una cuenta Google ya existente?",
+        "Recomendacion IA": "No ampliar trustedProviders hasta una prueba de las dos direcciones con cuentas simuladas.",
+        "Impacto si se decide mal": "Unir de más fusiona bóvedas; no unir deja a la misma persona con dos cuentas.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-04",
+        "Categoria": "Alcance",
+        "Pregunta o supuesto": "¿Facebook, WhatsApp, LinkedIn, Apple y ChatGPT salen del MVP o siguen como Próximamente?",
+        "Recomendacion IA": "Dejarlos visibles como Próximamente, sin implementarlos en este corte.",
+        "Impacto si se decide mal": "Implementarlos ahora abre scopes y revisiones que este código no cubre.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "No",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "SE",
+        "why": "La vigencia está marcada como propuesta en el propio código."
+      },
+      "Q-02": {
+        "area": "IN",
+        "why": "Producción hoy rechaza el envío si falta Resend."
+      },
+      "Q-03": {
+        "area": "SE",
+        "why": "El enlace mágico verifica correo, pero trustedProviders solo lista google."
+      },
+      "Q-04": {
+        "area": "PM",
+        "why": "La interfaz ya muestra proveedores que el código no conecta."
+      }
+    },
+    "flow": {
+      "main": [
+        "La persona abre /login.",
+        "Elige Google o escribe su correo.",
+        "Google devuelve identidad o el correo entrega el enlace.",
+        "Better Auth abre la sesión.",
+        "safeNext lleva a una ruta interna."
+      ],
+      "alt": [
+        "Sin cliente Google, el botón no se pulsa.",
+        "Sin Resend en producción, el envío falla.",
+        "next externo se sustituye por /inicio.",
+        "El enlace vence a los 15 minutos."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "/login",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "LoginForm.tsx muestra Google, correo y la lista Próximamente."
+      },
+      {
+        "Pantalla / componente": "Correo del enlace",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "email.ts arma HTML de AgenticOS sin adjuntar secretos."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Primer inventario del acceso ya implementado en la app."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Autenticación con Google y enlace mágico — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Seguridad",
+        "role": "C"
+      },
+      {
+        "who": "Backend",
+        "role": "R"
+      }
+    ],
+    "layers": [
+      "Better Auth vive en el servidor; el cliente solo llama authClient (auth-client.ts).",
+      "Los tokens de proveedor se cifran y no se agregan scopes de buzón o calendario (auth.ts:37-38).",
+      "El log de desarrollo del enlace no debe existir en producción (email.ts:43)."
+    ],
+    "fields": [
+      {
+        "field": "email",
+        "type": "texto",
+        "required": "Sí para el enlace",
+        "description": "Correo que pide el formulario",
+        "rule": "BR-05"
+      },
+      {
+        "field": "next",
+        "type": "ruta",
+        "required": "No",
+        "description": "Destino interno posterior al acceso",
+        "rule": "BR-06"
+      },
+      {
+        "field": "session.expiresIn",
+        "type": "segundos",
+        "required": "Sí",
+        "description": "Vigencia propuesta de 14 días",
+        "rule": "BR-03"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Lectura del acceso ya implementado.",
+      "Salida": "Contrato citado y huecos listados.",
+      "REQ cubiertos": "REQ-001"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Decisiones de vigencia, correo y vinculación.",
+      "Salida": "Respuestas del PO registradas en una versión nueva.",
+      "REQ cubiertos": "REQ-001"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Pruebas que hoy no existen para next y producción sin Resend.",
+      "Salida": "Pruebas previstas en rojo y luego en verde.",
+      "REQ cubiertos": "REQ-001"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Recorrido de /login sin datos reales.",
+      "Salida": "Evidencia de botones, aviso y destino interno.",
+      "REQ cubiertos": "REQ-001"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-05",
+      "Tarea": "Escribir tests/auth-next.test.mts con destinos externos simulados."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-05",
+      "Tarea": "Ajustar safeNext solo si un caso simulado no cae en /inicio."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-04",
+      "Tarea": "Escribir el caso de producción sin Resend en tests/auth-magic-link.test.mts."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-04",
+      "Tarea": "Conservar el throw de email.ts:43 y el botón deshabilitado."
+    },
+    {
+      "ID": "T03-test",
+      "AC / REQ": "AC-02",
+      "Tarea": "Escribir el caso de Google ausente en tests/auth-google.test.mts."
+    },
+    {
+      "ID": "T03-impl",
+      "AC / REQ": "AC-02",
+      "Tarea": "Mantener googleEnabled en false cuando falten las dos variables."
+    },
+    {
+      "ID": "T04-test",
+      "AC / REQ": "AC-06",
+      "Tarea": "Fijar trustedProviders en una prueba de configuración."
+    },
+    {
+      "ID": "T04-impl",
+      "AC / REQ": "AC-06",
+      "Tarea": "No agregar proveedores hasta que Q-03 se responda."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Contrato citado y huecos listados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "5",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Respuestas del PO registradas en una versión nueva.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "6",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Pruebas previstas en rojo y luego en verde.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "5",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Evidencia de botones, aviso y destino interno.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Confirmar el contrato de acceso ya escrito",
+      "area": "SE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Contrastar README de acceso con auth.ts y LoginForm.tsx",
+      "area": "SE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "1.2",
+      "task": "Listar variables de Google y Resend sin copiar sus valores",
+      "area": "IN",
+      "phase": "F0",
+      "dep": "1.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "1"
+    },
+    {
+      "id": "2",
+      "task": "Cerrar decisiones de sesión y vinculación",
+      "area": "SE",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Documentar la vigencia que el PO confirme",
+      "area": "SE",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "2.2",
+      "task": "Definir si el enlace mágico entra a trustedProviders",
+      "area": "SE",
+      "phase": "F1",
+      "dep": "2.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "3",
+      "task": "Cubrir los huecos de prueba del acceso",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Agregar la prueba prevista de safeNext",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "3.2",
+      "task": "Agregar la prueba prevista de envío ausente en producción",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "3.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "4",
+      "task": "Verificar el recorrido de acceso",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Recorrer Google deshabilitado y enlace de desarrollo con buzón simulado",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "4.2",
+      "task": "Revisar que el callback no pida scopes de Gmail, Drive ni Calendar",
+      "area": "SE",
+      "phase": "F3",
+      "dep": "4.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Vigencia:",
+      "text": "el PO confirma o cambia los 14 días de auth.ts:20."
+    },
+    {
+      "strong": "Correo:",
+      "text": "decidir si Resend entra al piloto (README.md, tabla de acceso)."
+    },
+    {
+      "strong": "Vinculación:",
+      "text": "responder si el enlace mágico puede unirse a Google."
+    }
+  ],
+  "sources": [
+    "App/web/src/lib/auth.ts | completa",
+    "App/web/src/lib/auth-config.ts | completa",
+    "App/web/src/lib/email.ts | completa",
+    "App/web/src/app/login/LoginForm.tsx | completa",
+    "App/web/src/app/login/page.tsx | completa",
+    "App/web/README.md | completa",
+    "App/web/DEPLOYMENT.md | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

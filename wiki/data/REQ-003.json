@@ -1,0 +1,719 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "entrevista-y-contexto-por-cuenta",
+    "codigo": "listo",
+    "area": "BE"
+  },
+  "story": {
+    "id": "REQ-003",
+    "title": "Entrevista y contexto por cuenta",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Formulario /onboarding implementado",
+    "designNote": "Cinco pasos en context-schema.ts. No es un agente conversacional.",
+    "decision_po": "Pendiente",
+    "summary": "La entrevista /onboarding guarda borrador y contexto confirmado por cuenta en member_context. No hay autosave. Confirmar exige nombre, zona horaria, proyecto, objetivo y tarea, más un aviso versionado. PUT /api/context limita 64 KiB, exige Origin y rechaza otra cuenta con 409. Inicio y Mi bóveda leen solo lo confirmado (ONBOARDING.md, context-schema.ts, context/route.ts).",
+    "statement": "Como miembro quiero guardar y confirmar mi entrevista para retomar mi contexto sin mezclarlo con otra cuenta.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Entrevista guiada",
+      "EP-02 Contexto confirmado"
+    ],
+    "excluded": [
+      "Conversación con un LLM",
+      "Análisis de redes",
+      "Historial completo de versiones del texto"
+    ],
+    "integrations": [
+      {
+        "Elemento": "SQLite member_context",
+        "Tipo": "Tabla",
+        "Cambio esperado": "Borrador y confirmado por user_id",
+        "Responsable": "DA"
+      },
+      {
+        "Elemento": "Aviso de consentimiento",
+        "Tipo": "Texto versionado",
+        "Cambio esperado": "consent true y noticeVersion exacta",
+        "Responsable": "PM"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Guardar borrador, continuar y confirmar su propia entrevista.",
+        "Que no puede hacer": "Confirmar sin los campos obligatorios ni autorizar el aviso."
+      },
+      {
+        "Rol": "Otra cuenta",
+        "Que puede hacer": "Nada sobre este contexto.",
+        "Que no puede hacer": "Escribir con un header de la cuenta anterior."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "Sin consent true y noticeVersion contexto-piloto-2026-12-05-v1 no se guarda.",
+        "Fuente": "App/web/src/lib/context-schema.ts:51",
+        "Ejemplo": "El aviso no autoriza redes ni asistentes externos (línea 2)."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "Confirmar exige preferredName, timezone, projectName, goal y task.",
+        "Fuente": "App/web/src/lib/context-schema.ts:5-16",
+        "Ejemplo": "El resto puede ir vacío y se muestra como sin dato."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "La zona horaria debe ser válida para es-MX.",
+        "Fuente": "App/web/src/lib/context-schema.ts:63-66",
+        "Ejemplo": "Un nombre inventado rechaza el guardado."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "El PUT exige Origin igual a BETTER_AUTH_URL y X-Context-Account igual a la sesión.",
+        "Fuente": "App/web/src/app/api/context/route.ts:19-22",
+        "Ejemplo": "Cuenta cambiada en otra pestaña responde 409."
+      },
+      {
+        "ID": "BR-05",
+        "Regla": "El cuerpo se corta a 64 KiB leyendo el stream.",
+        "Fuente": "App/web/src/app/api/context/route.ts:34-36",
+        "Ejemplo": "Supera el tope y responde 413."
+      },
+      {
+        "ID": "BR-06",
+        "Regla": "Si revision no coincide, no se pisa el contexto.",
+        "Fuente": "App/web/src/lib/context-store.ts:37",
+        "Ejemplo": "ContextConflictError termina en 409."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Aislamiento",
+        "Requisito medible": "PK user_id con FK y ON DELETE CASCADE (context-store.ts:5-6)."
+      },
+      {
+        "ID": "NFR-02",
+        "Atributo": "Tamaño",
+        "Requisito medible": "Tope de lectura 65536 bytes (context/route.ts:34)."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "ONBOARDING.md dice que atrás del navegador no garantiza conservar cambios sin guardar.",
+        "Mitigacion": "Mantener el aviso de salida y no prometer autosave.",
+        "Responsable": "FE"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "El aviso integral sigue como borrador pendiente de revisión, según ONBOARDING.md.",
+        "Mitigacion": "No marcar legalReviewed mientras siga en false.",
+        "Responsable": "PM"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un PUT sin consent true o con otro noticeVersion, cuando parseContextInput corre (context-schema.ts:51), entonces rechaza el guardado.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado action confirm sin projectName, goal o task, cuando corre context-schema.ts:61, entonces responde el campo faltante.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado timezone que Intl no acepta, cuando corre context-schema.ts:63-66, entonces pide una zona válida.",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un cuerpo mayor a 64 KiB, cuando el stream pasa de 65536 (context/route.ts:34), entonces responde 413.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-05",
+        "Criterio (Dado / Cuando / Entonces)": "Dado revision distinta a la guardada, cuando context-store.ts:37 compara, entonces lanza conflicto y no escribe.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-06",
+        "Criterio (Dado / Cuando / Entonces)": "Dado un borrador guardado, cuando Inicio lee el estado, entonces no trata el borrador como contexto confirmado (inicio/page.tsx:14-16).",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Sin aviso",
+        "Resultado esperado": "Error de autorización del guardado.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Confirmación incompleta",
+        "Resultado esperado": "422 con el campo obligatorio.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Zona inválida",
+        "Resultado esperado": "Mensaje de zona horaria.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "Unitaria",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Payload grande",
+        "Resultado esperado": "413.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-05",
+        "AC cubiertos": "AC-05",
+        "Tipo": "Conflicto",
+        "Resultado esperado": "409 y el registro anterior intacto.",
+        "Datos": "DS-03",
+        "Nivel de prueba": "API",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-06",
+        "AC cubiertos": "AC-06",
+        "Tipo": "Borrador",
+        "Resultado esperado": "Inicio ofrece continuar y no publica el borrador como confirmado.",
+        "Datos": "DS-03",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Respuestas simuladas de persona.ensayo@example.test con proyecto Taller simulado y campos obligatorios vacíos o completos.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Zona horaria falsa y cuerpo simulado de más de 64 KiB.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-03",
+        "Descripcion": "Dos revisiones simuladas de la misma cuenta y un borrador sin confirmar.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-05",
+        "Escenarios": "ESC-05",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-06",
+        "Escenarios": "ESC-06",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/context.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/context-http.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/context.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/context-http.test.mts"
+      },
+      {
+        "Escenario": "ESC-05",
+        "Prueba automatizada prevista": "tests/context-http.test.mts"
+      },
+      {
+        "Escenario": "ESC-06",
+        "Prueba automatizada prevista": "tests/context-browser.mjs"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Aviso",
+        "Pregunta o supuesto": "¿El texto contexto-piloto-2026-12-05-v1 puede seguir usándose mientras el aviso legal siga en borrador?",
+        "Recomendacion IA": "Sí para el piloto, sin ampliar el consentimiento a redes ni a Muse.",
+        "Impacto si se decide mal": "Cambiar el texto obliga a pedir de nuevo el aviso; ampliarlo contradice context-schema.ts:2.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Producto",
+        "Pregunta o supuesto": "¿La entrevista sigue como formulario de cinco pasos o se reemplaza por un agente?",
+        "Recomendacion IA": "Mantener el formulario hasta que exista un diseño del agente. El código actual no llama a un LLM.",
+        "Impacto si se decide mal": "Prometer el agente hoy contradice ONBOARDING.md y context-schema.ts.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "No",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "PM",
+        "why": "ONBOARDING.md deja el aviso integral pendiente de revisión."
+      },
+      "Q-02": {
+        "area": "PM",
+        "why": "SPEC-06 en App/spec.md describe un agente y el código es un formulario."
+      }
+    },
+    "flow": {
+      "main": [
+        "El miembro abre /onboarding.",
+        "Completa un paso.",
+        "Autoriza el aviso.",
+        "Guarda borrador o confirma.",
+        "Inicio y Mi bóveda leen solo lo confirmado."
+      ],
+      "alt": [
+        "Sin aviso, no hay escritura.",
+        "Falta un obligatorio al confirmar.",
+        "Otra pestaña gana la revisión y hay 409.",
+        "Cerrar sin guardar no promete conservar el texto."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "/onboarding",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "Cinco pasos listados en context-schema.ts:3."
+      },
+      {
+        "Pantalla / componente": "Resumen de pilares",
+        "Existe en el diseno": "Sí, en código",
+        "Observaciones": "ContextSummary.tsx pinta las respuestas, no un grafo."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Inventario de la entrevista que ya persiste por cuenta."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Entrevista y contexto por cuenta — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "Backend",
+        "role": "R"
+      }
+    ],
+    "layers": [
+      "El propietario sale de la sesión.",
+      "Borrador y confirmado viven en columnas distintas (context-store.ts:6-7).",
+      "No se llama a un modelo en este flujo."
+    ],
+    "fields": [
+      {
+        "field": "preferredName",
+        "type": "texto",
+        "required": "Sí para confirmar",
+        "description": "Cómo quiere que le llamen, máximo 80",
+        "rule": "BR-02"
+      },
+      {
+        "field": "timezone",
+        "type": "zona IANA",
+        "required": "Sí para confirmar",
+        "description": "Zona validada con Intl",
+        "rule": "BR-03"
+      },
+      {
+        "field": "projectName",
+        "type": "texto",
+        "required": "Sí para confirmar",
+        "description": "Nombre del proyecto, máximo 160",
+        "rule": "BR-02"
+      },
+      {
+        "field": "goal",
+        "type": "texto",
+        "required": "Sí para confirmar",
+        "description": "Objetivo, máximo 1500",
+        "rule": "BR-02"
+      },
+      {
+        "field": "task",
+        "type": "texto",
+        "required": "Sí para confirmar",
+        "description": "Tarea concreta, máximo 1500",
+        "rule": "BR-02"
+      },
+      {
+        "field": "revision",
+        "type": "entero",
+        "required": "Sí",
+        "description": "Control optimista",
+        "rule": "BR-06"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "Contrato de entrevista ya implementado.",
+      "Salida": "Hallazgos citados y preguntas abiertas.",
+      "REQ cubiertos": "REQ-003"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Aviso y diferencia con el agente de App/spec.md.",
+      "Salida": "Decisiones del PO pendientes de una versión nueva.",
+      "REQ cubiertos": "REQ-003"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Regresión de las suites de contexto.",
+      "Salida": "Cambio o prueba propuesta, sin aprobar.",
+      "REQ cubiertos": "REQ-003"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Recorrido de borrador y confirmación.",
+      "Salida": "Evidencia sobre datos simulados.",
+      "REQ cubiertos": "REQ-003"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-01",
+      "Tarea": "Conservar el caso de consentimiento en tests/context.test.mts."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-01",
+      "Tarea": "No guardar si noticeVersion cambia sin decisión."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-05",
+      "Tarea": "Conservar el caso de revisión en tests/context-http.test.mts."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-05",
+      "Tarea": "Mantener ContextConflictError."
+    },
+    {
+      "ID": "T03-test",
+      "AC / REQ": "AC-06",
+      "Tarea": "Cubrir en navegador que el borrador no aparece como confirmado."
+    },
+    {
+      "ID": "T03-impl",
+      "AC / REQ": "AC-06",
+      "Tarea": "Seguir la comparación de inicio/page.tsx:14."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "4",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados y preguntas abiertas.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Decisiones del PO pendientes de una versión nueva.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio o prueba propuesta, sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Evidencia sobre datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Leer el contrato de contexto",
+      "area": "BE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Contrastar ONBOARDING.md con context-schema.ts",
+      "area": "BE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "1.2",
+      "task": "Revisar códigos 401, 403, 409, 413 y 422",
+      "area": "QA",
+      "phase": "F0",
+      "dep": "1.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "2",
+      "task": "Resolver el alcance del aviso",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Registrar la respuesta de Q-01 sin ampliar el texto",
+      "area": "PM",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "3",
+      "task": "Sostener las pruebas ya escritas",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Correr tests/context.test.mts y context-http.test.mts",
+      "area": "QA",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    },
+    {
+      "id": "4",
+      "task": "Verificar borrador contra confirmado",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Recorrer guardar, salir y retomar con usuario simulado",
+      "area": "FE",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Aviso:",
+      "text": "confirmar si la versión de consentimiento del piloto sigue vigente."
+    },
+    {
+      "strong": "Agente:",
+      "text": "no sustituir el formulario hasta una decisión explícita."
+    }
+  ],
+  "sources": [
+    "App/web/ONBOARDING.md | completa",
+    "App/web/src/lib/context-schema.ts | completa",
+    "App/web/src/lib/context-store.ts | completa",
+    "App/web/src/app/api/context/route.ts | completa",
+    "App/web/src/app/(app)/inicio/page.tsx | completa",
+    "App/spec.md | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}

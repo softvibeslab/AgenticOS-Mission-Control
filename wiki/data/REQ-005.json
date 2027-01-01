@@ -1,0 +1,601 @@
+{
+  "generated": "2026-12-17 07:30",
+  "meta": {
+    "slug": "mi-ruta-de-demostracion",
+    "codigo": "demo",
+    "area": "FE"
+  },
+  "story": {
+    "id": "REQ-005",
+    "title": "Mi ruta con datos de ejemplo",
+    "lane": "Carril Descubrimiento · propuesta sin aprobar",
+    "readiness": "EN REVISION",
+    "solicitante": "Equipo AgenticOS",
+    "po": "Pendiente de nombrar",
+    "fecha": "2026-12-17",
+    "design": "Pantalla /ruta implementada como demostración",
+    "designNote": "Los niveles y la misión salen de sample-data.ts. La página no muestra SampleBadge.",
+    "decision_po": "Pendiente",
+    "summary": "Mi ruta pinta cuatro niveles (Curioso, Con contexto, Autónomo, Ecosistema), barras y una misión activa tomados de sample-data.ts, incluido un miembro de ejemplo. No lee member_context ni un diagnóstico. El botón Continuar mi misión no navega. Inicio dice que la ruta personalizada no está disponible. App/spec.md además propone otros nombres de nivel y un puntaje distinto.",
+    "statement": "Como miembro quiero que Mi ruta refleje mi avance real para no seguir una misión de ejemplo.",
+    "role": "Miembro",
+    "epics": [
+      "EP-01 Ruta demostrada",
+      "EP-02 Ruta futura por evidencia"
+    ],
+    "excluded": [
+      "XP persistente",
+      "Verificación de misiones",
+      "Reemplazo silencioso del catálogo de niveles"
+    ],
+    "integrations": [
+      {
+        "Elemento": "sample-data.ts",
+        "Tipo": "Fixture de UI",
+        "Cambio esperado": "Ninguno hasta sustituir la fuente",
+        "Responsable": "FE"
+      }
+    ],
+    "roles": [
+      {
+        "Rol": "Miembro",
+        "Que puede hacer": "Ver la demostración dentro de su sesión.",
+        "Que no puede hacer": "Registrar avance real desde esta pantalla."
+      }
+    ],
+    "rules": [
+      {
+        "ID": "BR-01",
+        "Regla": "levels, member y activeMission son constantes de ejemplo, no del usuario.",
+        "Fuente": "App/web/src/lib/sample-data.ts:10-36",
+        "Ejemplo": "El nivel mostrado es Con contexto para todas las cuentas."
+      },
+      {
+        "ID": "BR-02",
+        "Regla": "La página no importa requireSession; la sesión la exige el layout.",
+        "Fuente": "App/web/src/app/(app)/ruta/page.tsx:1-4",
+        "Ejemplo": "Fuera del layout quedaría pública con datos de ejemplo."
+      },
+      {
+        "ID": "BR-03",
+        "Regla": "El botón Continuar mi misión no tiene destino.",
+        "Fuente": "App/web/src/app/(app)/ruta/page.tsx:64",
+        "Ejemplo": "Es un Button, no un enlace."
+      },
+      {
+        "ID": "BR-04",
+        "Regla": "El archivo de ejemplo advierte que quien lo pinte debe mostrar la insignia Datos de ejemplo.",
+        "Fuente": "App/web/src/lib/sample-data.ts:1-4",
+        "Ejemplo": "ruta/page.tsx no renderiza SampleBadge."
+      },
+      {
+        "ID": "BR-05",
+        "Regla": "Inicio declara que la ruta personalizada todavía no está disponible.",
+        "Fuente": "App/web/src/app/(app)/inicio/page.tsx:26",
+        "Ejemplo": "La contradicción con /ruta queda abierta en Q-01."
+      }
+    ],
+    "nfr": [
+      {
+        "ID": "NFR-01",
+        "Atributo": "Honestidad",
+        "Requisito medible": "Toda vista que use sample-data.ts debe identificarse como ejemplo, según el comentario del propio archivo."
+      }
+    ],
+    "risks": [
+      {
+        "Tipo": "Riesgo",
+        "Descripcion": "La demostración puede leerse como avance personal.",
+        "Mitigacion": "Mostrar SampleBadge y no guardar esos números.",
+        "Responsable": "UX"
+      },
+      {
+        "Tipo": "Dependencia",
+        "Descripcion": "App/spec.md trae otra escalera de niveles y otro puntaje.",
+        "Mitigacion": "No elegir catálogo hasta Q-02.",
+        "Responsable": "PM"
+      }
+    ],
+    "ac": [
+      {
+        "ID": "AC-01",
+        "Criterio (Dado / Cuando / Entonces)": "Dado cualquier miembro, cuando abre /ruta, entonces los niveles salen de sample-data.ts:10 y no de su member_context.",
+        "Tipo": "Funcional",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-02",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el botón Continuar mi misión (ruta/page.tsx:64), cuando se inspecciona, entonces no cambia de ruta ni escribe avance.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-03",
+        "Criterio (Dado / Cuando / Entonces)": "Dado el comentario de sample-data.ts:3, cuando se compara con ruta/page.tsx, entonces falta SampleBadge en esa página.",
+        "Tipo": "Borde",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "AC-04",
+        "Criterio (Dado / Cuando / Entonces)": "Dado que ruta/page.tsx solo lee sample-data.ts, cuando se recarga /ruta, entonces el avance mostrado no cambia por acciones del miembro.",
+        "Tipo": "Negativo",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "esc": [
+      {
+        "ID": "ESC-01",
+        "AC cubiertos": "AC-01",
+        "Tipo": "Dos cuentas",
+        "Resultado esperado": "Ambas ven el mismo nivel de ejemplo.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-02",
+        "AC cubiertos": "AC-02",
+        "Tipo": "Botón",
+        "Resultado esperado": "No hay navegación ni POST.",
+        "Datos": "DS-01",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-03",
+        "AC cubiertos": "AC-03",
+        "Tipo": "Insignia",
+        "Resultado esperado": "Hoy la insignia no está; la prueba falla hasta agregarla.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      },
+      {
+        "ID": "ESC-04",
+        "AC cubiertos": "AC-04",
+        "Tipo": "Persistencia",
+        "Resultado esperado": "Recargar no altera los conteos fijos.",
+        "Datos": "DS-02",
+        "Nivel de prueba": "UI",
+        "Estado PO": "Propuesto IA"
+      }
+    ],
+    "ds": [
+      {
+        "ID": "DS-01",
+        "Descripcion": "Dos sesiones simuladas miembro.a@example.test y miembro.b@example.test.",
+        "Registros": 2,
+        "Validado PO": "Propuesto IA"
+      },
+      {
+        "ID": "DS-02",
+        "Descripcion": "Fixture de niveles de sample-data.ts usado solo como expectativa de demostración.",
+        "Registros": 4,
+        "Validado PO": "Propuesto IA"
+      }
+    ],
+    "coverage": [
+      {
+        "AC": "AC-01",
+        "Escenarios": "ESC-01",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-02",
+        "Escenarios": "ESC-02",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-03",
+        "Escenarios": "ESC-03",
+        "Estado": "Cubierto"
+      },
+      {
+        "AC": "AC-04",
+        "Escenarios": "ESC-04",
+        "Estado": "Cubierto"
+      }
+    ],
+    "tests": [
+      {
+        "Escenario": "ESC-01",
+        "Prueba automatizada prevista": "tests/ruta-demo.test.mts"
+      },
+      {
+        "Escenario": "ESC-02",
+        "Prueba automatizada prevista": "tests/ruta-demo.test.mts"
+      },
+      {
+        "Escenario": "ESC-03",
+        "Prueba automatizada prevista": "tests/ruta-demo.test.mts"
+      },
+      {
+        "Escenario": "ESC-04",
+        "Prueba automatizada prevista": "tests/ruta-demo.test.mts"
+      }
+    ],
+    "questions": [
+      {
+        "ID": "Q-01",
+        "Categoria": "Honestidad",
+        "Pregunta o supuesto": "¿Mi ruta lleva ya la insignia Datos de ejemplo y un texto de que no es tu avance?",
+        "Recomendacion IA": "Sí, antes de seguir el piloto. No cambiar todavía los números.",
+        "Impacto si se decide mal": "Sin insignia, el miembro puede creer que ya completó misiones.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      },
+      {
+        "ID": "Q-02",
+        "Categoria": "Catálogo",
+        "Pregunta o supuesto": "¿Los niveles oficiales son Curioso/Con contexto/Autónomo/Ecosistema o Explorador/Operador/Delegador/Orquestador?",
+        "Recomendacion IA": "No implementar la ruta real hasta elegir un catálogo. La demo conserva las etiquetas de sample-data.ts.",
+        "Impacto si se decide mal": "Elegir en silencio deja dos productos distintos.",
+        "Para quien": "PO",
+        "Respuesta / decision": "",
+        "Bloquea": "Sí",
+        "Estado": "Abierta"
+      }
+    ],
+    "questionAreas": {
+      "Q-01": {
+        "area": "UX",
+        "why": "La pantalla parece personal y el comentario del fixture pide insignia."
+      },
+      "Q-02": {
+        "area": "PM",
+        "why": "sample-data y App/spec.md no usan la misma escalera."
+      }
+    },
+    "flow": {
+      "main": [
+        "El miembro abre /ruta con sesión.",
+        "La página lee constantes.",
+        "Pinta nivel, misión y mundos.",
+        "El botón no continúa un flujo."
+      ],
+      "alt": [
+        "Sin sesión, el layout redirige.",
+        "No hay guardado.",
+        "Los conteos no dependen de la entrevista."
+      ]
+    },
+    "designScreens": [
+      {
+        "Pantalla / componente": "/ruta",
+        "Existe en el diseno": "Sí, como demostración",
+        "Observaciones": "Sin SampleBadge pese a sample-data.ts:3."
+      },
+      {
+        "Pantalla / componente": "Misión activa",
+        "Existe en el diseno": "Solo en el fixture",
+        "Observaciones": "activeMission no tiene API."
+      }
+    ],
+    "revisions": [
+      {
+        "Version": "v1",
+        "Fecha": "2026-12-17",
+        "Cambio": "Reporte de descubrimiento generado",
+        "Motivo": "Separar la demostración de una ruta personal que el código no calcula."
+      }
+    ]
+  },
+  "cps": [
+    {
+      "key": "CP0",
+      "name": "Intake",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Fuentes del repositorio leídas para este requerimiento",
+          "done": true
+        }
+      ]
+    },
+    {
+      "key": "Descubrimiento",
+      "name": "Enriquecimiento",
+      "status": "Completo",
+      "gate": [
+        {
+          "text": "Análisis por secciones ejecutado",
+          "done": true
+        },
+        {
+          "text": "Propuestas incorporadas al expediente por un editor",
+          "done": false
+        }
+      ]
+    },
+    {
+      "key": "Reporte",
+      "name": "Reporte de descubrimiento publicado",
+      "status": "Publicado",
+      "gate": [
+        {
+          "text": "Reporte publicado en la wiki",
+          "done": true
+        },
+        {
+          "text": "Aprobación del PO: alcance, criterios, escenarios y estimación propuesta",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "doc": {
+    "header": "Mi ruta con datos de ejemplo — Documento de requerimientos (propuesta)",
+    "raci": [
+      {
+        "who": "PO",
+        "role": "A"
+      },
+      {
+        "who": "UX",
+        "role": "R"
+      }
+    ],
+    "layers": [
+      "No hay lectura de diagnóstico.",
+      "No hay escritura.",
+      "El catálogo visual y el de App/spec.md están en conflicto."
+    ],
+    "fields": [
+      {
+        "field": "levels[].done",
+        "type": "entero",
+        "required": "Sí en el fixture",
+        "description": "Conteo fijo de misiones de ejemplo",
+        "rule": "BR-01"
+      },
+      {
+        "field": "activeMission.title",
+        "type": "texto",
+        "required": "Sí en el fixture",
+        "description": "Misión que ven todas las cuentas",
+        "rule": "BR-01"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "Fase": "F0 Descubrimiento",
+      "Contenido": "La pantalla es demostración.",
+      "Salida": "Hallazgos citados.",
+      "REQ cubiertos": "REQ-005"
+    },
+    {
+      "Fase": "F1 Contrato",
+      "Contenido": "Insignia y catálogo de niveles.",
+      "Salida": "Preguntas listas para el PO.",
+      "REQ cubiertos": "REQ-005"
+    },
+    {
+      "Fase": "F2 Construcción",
+      "Contenido": "Cambio mínimo de honestidad.",
+      "Salida": "Cambio propuesto sin aprobar.",
+      "REQ cubiertos": "REQ-005"
+    },
+    {
+      "Fase": "F3 Verificación",
+      "Contenido": "Prueba de dos cuentas.",
+      "Salida": "Verificación con datos simulados.",
+      "REQ cubiertos": "REQ-005"
+    }
+  ],
+  "phaseNames": {
+    "F0": "Descubrimiento",
+    "F1": "Contrato",
+    "F2": "Construcción",
+    "F3": "Verificación"
+  },
+  "tdd": [
+    {
+      "ID": "T01-test",
+      "AC / REQ": "AC-01",
+      "Tarea": "Assert de que la página no llama memberContext."
+    },
+    {
+      "ID": "T01-impl",
+      "AC / REQ": "AC-01",
+      "Tarea": "Seguir importando solo sample-data hasta la ruta real."
+    },
+    {
+      "ID": "T02-test",
+      "AC / REQ": "AC-03",
+      "Tarea": "Buscar SampleBadge en el render de /ruta."
+    },
+    {
+      "ID": "T02-impl",
+      "AC / REQ": "AC-03",
+      "Tarea": "Agregarlo cuando Q-01 se responda a favor."
+    }
+  ],
+  "fase6": {
+    "status": "Propuesta IA",
+    "planning": [
+      {
+        "Fase": "F0 Descubrimiento",
+        "Horas totales (suma manual)": "4",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Hallazgos citados.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F1 Contrato",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Preguntas listas para el PO.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F2 Construcción",
+        "Horas totales (suma manual)": "2",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Cambio propuesto sin aprobar.",
+        "Aprobada por PO": "Pendiente"
+      },
+      {
+        "Fase": "F3 Verificación",
+        "Horas totales (suma manual)": "3",
+        "Fecha inicio": "Pendiente",
+        "Fecha fin": "Pendiente",
+        "Hito de salida": "Verificación con datos simulados.",
+        "Aprobada por PO": "Pendiente"
+      }
+    ],
+    "gate": [
+      {
+        "text": "El PO aprueba el desglose y las horas propuestas",
+        "done": false
+      },
+      {
+        "text": "Personas asignadas por área",
+        "done": false
+      }
+    ]
+  },
+  "wbs": [
+    {
+      "id": "1",
+      "task": "Marcar la demostración",
+      "area": "FE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "1.1",
+      "task": "Inventariar campos de sample-data usados por ruta/page.tsx",
+      "area": "FE",
+      "phase": "F0",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "1.2",
+      "task": "Comparar nombres con App/spec.md sección de niveles",
+      "area": "PM",
+      "phase": "F0",
+      "dep": "1.1",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "2",
+      "task": "Proponer la insignia y el texto",
+      "area": "UX",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "2.1",
+      "task": "Redactar la aclaración sin presentar la misión como propia",
+      "area": "UX",
+      "phase": "F1",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "3",
+      "task": "Aplicar la insignia si el PO la aprueba",
+      "area": "FE",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "3.1",
+      "task": "Montar SampleBadge en /ruta",
+      "area": "FE",
+      "phase": "F2",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "2"
+    },
+    {
+      "id": "4",
+      "task": "Probar que no hay avance personal",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": false,
+      "parent": false,
+      "validation": "Pendiente",
+      "hours": ""
+    },
+    {
+      "id": "4.1",
+      "task": "Recorrer dos cuentas simuladas y el botón sin destino",
+      "area": "QA",
+      "phase": "F3",
+      "dep": "—",
+      "leaf": true,
+      "parent": true,
+      "validation": "Pendiente",
+      "hours": "3"
+    }
+  ],
+  "areas": {
+    "PM": "PM / Gobierno",
+    "UX": "UX/UI",
+    "IN": "Infra / DevOps",
+    "DA": "Data",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "AN": "Android",
+    "QA": "QA",
+    "SE": "Seguridad"
+  },
+  "todo": [
+    {
+      "strong": "Insignia:",
+      "text": "decidir el texto que evita leer la demo como avance propio."
+    },
+    {
+      "strong": "Catálogo:",
+      "text": "no unificar niveles hasta Q-02."
+    }
+  ],
+  "sources": [
+    "App/web/src/app/(app)/ruta/page.tsx | completa",
+    "App/web/src/lib/sample-data.ts | completa",
+    "App/web/src/app/(app)/inicio/page.tsx | parcial",
+    "App/spec.md | parcial"
+  ],
+  "verify": {
+    "ran": false,
+    "items": [],
+    "result": "No se ejecutó el verificador automático de historias."
+  },
+  "texts": {
+    "genNote": "Propuesto IA · v1 · sin aprobación del PO",
+    "regenNote": "Regenerado por scripts/build-discovery-wiki.mjs",
+    "docNote": "Documento propuesta de AgenticOS by Softvibes. No sustituye la decisión del PO."
+  }
+}
