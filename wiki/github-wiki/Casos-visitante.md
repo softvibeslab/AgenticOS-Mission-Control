@@ -56,7 +56,7 @@ El visitante abre `/privacidad`, `/terminos` y `/eliminar-datos` sin sesión.
 - Desde Perfil, un miembro llega a las anclas de copia de datos y consentimientos.
 - El proceso de borrado del piloto se explica en la página pública; no hay un botón que borre la cuenta al instante.
 
-## CU-V05 · Instalar la app e ver la intro
+## CU-V05 · Instalar la app y ver la intro
 
 **REQ:** REQ-011  
 **Actor:** Visitante o miembro

@@ -29,7 +29,7 @@ El operador construye la imagen, aplica migraciones aditivas y levanta el conten
 - El proceso de la app no corre como administrador del sistema.
 - Los secretos viven fuera del repositorio.
 - Un rollback de código no restaura una base vieja encima de datos nuevos.
-- Esta wiki no documenta rutas de servidor, puertos ni hosts internos.
+- Esta documentación de producto no describe rutas de servidor, puertos ni hosts internos.
 
 ## CU-A03 · Conservar el aislamiento por cuenta
 

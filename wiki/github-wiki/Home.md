@@ -46,7 +46,7 @@ Detalle y matices (insignias, textos fijos, alcance parcial de la bóveda) en [R
 
 | Actor | Qué puede hacer hoy |
 | --- | --- |
-| Visitante | Portada, acceso, páginas de privacidad y términos, eliminar datos, instalar la PWA, intro y la guía pública de Muse. |
+| Visitante | Portada, acceso, páginas de privacidad y términos, solicitud de eliminación de datos, instalar la PWA, intro y la guía pública de Muse. |
 | Miembro | Shell con sesión, entrevista, bóveda de contexto, Playground, perfil y vínculo MCP. |
 | Cliente MCP | Con un token vigente lee el contexto confirmado y la lista de flujos. No envía tareas. |
 | Admin / operador | Publica el contenedor, la base y el proxy. No hay panel de operación en la app. |

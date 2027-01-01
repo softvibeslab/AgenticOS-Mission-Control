@@ -477,6 +477,8 @@ function renderReadme(records) {
   const lines = [];
   lines.push("# Wiki de descubrimiento · AgenticOS");
   lines.push("");
+  lines.push("La documentación de producto (casos de uso, diagramas, arquitectura, wireframes, pruebas y KB) empieza en **[Home](Home.md)**.");
+  lines.push("");
   lines.push("Propuesta de descubrimiento generada el 2026-12-17 (v1). Todo el contenido es **Propuesto IA** y no sustituye la decisión del PO.");
   lines.push("");
   lines.push(`- [Dashboard interactivo](dashboard/index.html)`);
@@ -893,7 +895,7 @@ function main() {
   fs.writeFileSync(path.join(root, "wiki", "preguntas-abiertas.md"), renderQuestions(records));
   fs.writeFileSync(path.join(root, "wiki", "README.md"), renderReadme(records));
   fs.writeFileSync(path.join(dashDir, "index.html"), renderDashboard(records));
-  const staleMd = fs.readdirSync(reqDir).filter((name) => name.endsWith(".md") && !records.some((r) => r.file === name));
+  const staleMd = fs.readdirSync(reqDir).filter((name) => /^REQ-\d{3}-.+\.md$/.test(name) && !records.some((r) => r.file === name));
   const staleHtml = fs.readdirSync(dashDir).filter((name) => /^REQ-.*\.html$/.test(name) && !records.some((r) => r.html === name));
   for (const name of staleMd) fs.unlinkSync(path.join(reqDir, name));
   for (const name of staleHtml) fs.unlinkSync(path.join(dashDir, name));

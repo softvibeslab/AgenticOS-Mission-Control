@@ -19,9 +19,10 @@ El código está en `App/web`. Node y pnpm son el entorno de desarrollo. Las pru
 
 1. El navegador pide una página o una API.
 2. `proxy.ts` redirige a login si no hay cookie en las rutas del shell. Esa revisión es optimista.
-3. La página llama `requireSession()`. La API privada vuelve a leer la sesión.
-4. Las escrituras comprueban origen y revisión o versión, para no pisar otra pestaña.
-5. El almacén usa siempre el `user.id` de la sesión.
+3. La página llama `requireSession()`. La API privada de la app vuelve a leer la sesión de Better Auth.
+4. El MCP no usa esa cookie: `POST /api/mcp` identifica al miembro por el Bearer verificado y lee solo esa cuenta.
+5. Guardar contexto y actualizar un flujo comprueban origen y revisión o versión. Crear un flujo y dar de alta o revocar el vínculo MCP comprueban origen y sesión.
+6. Páginas y APIs de la app usan el `user.id` de la sesión. El MCP usa el `user.id` dueño del token.
 
 ## Rutas de página
 
