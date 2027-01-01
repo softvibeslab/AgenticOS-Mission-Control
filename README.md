@@ -2,6 +2,10 @@
 
 Workspace operativo de Softvibes para crear, organizar y lanzar el curso/comunidad AgenticOS: avatares, agentes, automatizaciones y sistemas de negocio con IA.
 
+## Wiki de la app
+
+La documentación de producto de la app web está en [`wiki/Home.md`](wiki/Home.md).
+
 ## Abrir dashboard
 
 ```bash

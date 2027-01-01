@@ -1,5 +1,7 @@
 # Wiki de descubrimiento · AgenticOS
 
+La documentación de producto (casos de uso, diagramas, arquitectura, wireframes, pruebas y KB) empieza en **[Home](Home.md)**.
+
 Propuesta de descubrimiento generada el 2026-12-17 (v1). Todo el contenido es **Propuesto IA** y no sustituye la decisión del PO.
 
 - [Dashboard interactivo](dashboard/index.html)
