@@ -22,7 +22,7 @@
    Claude (Mac) ═══ MCP puente (enviar_tarea/consultar/obtener) ═══ Muse
         │                        ║                                 │
         │                 Hermes VPS (runtime)                     │
-        │          perfiles · runtime de Hermes · bóveda        │
+        │          perfiles · runtime de Hermes · bóveda           │
         └──── buzón (/buzon/mcp, mensajes async) ──────────────────┘
                               Roger = relay humano + aprobaciones
 ```
